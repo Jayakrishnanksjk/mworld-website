@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mather Jewellers: design concept</title>
+<link rel="icon" type="image/svg+xml" href="logo/mather-icon.svg">
+<meta name="description" content="A website design concept for Mather Jewellers, by mWorld.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5EFE2">
+<link rel="preload" href="fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Marcellus;src:url(fonts/marcellus.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(fonts/alegreya-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(fonts/alegreya-sans-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(fonts/alegreya-sans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Manjari;src:url(fonts/manjari-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0D00-0D7F,U+200C-200D}
+@font-face{font-family:Manjari;src:url(fonts/manjari-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0D00-0D7F,U+200C-200D}
+@font-face{font-family:Pinyon;src:url(fonts/pinyon.woff2) format("woff2");font-display:swap}
+
+:root{--kasavu:#F5EFE2;--cloth:#E9E0CE;--wine:#43091A;--wine-2:#5A1226;--ink:#2C0A13;--soft:#6E4A4B;--gold:#A8741F;--gold-lt:#E2B65E;--leaf:#0F4A33;
+--serif:Marcellus,Manjari,"Times New Roman",serif;--sans:"Alegreya Sans",Manjari,"Segoe UI",sans-serif;--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--kasavu);color:var(--ink);font:400 19px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.06;letter-spacing:-.012em;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,4.8vw,70px)}
+p{margin:0}img{display:block;width:100%;height:auto}a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
+.wrap{width:min(1320px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:1px solid var(--wine);background:var(--wine);color:#FBF4E4;font-weight:500;cursor:pointer;transition:background .3s,color .3s}
+.btn:hover{background:var(--wine-2)}
+.btn.line{background:none;color:var(--wine)}.btn.line:hover{background:var(--wine);color:#FBF4E4}
+/* The woven gold edge of a kasavu cloth: one broad band and two threads */
+.kasavu{height:26px;background:linear-gradient(var(--z),var(--z)) 0 0/100% 14px no-repeat,linear-gradient(var(--z),var(--z)) 0 19px/100% 2px no-repeat,linear-gradient(var(--z),var(--z)) 0 24px/100% 1px no-repeat;--z:#B98A35;transform-origin:0 50%}
+
+header{position:sticky;top:0;z-index:9;background:rgba(245,239,226,.94)}
+header .wrap{display:flex;align-items:center;gap:36px;height:76px}
+.mark{font:400 25px/1 var(--serif);letter-spacing:.01em}
+header nav{display:flex;gap:30px;margin-left:auto;font-weight:500}
+header nav a{padding:8px 0;border-bottom:1px solid transparent;transition:border-color .3s}header nav a:hover{border-color:currentColor}
+header .btn{min-height:46px;padding:0 20px}
+
+.hero{position:relative;overflow:clip;background:var(--cloth)}
+.hero picture img{height:min(calc(100svh - 76px),980px);min-height:600px;object-fit:cover;object-position:72% 50%;animation:settle 2.4s var(--ease) both}
+@keyframes settle{from{transform:scale(1.07)}}
+.hero .say{position:absolute;inset:0;display:flex;align-items:flex-end;pointer-events:none}
+.hero .say>div{padding-bottom:clamp(40px,8vh,90px)}.hero .say a{pointer-events:auto}
+.hero h1{font-size:clamp(50px,6.7vw,106px);max-width:8.2ch}
+.hero p{max-width:32ch;margin:24px 0 30px;font-size:21px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+/* Light that follows the pointer, the way gold catches it when you move */
+.lit{position:relative}
+.lit::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:0;transition:opacity .6s;background:radial-gradient(circle 340px at var(--x,50%) var(--y,50%),#FFF1CB,rgba(255,225,160,.45) 40%,transparent 72%)}
+.lit.on::after{opacity:1}
+
+.pieces{padding-block:clamp(70px,9vw,130px)}
+.pieces h2{max-width:15ch;margin-bottom:clamp(34px,4.5vw,64px)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(34px,4vw,60px) clamp(18px,2.2vw,32px)}
+.piece .pic{overflow:clip;background:var(--cloth)}
+.piece img{height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}.piece:hover img{transform:scale(1.045)}
+.piece h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:clamp(27px,2.4vw,36px);margin-top:18px}
+.piece h3 span{font:400 .66em/1.3 Manjari,sans-serif;color:var(--gold);letter-spacing:0}
+.piece p{max-width:40ch;margin-top:6px;color:var(--soft)}
+.p1{grid-column:1/8}.p2{grid-column:8/13}.p1 .pic,.p2 .pic{height:clamp(420px,45vw,650px)}
+.p3{grid-column:3/8}.p4{grid-column:8/12}.p3 .pic,.p4 .pic{height:clamp(320px,33vw,480px)}.p4 img{object-position:50% 78%}
+
+.engrave{position:relative;background:#2A0510;color:#FBF0DC;overflow:clip}
+.ring{position:relative;width:min(1600px,100%);margin-inline:auto}
+.ring::before,.ring::after{content:"";position:absolute;inset:0 auto 0 0;width:12%;background:linear-gradient(90deg,#2A0510,transparent);z-index:1}.ring::after{inset:0 0 0 auto;transform:scaleX(-1)}
+.ring img{-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ring text{text-anchor:middle;transition:opacity .25s}
+.engrave h2{position:absolute;z-index:2;top:clamp(36px,6vw,84px);left:0;right:0;text-align:center}
+.tools{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.25fr) auto;gap:18px 40px;align-items:end;max-width:900px;margin:clamp(-150px,-8.5vw,-20px) auto 0;padding-bottom:clamp(60px,7vw,100px)}
+.tools label{font-weight:500}
+.tools input{display:block;width:100%;margin-top:8px;padding:12px 0;background:none;border:0;border-bottom:1px solid #C99C4E;border-radius:0;font:400 28px/1.3 var(--serif);outline-offset:8px}
+.styles{display:flex;gap:8px}
+.styles button{min-height:54px;padding:0 20px;background:rgba(42,5,16,.6);border:1px solid #7A5A36;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.styles button:hover{border-color:#FBF0DC}.styles button[aria-pressed=true]{background:#FBF0DC;border-color:#FBF0DC;color:var(--wine)}
+.tools p{grid-column:1/-1;color:#D7BFA6}
+
+.marks{padding-block:clamp(74px,9vw,130px)}
+.marks .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px clamp(36px,6vw,100px)}
+.marks .lead{margin-top:20px;max-width:36ch;color:var(--soft)}
+.marks dl{margin:0}
+.marks dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:4px 28px;align-items:baseline;padding:24px 0;border-top:1px solid #CDB98F}.marks dl div:last-child{border-bottom:1px solid #CDB98F}
+.marks dt{font:400 clamp(30px,3.3vw,48px)/1.1 var(--serif);color:var(--leaf)}
+.marks dd{margin:0}
+
+.visit{background:var(--wine);color:#FBF0DC}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px clamp(36px,6vw,100px);padding-block:clamp(70px,8vw,120px)}
+.visit .lead{margin-top:20px;max-width:34ch;color:#E3CDB8}
+.visit form{display:grid;grid-template-columns:1fr 1fr;gap:26px 24px}
+.visit fieldset{grid-column:1/-1;border:0;padding:0;margin:0}.visit legend,.visit label{font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips label{position:relative;display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:1px solid #8C5A55;cursor:pointer;font-weight:400;transition:background .25s,color .25s}
+.chips input{position:absolute;opacity:0;inset:0}.chips label:has(:checked){background:#FBF0DC;border-color:#FBF0DC;color:var(--wine)}.chips label:has(:focus-visible){outline:2px solid #FBF0DC;outline-offset:3px}
+.visit .f input{display:block;width:100%;min-height:50px;margin-top:6px;background:none;border:0;border-bottom:1px solid #C99C4E;border-radius:0;color-scheme:dark}
+.visit .btn{background:#FBF0DC;border-color:#FBF0DC;color:var(--wine)}.visit .btn:hover{background:var(--gold-lt);border-color:var(--gold-lt)}
+.visit output{align-self:center;color:#F0D9A6}
+footer{background:var(--wine);color:#D9BFAF;font-size:17px}
+footer .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:6px 30px;justify-content:space-between;padding-block:26px}
+footer a{border-bottom:1px solid}
+
+.weave{animation:weave linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
+@keyframes weave{from{transform:scaleX(0)}}
+@supports not (animation-timeline:view()){.weave{animation:none}}
+@media(max-width:900px){
+ header nav{display:none}header .btn{margin-left:auto}header .wrap{height:68px}.mark{font-size:22px}
+ .hero{display:flex;flex-direction:column}.hero .say{position:static;order:-1;padding-top:44px}.hero .say>div{padding-bottom:34px}.hero picture img{height:auto;min-height:0;aspect-ratio:1/1.12}
+ .p1,.p2{grid-column:1/-1}.p1 .pic{height:auto;aspect-ratio:1.3}.p2 .pic{height:auto;aspect-ratio:1/1.15}.p3{grid-column:1/7}.p4{grid-column:7/13}.p3 .pic,.p4 .pic{height:auto;aspect-ratio:1/1.2}
+ .p3 p,.p4 p{font-size:17px}.piece h3 span{flex-basis:100%}
+ .ring{width:136%;margin-left:-18%;padding-top:96px}.ring svg{inset:96px 0 0;height:calc(100% - 96px)}.ring img{-webkit-mask:linear-gradient(transparent,#000 14%,#000 80%,transparent);mask:linear-gradient(transparent,#000 14%,#000 80%,transparent)}.ring::before,.ring::after{display:none}
+ .tools{grid-template-columns:1fr;margin-top:-10px;gap:24px}.styles button{flex:1;padding:0 8px}
+ .marks .wrap,.visit .wrap{grid-template-columns:minmax(0,1fr)}.marks dl div{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:480px){.visit form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.mark{display:block;flex:none;line-height:0}.mark img{height:54px;width:auto}.flogo{height:66px;width:auto;flex-basis:auto}
+@media(max-width:899px){.mark img{height:48px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="mark" href="#top"><img src="logo/mather-logo.svg" alt="Mather Jewellers" width="122" height="54"></a>
+<nav aria-label="Main"><a href="#pieces">Pieces</a><a href="#engraving">Engraving</a><a href="#hallmark">Hallmark guide</a></nav>
+<a class="btn line" href="#visit">Book a visit</a>
+</div></header>
+
+<main id="top">
+<section class="hero lit">
+<picture><source media="(max-width:900px)" srcset="img/hero-phone.jpg"><img src="img/hero.jpg" width="2000" height="1250" alt="A gold palakka mala set with green stones, with two gold bangles, on cream kasavu cloth in palm-leaf shade" fetchpriority="high"></picture>
+<div class="say"><div class="wrap">
+<h1>Gold for the days you keep.</h1>
+<p>Wedding sets, everyday pieces and the designs Kerala has worn for generations.</p>
+<div class="acts"><a class="btn" href="#visit">Book a visit</a><a class="btn line" href="#pieces">See the pieces</a></div>
+</div></div>
+</section>
+<div class="kasavu weave"></div>
+
+<section class="pieces wrap" id="pieces">
+<h2>Pieces with a name and a story</h2>
+<div class="grid">
+<article class="piece p1"><div class="pic lit"><img src="img/palakka.jpg" width="1600" height="1100" loading="lazy" alt="Close view of leaf-shaped green stones on a gold palakka mala"></div><h3>Palakka mala <span lang="ml">പാലയ്ക്കാ മാല</span></h3><p>Leaf-shaped green stones, each in its own gold setting, growing larger towards the centre.</p></article>
+<article class="piece p2"><div class="pic lit"><img src="img/jhimikki.jpg" width="1000" height="1200" loading="lazy" alt="A pair of gold jhimikki earrings with ruby flowers, green stones and pearl drops"></div><h3>Jhimikki <span lang="ml">ജിമിക്കി</span></h3><p>Bell-shaped drops that move when you do, finished with a fringe of pearls.</p></article>
+<article class="piece p3"><div class="pic lit"><img src="img/bangles.jpg" width="1000" height="1200" loading="lazy" alt="Three gold bangles, two set with coloured stones"></div><h3>Vala <span lang="ml">വള</span></h3><p>Broad and slim bangles, made to be stacked.</p></article>
+<article class="piece p4"><div class="pic lit"><img src="img/kasu.jpg" width="1000" height="1200" loading="lazy" alt="A gold necklace made of overlapping coins"></div><h3>Kasu mala <span lang="ml">കാശുമാല</span></h3><p>A necklace of gold coins, laid edge over edge.</p></article>
+</div>
+</section>
+
+<section class="engrave" id="engraving">
+<h2>Put your names on it</h2>
+<div class="ring">
+<img src="img/band.jpg" width="1600" height="1000" loading="lazy" alt="">
+<svg viewBox="0 0 1600 1000" role="img" aria-label="Preview of your engraving on a gold wedding band"><defs><path id="arc" d="M212 487A588 196 0 0 0 1388 487"/></defs>
+<g id="cut" font-size="92"><text fill="#FFE9B0" fill-opacity=".55" dy="2.5"><textPath href="#arc" startOffset="50%"></textPath></text><text fill="#3A1A03" fill-opacity=".86"><textPath href="#arc" startOffset="50%"></textPath></text></g></svg>
+</div>
+<div class="wrap"><div class="tools">
+<label>Names, a date or a few words<input id="words" maxlength="18" autocomplete="off" value="Meera &amp; Arun"></label>
+<div class="styles" role="group" aria-label="Lettering"><button type="button" data-f="roman" aria-pressed="true">Roman</button><button type="button" data-f="script" aria-pressed="false">Script</button><button type="button" data-f="ml" aria-pressed="false" lang="ml">മലയാളം</button></div>
+<p>Type in English or Malayalam and see it on the band.</p>
+</div></div>
+</section>
+
+<section class="marks" id="hallmark"><div class="wrap">
+<div><h2>Three marks to look for</h2><p class="lead">Hallmarked gold in India carries three marks. Ask to see them through the magnifier before you buy, from any jeweller.</p></div>
+<dl>
+<div><dt>BIS logo</dt><dd>The triangle of the Bureau of Indian Standards, which runs the hallmarking scheme.</dd></div>
+<div><dt>22K916</dt><dd>The purity. 916 means 91.6% gold, which is 22 carat.</dd></div>
+<div><dt>HUID</dt><dd>A six-character code that belongs to that one piece. You can check it in the BIS Care app.</dd></div>
+</dl>
+</div></section>
+
+<div class="kasavu"></div>
+<section class="visit" id="visit"><div class="wrap">
+<div><h2>Come and try it on</h2><p class="lead">Tell us the occasion and the day. We’ll have pieces ready for you to see.</p></div>
+<form>
+<fieldset><legend>What is it for?</legend><div class="chips"><label><input type="radio" name="for" checked>A wedding</label><label><input type="radio" name="for">A gift</label><label><input type="radio" name="for">Everyday wear</label><label><input type="radio" name="for">A repair or exchange</label></div></fieldset>
+<label class="f">Your name<input name="name" autocomplete="name" required></label>
+<label class="f">Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+<label class="f">Day<input name="day" type="date" required></label>
+<button class="btn">Request a visit</button>
+<output style="grid-column:1/-1" aria-live="polite"></output>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap"><img class="flogo" src="logo/mather-logo-light.svg" alt="Mather Jewellers" width="150" height="67"><span>Design concept for Mather Jewellers. The logo and jewellery shown are illustrations.</span><span>Designed by <a href="../../index.html">mWorld</a></span></div></footer>
+
+<script>
+{
+const words=document.getElementById('words'),cut=document.getElementById('cut'),paths=[...cut.querySelectorAll('textPath')],btns=[...document.querySelectorAll('[data-f]')];
+const FACES={roman:['Marcellus,Manjari,serif',92,4],script:['Pinyon,Manjari,cursive',122,0],ml:['Manjari,Marcellus,serif',84,0]};
+const SAMPLE={en:'Meera & Arun',ml:'മീര & അരുൺ'};
+const draw=()=>{const f=btns.find(b=>b.getAttribute('aria-pressed')=='true').dataset.f,[fam,size,ls]=FACES[f];
+ cut.style.fontFamily=fam;cut.style.letterSpacing=ls+'px';cut.style.fontWeight=f=='ml'?700:400;cut.setAttribute('font-size',size);
+ paths.forEach(p=>p.textContent=words.value);
+ // Keep long words on the part of the band that faces you
+ const w=paths[1].getComputedTextLength();if(w>820)cut.setAttribute('font-size',size*820/w)};
+words.oninput=draw;
+btns.forEach(b=>b.onclick=()=>{btns.forEach(x=>x.setAttribute('aria-pressed',x==b));
+ if(b.dataset.f=='ml'&&words.value==SAMPLE.en)words.value=SAMPLE.ml;else if(b.dataset.f!='ml'&&words.value==SAMPLE.ml)words.value=SAMPLE.en;draw()});
+draw();document.fonts.ready.then(draw);document.fonts.load('122px Pinyon').then(draw);document.fonts.load('700 84px Manjari','മ').then(draw);
+
+if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.lit').forEach(el=>{
+ el.onpointermove=e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px');el.classList.add('on')};
+ el.onpointerleave=()=>el.classList.remove('on')});
+
+const form=document.querySelector('form'),day=form.day,t=new Date();
+day.min=[t.getFullYear(),String(t.getMonth()+1).padStart(2,'0'),String(t.getDate()).padStart(2,'0')].join('-');
+form.onsubmit=e=>{e.preventDefault();form.querySelector('output').textContent='This is a design concept, so nothing was sent. On the live site, the request goes to the showroom.'};
+}
+</script>
+</body>
+</html>
