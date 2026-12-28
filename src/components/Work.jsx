@@ -107,6 +107,11 @@ export default function Work() {
     shown.current = next
     setActive(next)
 
+    // Keep the chosen button in view when the row is wider than the screen.
+    const row = root.current.querySelector('[role=tablist]')
+    const tab = row.children[next]
+    row.scrollLeft = tab.offsetLeft - row.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2
+
     const panels = root.current.querySelectorAll('[data-panel]')
     const [out, into] = [panels[prev], panels[next]]
     const colour = projects[next].colour
@@ -221,7 +226,7 @@ export default function Work() {
           ))}
         </div>
 
-        <div role="tablist" aria-label="Choose a project" onKeyDown={onKeyDown} style={{ gridTemplateColumns: `repeat(${projects.length}, minmax(0, 1fr))` }} className="grid gap-2 sm:gap-6">
+        <div role="tablist" aria-label="Choose a project" onKeyDown={onKeyDown} style={{ gridTemplateColumns: `repeat(${projects.length}, minmax(max-content, 1fr))` }} className="-mx-1 grid gap-x-[clamp(14px,1.5vw,22px)] overflow-x-auto overscroll-x-contain px-1 pt-1 pb-1.5 [scrollbar-width:none]">
           {projects.map((p, i) => (
             <button
               key={p.name}
@@ -240,7 +245,7 @@ export default function Work() {
                   style={{ backgroundColor: p.colour }}
                   className={`size-5 rounded-full border-2 border-current transition-transform duration-300 ease-soft sm:size-6 ${active === i ? '' : 'group-hover:scale-130'}`}
                 />
-                <span className={`text-[13px] transition-opacity min-[400px]:text-[14px] sm:text-[clamp(17px,1.5vw,23px)] ${active === i ? '' : 'opacity-75 group-hover:opacity-100'}`}>{p.tab ?? p.name}</span>
+                <span className={`whitespace-nowrap text-[13px] transition-opacity min-[400px]:text-[14px] sm:text-[clamp(14px,1.1vw,17px)] ${active === i ? '' : 'opacity-75 group-hover:opacity-100'}`}>{p.tab ?? p.name}</span>
               </span>
               <span className={`block h-[3px] w-full overflow-clip rounded-full ${active === i ? 'bg-current/30' : 'bg-current/15'}`}>
                 <i data-bar className="block size-full origin-left scale-x-0 rounded-full bg-current" />

@@ -13,6 +13,26 @@ import transAsiaWeb from '../assets/work/transasia-web.jpg'
 import transAsiaHome from '../assets/work/transasia-home.jpg'
 import transAsiaServices from '../assets/work/transasia-services.jpg'
 import transAsiaRoute from '../assets/work/transasia-route.jpg'
+import regentWeb from '../assets/work/regent-web.jpg'
+import regentHome from '../assets/work/regent-home.jpg'
+import regentRooms from '../assets/work/regent-rooms.jpg'
+import regentRestaurant from '../assets/work/regent-restaurant.jpg'
+import rsBrothersWeb from '../assets/work/rsbrothers-web.jpg'
+import rsBrothersHome from '../assets/work/rsbrothers-home.jpg'
+import rsBrothersMenswear from '../assets/work/rsbrothers-menswear.jpg'
+import rsBrothersGold from '../assets/work/rsbrothers-gold.jpg'
+import supremeWeb from '../assets/work/supreme-web.jpg'
+import supremeHome from '../assets/work/supreme-home.jpg'
+import supremeShelf from '../assets/work/supreme-shelf.jpg'
+import supremeAisles from '../assets/work/supreme-aisles.jpg'
+import alSajWeb from '../assets/work/alsaj-web.jpg'
+import alSajHome from '../assets/work/alsaj-home.jpg'
+import alSajRiver from '../assets/work/alsaj-river.jpg'
+import alSajMenu from '../assets/work/alsaj-menu.jpg'
+import parkWeb from '../assets/work/park-web.jpg'
+import parkHome from '../assets/work/park-home.jpg'
+import parkDishes from '../assets/work/park-dishes.jpg'
+import parkVisit from '../assets/work/park-visit.jpg'
 
 // To add a project: put a desktop screenshot (1280 x 800) and one or more
 // phone screenshots in src/assets/work, import them above, and add an entry
@@ -87,6 +107,82 @@ export const projects = [
       { src: transAsiaHome, alt: 'Trans Asia Group home page on a phone' },
       { src: transAsiaRoute, alt: 'A sea route from Cochin drawn on a map' },
       { src: transAsiaServices, alt: 'Trans Asia Group services, pictured from above' },
+    ],
+  },
+  {
+    name: 'Aryaas Regent',
+    text: 'A hotel with a vegetarian restaurant downstairs. Guests compare rooms and rates, then send an enquiry for the banquet hall.',
+    // Change to 'Website' once the client has signed and the site is live.
+    made: 'Website design concept',
+    link: { label: 'View the design', href: 'concepts/aryaas-regent/index.html' },
+    colour: '#4F7566',
+    ink: '#FFFFFF',
+    web: { src: regentWeb, alt: 'Aryaas Regent home page with the hotel lit up at dusk' },
+    phones: [
+      { src: regentHome, alt: 'Aryaas Regent home page on a phone' },
+      { src: regentRooms, alt: 'Aryaas Regent rooms on a phone' },
+      { src: regentRestaurant, alt: 'Aryaas Regent restaurant on a phone' },
+    ],
+  },
+  {
+    name: 'RS Brothers',
+    text: 'A clothing chain with showrooms across Telangana and Andhra Pradesh. Shoppers pick a silk saree by its colour and the page changes to match.',
+    // Change to 'Website' once the client has signed and the site is live.
+    made: 'Website design concept',
+    link: { label: 'View the design', href: 'concepts/rs-brothers/index.html' },
+    colour: '#C4121A',
+    ink: '#FFFFFF',
+    web: { src: rsBrothersWeb, alt: 'RS Brothers home page with six silk sarees side by side' },
+    phones: [
+      { src: rsBrothersHome, alt: 'RS Brothers home page on a phone' },
+      { src: rsBrothersMenswear, alt: 'RS Brothers menswear on a phone' },
+      { src: rsBrothersGold, alt: 'Gold and silver rates on the RS Brothers page' },
+    ],
+  },
+  {
+    name: 'Supreme Plaza',
+    text: 'A supermarket in Kundara. Shoppers tap groceries on the shelf to make a list, then send it to the shop on WhatsApp.',
+    // Change to 'Website' once the client has signed and the site is live.
+    made: 'Website design concept',
+    link: { label: 'View the design', href: 'concepts/supreme-plaza/index.html' },
+    colour: '#4D2259',
+    ink: '#FFFFFF',
+    web: { src: supremeWeb, alt: 'Supreme Plaza home page with groceries on a shelf' },
+    phones: [
+      { src: supremeHome, alt: 'Supreme Plaza home page on a phone' },
+      { src: supremeShelf, alt: 'The grocery shelf on a phone' },
+      { src: supremeAisles, alt: 'Supreme Plaza departments on a phone' },
+    ],
+  },
+  {
+    name: 'Al Saj Kitchen',
+    tab: 'Al Saj',
+    text: 'A restaurant on the Periyar in Aluva, serving chatti choru. Visitors tap to see what goes in the pot and browse the full menu.',
+    // Change to 'Website' once the client has signed and the site is live.
+    made: 'Website design concept',
+    link: { label: 'View the design', href: 'concepts/al-saj-kitchen/index.html' },
+    colour: '#F5B82E',
+    ink: '#1F1512',
+    web: { src: alSajWeb, alt: 'Al Saj Kitchen home page with a clay pot of chatti choru' },
+    phones: [
+      { src: alSajHome, alt: 'Al Saj Kitchen home page on a phone' },
+      { src: alSajRiver, alt: 'A drawing of the Periyar at sunset' },
+      { src: alSajMenu, alt: 'Al Saj Kitchen menu on a phone' },
+    ],
+  },
+  {
+    name: 'Aryaas Park',
+    text: 'A vegetarian restaurant opposite Trivandrum Central. Travellers see the menu, the opening hours and the way from the platform.',
+    // Change to 'Website' once the client has signed and the site is live.
+    made: 'Website design concept',
+    link: { label: 'View the design', href: 'concepts/aryaas-park/index.html' },
+    colour: '#0B3D24',
+    ink: '#FFFFFF',
+    web: { src: parkWeb, alt: 'Aryaas Park home page with a long ghee roast on a banana leaf' },
+    phones: [
+      { src: parkHome, alt: 'Aryaas Park home page on a phone' },
+      { src: parkDishes, alt: 'Aryaas Park favourite dishes on a phone' },
+      { src: parkVisit, alt: 'Aryaas Park address and hours on a phone' },
     ],
   },
 ]
