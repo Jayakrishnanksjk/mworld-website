@@ -7,7 +7,7 @@ import { Link } from '../hooks/useRouter.jsx'
 const left = offer && (offer.daysLeft === 1 ? 'Last day today' : `${offer.daysLeft} days left`)
 
 /** Three clear pricing tiers plus the complete "What you get" feature checklist. */
-export default function Price() {
+export default function Price({ compact = false }) {
   return (
     <section id="price" className="wrap pt-[clamp(64px,8vw,120px)]">
       <div className="flex flex-wrap items-end justify-between gap-6">
@@ -95,19 +95,31 @@ export default function Price() {
         ))}
       </div>
 
-      {/* What's included in every build */}
-      <div className="mt-14 rounded-[28px] border border-line bg-surface p-7 sm:p-10">
-        <h3 className="text-[clamp(28px,3vw,42px)]">Included in our business website package</h3>
-        <ul className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
-          {included.map(({ icon, title, text }) => (
-            <li key={title}>
-              <Icon name={icon} className="size-8 text-brand" />
-              <h4 className="mt-3 font-display text-[22px] leading-tight font-extrabold">{title}</h4>
-              <p className="mt-1.5 text-[15px] leading-normal text-muted">{text}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {/* Full feature checklist on /pricing; clean drill-down link on Home Page */}
+      {compact ? (
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-[22px] border border-line bg-surface px-6 py-4">
+          <p className="text-base font-semibold text-muted">
+            Want to see everything included, our 4-step launch process, and common FAQs?
+          </p>
+          <Link href="/pricing" className="inline-flex items-center gap-1.5 text-base font-extrabold text-brand hover:underline">
+            View full pricing &amp; FAQs
+            <Icon name="arrowRight" className="size-4" />
+          </Link>
+        </div>
+      ) : (
+        <div className="mt-14 rounded-[28px] border border-line bg-surface p-7 sm:p-10">
+          <h3 className="text-[clamp(28px,3vw,42px)]">Included in our business website package</h3>
+          <ul className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+            {included.map(({ icon, title, text }) => (
+              <li key={title}>
+                <Icon name={icon} className="size-8 text-brand" />
+                <h4 className="mt-3 font-display text-[22px] leading-tight font-extrabold">{title}</h4>
+                <p className="mt-1.5 text-[15px] leading-normal text-muted">{text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   )
 }

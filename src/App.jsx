@@ -6,12 +6,8 @@ import ClientStrip from './components/ClientStrip.jsx'
 import SolutionsGrid from './components/SolutionsGrid.jsx'
 import UniqueSuite from './components/UniqueSuite.jsx'
 import Work from './components/Work.jsx'
-import PerformanceSEO from './components/PerformanceSEO.jsx'
-import Reasons from './components/Reasons.jsx'
 import Testimonials from './components/Testimonials.jsx'
 import Price from './components/Price.jsx'
-import Services from './components/Services.jsx'
-import BlogPreview from './components/BlogPreview.jsx'
 import Steps from './components/Steps.jsx'
 import Questions from './components/Questions.jsx'
 import Quote from './components/Quote.jsx'
@@ -40,14 +36,8 @@ function HomePage() {
       <SolutionsGrid />
       <UniqueSuite />
       <Work />
-      <PerformanceSEO />
-      <Reasons />
       <Testimonials />
-      <Price />
-      <Services />
-      <BlogPreview />
-      <Steps />
-      <Questions />
+      <Price compact />
       <Quote />
     </>
   )

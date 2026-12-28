@@ -3,6 +3,7 @@ import SolutionsGrid from '../components/SolutionsGrid.jsx'
 import UniqueSuite from '../components/UniqueSuite.jsx'
 import Services from '../components/Services.jsx'
 import PerformanceSEO from '../components/PerformanceSEO.jsx'
+import Reasons from '../components/Reasons.jsx'
 import Quote from '../components/Quote.jsx'
 import { Icon } from '../components/Icons.jsx'
 import { usePageMeta } from '../hooks/useRouter.jsx'
@@ -36,6 +37,7 @@ export default function SolutionsPage() {
       <UniqueSuite />
       <Services />
       <PerformanceSEO />
+      <Reasons />
       <Quote />
     </>
   )
