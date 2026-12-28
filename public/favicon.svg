@@ -1,35 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#2F80ED"/>
-      <stop offset="55%" stop-color="#154FA6"/>
-      <stop offset="100%" stop-color="#071226"/>
+      <stop offset="0%" stop-color="#3B93FF"/>
+      <stop offset="100%" stop-color="#154FA6"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <!-- Modern rounded squircle badge -->
-  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="13.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
-
-  <!-- Top row: crisp bold geometric "1000" (legible even at 16x16) -->
-  <g fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
-    <!-- 1 -->
-    <path d="M11 13.5 L14.5 10.5 V25.5"/>
-    <!-- 0 -->
-    <rect x="20.5" y="10.5" width="8.5" height="15" rx="4.25"/>
-    <!-- 0 -->
-    <rect x="33" y="10.5" width="8.5" height="15" rx="4.25"/>
-    <!-- 0 -->
-    <rect x="45.5" y="10.5" width="8.5" height="15" rx="4.25"/>
-  </g>
-
-  <!-- Subtle flanking accent bars -->
-  <rect x="10" y="42.5" width="8" height="3" rx="1.5" fill="#FFFFFF" fill-opacity="0.35"/>
-  <rect x="46" y="42.5" width="8" height="3" rx="1.5" fill="#FFFFFF" fill-opacity="0.35"/>
-
-  <!-- Bottom row: official heavy 1000X "X" in high-contrast gold -->
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <rect width="64" height="64" rx="16" fill="url(#sheen)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
   <path
-    fill="#FFC933"
-    transform="translate(32 44) scale(0.245) translate(-308.65 -50.2)"
-    d="M326.9 100.1L308.5 70.2L290.3 100.1H260.4L294.9 49.1L261.8 0.3H291.7L308.6 28.8L325.6 0.3H355.5L322.4 49.1L356.9 100.1H326.9Z"
+    fill="#FFFFFF"
+    transform="translate(32 32) scale(0.38) translate(-308.65 -50.2)"
+    d="M326.9 100.1L308.5 70.2L290.3 100.1H260.4L294.9 49.1L261.8 0.300049H291.7L308.6 28.8L325.6 0.300049H355.5L322.4 49.1L356.9 100.1H326.9Z"
   />
 </svg>

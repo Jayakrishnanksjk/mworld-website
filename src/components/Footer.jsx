@@ -13,6 +13,12 @@ const company = [
   { label: 'Blog', href: '/blog' },
   { label: 'Get a quote', href: '/quote' },
 ]
+// Sister products from DMS.
+const family = [
+  { label: 'Labm', href: 'https://labm.in/' },
+  { label: 'mStream', href: 'https://mstream.in/' },
+  { label: 'PrimeAds', href: 'https://primeads.ai/' },
+]
 const policies = [
   { label: 'Privacy', href: '/privacy' },
   { label: 'Terms', href: '/terms' },
@@ -48,11 +54,18 @@ export default function Footer() {
             <li key={s.slug}><Link href={`/solutions/${s.slug}`} className={item}>{s.shortName}</Link></li>
           ))}
         </Column>
-        <Column title="Company">
-          {company.map((l) => (
-            <li key={l.href}><Link href={l.href} className={item}>{l.label}</Link></li>
-          ))}
-        </Column>
+        <div className="grid content-start gap-y-8">
+          <Column title="Company">
+            {company.map((l) => (
+              <li key={l.href}><Link href={l.href} className={item}>{l.label}</Link></li>
+            ))}
+          </Column>
+          <Column title="Also from DMS">
+            {family.map((l) => (
+              <li key={l.href}><a href={l.href} {...newTab} className={item}>{l.label}</a></li>
+            ))}
+          </Column>
+        </div>
         <Column title="Contact" className="col-span-2 lg:col-span-1">
           <li><a href={telLink} className={item}>{site.phone}</a></li>
           <li><a href={`mailto:${site.email}`} className={item}>{site.email}</a></li>
