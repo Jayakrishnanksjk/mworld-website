@@ -2,30 +2,52 @@ import { createContext, useCallback, useContext, useEffect, useState } from 'rea
 
 const RouterContext = createContext({
   pathname: '/',
+  search: '',
   navigate: () => {},
 })
 
+const getLocation = () => ({
+  pathname: window.location.pathname.replace(/\/+$/, '') || '/',
+  search: window.location.search || '',
+})
+
 export function RouterProvider({ children }) {
-  const [pathname, setPathname] = useState(() => window.location.pathname || '/')
+  const [loc, setLoc] = useState(getLocation)
 
   useEffect(() => {
-    const onPopState = () => setPathname(window.location.pathname || '/')
+    const onPopState = () => setLoc(getLocation())
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
 
   const navigate = useCallback((to) => {
-    if (to === window.location.pathname) {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+    const url = new URL(to, window.location.origin)
+    const nextPath = url.pathname.replace(/\/+$/, '') || '/'
+    const nextSearch = url.search || ''
+    const nextHash = url.hash || ''
+
+    if (nextPath === (window.location.pathname.replace(/\/+$/, '') || '/') && nextSearch === window.location.search) {
+      if (nextHash) {
+        document.getElementById(nextHash.slice(1))?.scrollIntoView({ behavior: 'smooth' })
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
       return
     }
-    window.history.pushState({}, '', to)
-    setPathname(to)
-    window.scrollTo({ top: 0, behavior: 'instant' })
+
+    window.history.pushState({}, '', `${nextPath}${nextSearch}${nextHash}`)
+    setLoc({ pathname: nextPath, search: nextSearch })
+    if (nextHash) {
+      requestAnimationFrame(() => {
+        document.getElementById(nextHash.slice(1))?.scrollIntoView({ behavior: 'smooth' })
+      })
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
   }, [])
 
   return (
-    <RouterContext.Provider value={{ pathname, navigate }}>
+    <RouterContext.Provider value={{ ...loc, navigate }}>
       {children}
     </RouterContext.Provider>
   )
@@ -33,6 +55,17 @@ export function RouterProvider({ children }) {
 
 export function useRouter() {
   return useContext(RouterContext)
+}
+
+/** Updates page title and meta description per route for clean SEO. */
+export function usePageMeta(title, description) {
+  useEffect(() => {
+    if (title) document.title = title
+    if (description) {
+      const meta = document.querySelector('meta[name="description"]')
+      if (meta) meta.setAttribute('content', description)
+    }
+  }, [title, description])
 }
 
 export function Link({ href, onClick, ...props }) {

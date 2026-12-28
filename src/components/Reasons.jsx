@@ -1,3 +1,7 @@
+import Button from './Button.jsx'
+import { Icon, WhatsAppIcon } from './Icons.jsx'
+import { price, readyIn } from '../data/offer.js'
+import { whatsappLink } from '../data/site.js'
 import regentWeb from '../assets/work/regent-web.jpg'
 
 function Tile({ title, text, className, muted = '', children }) {
@@ -14,11 +18,21 @@ function Tile({ title, text, className, muted = '', children }) {
 
 const bubble = 'w-fit max-w-[88%] rounded-[20px] px-4.5 py-3 text-[17px] leading-snug font-semibold'
 
-/** Four plain reasons, each with a small picture of what it means for the owner. */
+/** Four plain reasons, each with a small picture of what it means for the owner, plus a launch CTA. */
 export default function Reasons() {
   return (
     <section className="wrap pt-[clamp(64px,8vw,120px)]">
-      <h2 className="section-title max-w-[14ch]">Why your business needs a website</h2>
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p className="text-sm font-extrabold tracking-widest text-brand uppercase">Why go digital now</p>
+          <h2 className="section-title mt-3 max-w-[15ch]">Why your business needs a website</h2>
+        </div>
+        <Button href="/quote?topic=Business%20website" variant="primary">
+          Launch from {price} in {readyIn}
+          <Icon name="arrowRight" className="size-4" />
+        </Button>
+      </div>
+
       <ul className="mt-[clamp(28px,4vw,56px)] grid gap-4 lg:grid-cols-12 lg:gap-5">
         <Tile title="People trust you sooner" text="Before they call, customers look you up. A proper website shows who you are and what you do." className="bg-brand text-white lg:col-span-7" muted="text-[19px] font-bold">
           <div className="absolute top-0 right-0 left-7 overflow-clip rounded-tl-2xl bg-[#DDE3E8] shadow-[0_24px_50px_rgba(8,26,58,.35)] sm:left-[24%]">
@@ -51,6 +65,25 @@ export default function Reasons() {
           </div>
         </Tile>
       </ul>
+
+      {/* Bottom CTA bar */}
+      <div className="mt-6 flex flex-col justify-between gap-4 rounded-[24px] border border-line bg-surface p-6 sm:flex-row sm:items-center sm:px-8">
+        <p className="text-lg font-bold">
+          Ready to turn searches into WhatsApp enquiries? <span className="text-brand">Go live in {readyIn}.</span>
+        </p>
+        <div className="flex shrink-0 flex-wrap gap-3">
+          <Button
+            href={whatsappLink(`Hi 1000X, I want to launch my business website from ${price}.`)}
+            target="_blank"
+            rel="noopener"
+            variant="primary"
+            className="min-h-12 px-5 text-base"
+          >
+            <WhatsAppIcon className="size-4" />
+            Start on WhatsApp
+          </Button>
+        </div>
+      </div>
     </section>
   )
 }

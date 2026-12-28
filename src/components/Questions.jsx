@@ -1,9 +1,38 @@
+import Button from './Button.jsx'
+import { Icon, WhatsAppIcon } from './Icons.jsx'
 import { questions } from '../data/offer.js'
+import { site, telLink, whatsappLink } from '../data/site.js'
 
 export default function Questions() {
   return (
-    <section className="wrap grid gap-x-[clamp(32px,5vw,80px)] gap-y-8 pt-[clamp(64px,8vw,120px)] lg:grid-cols-[minmax(0,.62fr)_minmax(0,1fr)]">
-      <h2 className="section-title">Common questions</h2>
+    <section className="wrap grid gap-x-[clamp(32px,5vw,80px)] gap-y-10 pt-[clamp(64px,8vw,120px)] lg:grid-cols-[minmax(0,.68fr)_minmax(0,1fr)]">
+      <div>
+        <p className="text-sm font-extrabold tracking-widest text-brand uppercase">FAQ</p>
+        <h2 className="section-title mt-3">Common questions</h2>
+        <div className="mt-8 rounded-[24px] border border-line bg-surface p-6">
+          <h3 className="text-2xl">Still have a question?</h3>
+          <p className="mt-2 text-base text-muted">
+            Ask our Kerala engineering team directly — we reply fast on WhatsApp or phone.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            <Button
+              href={whatsappLink('Hi 1000X, I have a quick question before starting my project.')}
+              target="_blank"
+              rel="noopener"
+              variant="primary"
+              className="min-h-12 px-5 text-base"
+            >
+              <WhatsAppIcon className="size-4" />
+              Ask on WhatsApp
+            </Button>
+            <Button href={telLink} className="min-h-12 px-4 text-base">
+              <Icon name="phone" className="size-4" />
+              {site.phone}
+            </Button>
+          </div>
+        </div>
+      </div>
+
       <div className="border-t border-line">
         {questions.map(({ q, a }, i) => (
           <details key={q} name="questions" open={i === 0} className="group border-b border-line">

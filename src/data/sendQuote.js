@@ -4,6 +4,7 @@ import { site, whatsappLink } from './site.js'
 export const quoteText = (q) =>
   [
     `Project: ${q.type}`,
+    ...(q.features ? [`Features: ${q.features}`] : []),
     `Name: ${q.name}`,
     ...(q.company ? [`Company: ${q.company}`] : []),
     ...(q.email ? [`Email: ${q.email}`] : []),

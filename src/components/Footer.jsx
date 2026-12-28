@@ -1,62 +1,135 @@
 import Logo from './Logo.jsx'
-import { links } from './Header.jsx'
-import { WhatsAppIcon } from './Icons.jsx'
-import { projects } from '../data/projects.js'
+import { Icon, WhatsAppIcon } from './Icons.jsx'
+import { solutions } from '../data/solutions.js'
 import { site, telLink, whatsappLink } from '../data/site.js'
 import { Link } from '../hooks/useRouter.jsx'
 
-// Finished sites that visitors can open. Design concepts are left out.
-const live = projects.filter((p) => p.link?.href.startsWith('https://'))
 const newTab = { target: '_blank', rel: 'noopener' }
-const item = 'inline-block py-1.5 text-foot-muted transition-colors hover:text-white'
+const linkClass = 'inline-block py-1 text-[15px] text-foot-muted transition-colors hover:text-white'
+
+const companyLinks = [
+  { label: 'Work & References', href: '/work' },
+  { label: 'Blog & Playbooks', href: '/blog' },
+  { label: 'Pricing', href: '/pricing' },
+  { label: 'Get a quote', href: '/quote' },
+]
+
+const policyLinks = [
+  { label: 'Privacy Policy', href: '/privacy' },
+  { label: 'Terms & Conditions', href: '/terms' },
+  { label: 'Cancellation & Refund', href: '/refund' },
+]
 
 function Column({ title, children }) {
   return (
     <div>
-      <h2 className="text-xl tracking-normal">{title}</h2>
-      <ul className="mt-3">{children}</ul>
+      <h2 className="font-display text-base font-extrabold tracking-wider text-white uppercase">{title}</h2>
+      <ul className="mt-3.5 space-y-1">{children}</ul>
     </div>
   )
 }
 
 export default function Footer() {
   return (
-    <footer className="mt-[clamp(56px,8vw,120px)] border-t border-line bg-foot text-[17px] text-white">
-      <div className="wrap grid grid-cols-2 gap-x-6 gap-y-10 pt-14 pb-10 lg:grid-cols-[2fr_1fr_1fr_1.35fr] lg:gap-x-10">
+    <footer className="mt-[clamp(64px,8vw,120px)] border-t border-white/12 bg-foot text-[15px] text-white">
+      <div className="wrap grid grid-cols-2 gap-x-8 gap-y-10 py-14 lg:grid-cols-[1.65fr_1.05fr_1fr_1.3fr] lg:gap-x-10">
+        {/* Brand & Registered Office */}
         <div className="col-span-2 lg:col-span-1">
-          <Logo className="h-9 w-auto" />
-          <p className="mt-5 max-w-[32ch] text-foot-muted">Websites and mobile apps, designed and built with you in Kerala.</p>
-          <a href={whatsappLink()} {...newTab} className="mt-6 inline-flex items-center gap-3 rounded-2xl border border-white/20 bg-black/25 py-2.5 pr-5 pl-4 transition-colors hover:border-white/50">
-            <WhatsAppIcon className="size-7 text-[#25d366]" />
-            <span className="leading-tight">
-              <span className="block text-sm text-foot-muted">Chat with us on</span>
-              <b className="block text-lg">WhatsApp</b>
-            </span>
-          </a>
+          <Link href="/" className="inline-block">
+            <Logo className="h-8 w-auto" />
+          </Link>
+          <p className="mt-4 max-w-[34ch] leading-relaxed text-foot-muted">
+            Websites, mobile apps, e-commerce, Group Shopping, Multi-Shop, Delivery Partner apps &amp; billing integrations — engineered in Kerala.
+          </p>
+          <address className="mt-5 not-italic text-sm leading-relaxed text-foot-muted">
+            <strong className="block font-bold text-white">{site.company}</strong>
+            <span className="mt-1 block max-w-[34ch]">{site.address}</span>
+            <span className="mt-1.5 block text-xs text-foot-muted/85">GSTIN: {site.gstin}</span>
+          </address>
         </div>
-        <Column title="Explore">
-          {[...links, { label: 'Get a quote', href: '/quote' }].map((l) => (
-            <li key={l.href}><Link href={l.href} className={item}>{l.label}</Link></li>
+
+        {/* Solutions */}
+        <Column title="Solutions">
+          {solutions.map((s) => (
+            <li key={s.slug}>
+              <Link href={`/solutions/${s.slug}`} className={linkClass}>{s.shortName}</Link>
+            </li>
           ))}
         </Column>
-        <Column title="Live projects">
-          {live.map((p) => (
-            <li key={p.name}><a href={p.link.href} {...newTab} className={item}>{p.name}</a></li>
-          ))}
-        </Column>
-        <div className="col-span-2 lg:col-span-1">
-          <Column title="Contact">
-            <li><a href={whatsappLink()} {...newTab} className={item}>WhatsApp {site.whatsappShown}</a></li>
-            <li><a href={telLink} className={item}>Call {site.phone}</a></li>
-            <li><a href={`mailto:${site.email}`} className={item}>{site.email}</a></li>
-            <li className="py-1.5 text-foot-muted">{site.address}</li>
+
+        {/* Company & Legal */}
+        <div>
+          <Column title="Company">
+            {companyLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className={linkClass}>{l.label}</Link>
+              </li>
+            ))}
           </Column>
+          <div className="mt-6 border-t border-white/10 pt-5">
+            <h2 className="font-display text-sm font-extrabold tracking-wider text-white/80 uppercase">Policies</h2>
+            <ul className="mt-2.5 space-y-1">
+              {policyLinks.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={linkClass}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Customer Care & Contact */}
+        <div className="col-span-2 lg:col-span-1">
+          <Column title="Customer Care">
+            <li>
+              <a href={whatsappLink()} {...newTab} className="inline-flex items-center gap-2.5 py-1 text-foot-muted transition-colors hover:text-white">
+                <WhatsAppIcon className="size-4 shrink-0 text-[#25d366]" />
+                <span>Chat on WhatsApp</span>
+              </a>
+            </li>
+            <li>
+              <a href={telLink} className="inline-flex items-center gap-2.5 py-1 text-foot-muted transition-colors hover:text-white">
+                <Icon name="phone" className="size-4 shrink-0 text-brand" />
+                <span>{site.phone}</span>
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2.5 py-1 text-foot-muted transition-colors hover:text-white">
+                <Icon name="mail" className="size-4 shrink-0 text-brand" />
+                <span>{site.email}</span>
+              </a>
+            </li>
+            <li className="flex items-center gap-2.5 pt-2 text-sm text-foot-muted">
+              <Icon name="clock" className="size-4 shrink-0 text-foot-muted" />
+              <span>{site.hours}</span>
+            </li>
+          </Column>
+
+          <div className="mt-6 border-t border-white/10 pt-5">
+            <p className="text-xs font-extrabold tracking-wider text-white/75 uppercase">DMS Ecosystem</p>
+            <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              <a href="https://dms.family/" {...newTab} className="font-semibold text-foot-muted hover:text-white">dms.family ↗</a>
+              <a href="https://labm.in/" {...newTab} className="font-semibold text-foot-muted hover:text-white">labm.in ↗</a>
+            </div>
+          </div>
         </div>
       </div>
-      {/* Room is left at the end of this row for the WhatsApp button. */}
-      <div className="wrap flex flex-wrap gap-x-8 gap-y-1 border-t border-white/15 pt-5 pr-16 pb-9 text-base text-foot-muted sm:pr-44">
-        <a href={site.parent.href} {...newTab} className="font-bold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">{site.parent.text}</a>
-        <span>© {new Date().getFullYear()} {site.company}</span>
+
+      {/* Bottom legal & brand row (room left on right for floating WhatsApp button) */}
+      <div className="border-t border-white/12">
+        <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5 py-5 pr-16 text-[14px] text-foot-muted sm:pr-44">
+          <span>© {new Date().getFullYear()} {site.company}</span>
+          <span>
+            <strong className="font-bold text-white">1000X</strong> ·{' '}
+            <a
+              href={site.parent.href}
+              {...newTab}
+              className="font-bold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
+            >
+              A DMS Product Solution
+            </a>
+          </span>
+        </div>
       </div>
     </footer>
   )

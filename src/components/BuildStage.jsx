@@ -42,7 +42,7 @@ const kinds = {
 
 const layer = 'absolute [transform-style:preserve-3d] will-change-transform'
 
-/** The drawn website/app. Without motion it simply shows the finished website. */
+/** The drawn website/app stage. Without motion it simply shows the finished website. */
 export default function BuildStage() {
   const box = useRef(null)
   const fit = useRef(null)
@@ -61,12 +61,19 @@ export default function BuildStage() {
 
   return (
     <div ref={box} aria-hidden="true" className="relative h-[46svh] w-full text-[#17231d] select-none lg:h-[min(74svh,640px)]">
+      {/* Subtle ambient glow behind the 3D device */}
+      <div className="pointer-events-none absolute inset-6 rounded-full bg-brand/15 blur-[80px]" />
+
       <div ref={fit} className="absolute top-1/2 left-1/2 [perspective:1500px]" style={STAGE}>
         <div data-rig className="absolute inset-0 [transform-style:preserve-3d]">
-          <div data-part="frame" className="absolute overflow-clip bg-[#F4F6F5] shadow-[0_24px_50px_rgba(0,0,0,.4)] will-change-transform" style={FRAME.web}>
+          <div data-part="frame" className="absolute overflow-clip bg-[#F4F6F5] shadow-[0_28px_60px_rgba(0,0,0,.38)] will-change-transform" style={FRAME.web}>
             <div data-chrome className="flex h-[34px] items-center gap-[7px] bg-[#DDE3E8] px-4">
-              <i className="size-[10px] rounded-full bg-[#9FB0BF]" /><i className="size-[10px] rounded-full bg-[#9FB0BF]" /><i className="size-[10px] rounded-full bg-[#9FB0BF]" />
-              <i className="mx-auto h-[18px] w-[260px] rounded-full bg-white" />
+              <i className="size-[10px] rounded-full bg-[#F87171]" />
+              <i className="size-[10px] rounded-full bg-[#FBBF24]" />
+              <i className="size-[10px] rounded-full bg-[#34D399]" />
+              <span className="mx-auto flex h-[20px] w-[240px] items-center justify-center rounded-full bg-white text-[11px] font-bold text-[#5A6C7D]">
+                🔒 yourshop.in
+              </span>
             </div>
           </div>
 
@@ -90,9 +97,12 @@ export default function BuildStage() {
             <TabIcon d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21c0-9 16-9 16 0" />
           </div>
           <i data-tap className={`${layer} invisible size-[46px] rounded-full border-4 border-white bg-[#17231d]/45 opacity-0`} style={{ left: 422, top: 264 }} />
-          <div data-order className={`${layer} invisible flex items-center gap-3 rounded-[18px] bg-white py-3.5 pr-5 pl-3.5 whitespace-nowrap opacity-0 shadow-[0_24px_50px_rgba(0,0,0,.4)]`} style={{ left: 424, top: 188 }}>
+          <div data-order className={`${layer} invisible flex items-center gap-3 rounded-[18px] bg-white py-3.5 pr-5 pl-3.5 whitespace-nowrap opacity-0 shadow-[0_24px_50px_rgba(0,0,0,.4)]`} style={{ left: 404, top: 184 }}>
             <Tin colours={['#2F8F63', '#1B5F40']} className="h-11" />
-            <span className="text-[15px] leading-snug"><b className="block">Order placed</b>Arriving tomorrow</span>
+            <span className="text-[14px] leading-snug">
+              <b className="block text-[#081A3A]">Order paid via UPI ✓</b>
+              <span className="block text-[12px] font-semibold text-[#2F8F63]">WhatsApp sent · Invoice synced</span>
+            </span>
           </div>
         </div>
       </div>

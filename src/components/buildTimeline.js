@@ -53,6 +53,7 @@ export function buildTimeline({ wide, scrollTrigger }) {
   tl.fromTo([part('brand'), part('links')], { opacity: 0 }, { opacity: 1, duration: 0.8 }, 1.5)
   tl.fromTo('[data-service=website] [data-word]', { yPercent: 115 }, { yPercent: 0, duration: 1, ease: 'power3.out' }, 0.4)
   tl.fromTo('[data-service=website] p', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.8 }, 0.8)
+  tl.fromTo('[data-service=website] [data-chips]', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.7 }, 1.0)
 
   // 2. The same parts travel to their places in an app.
   tl.fromTo('[data-rig]', { scale: 1 }, { scale: wide ? 1.04 : 1.55, duration: 1.9 }, APP)
@@ -66,8 +67,10 @@ export function buildTimeline({ wide, scrollTrigger }) {
 
   tl.to('[data-service=website] [data-word]', { yPercent: -115, duration: 0.7, ease: 'power2.in' }, APP)
   tl.to('[data-service=website] p', { autoAlpha: 0, y: -12, duration: 0.5 }, APP)
+  tl.to('[data-service=website] [data-chips]', { autoAlpha: 0, y: -10, duration: 0.45 }, APP)
   tl.fromTo('[data-service=app] [data-word]', { yPercent: 115 }, { yPercent: 0, stagger: 0.12, duration: 1, ease: 'power3.out' }, APP + 0.75)
   tl.fromTo('[data-service=app] p', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.8 }, APP + 1.1)
+  tl.fromTo('[data-service=app] [data-chips]', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.7 }, APP + 1.3)
 
   // 3. A customer taps, and the order lands.
   tl.fromTo('[data-tap]', { autoAlpha: 0, scale: 1.7 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'power2.out' }, TAP)

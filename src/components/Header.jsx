@@ -8,8 +8,9 @@ import { Link, useRouter } from '../hooks/useRouter.jsx'
 
 export const links = [
   { label: 'Home', href: '/' },
+  { label: 'Solutions', href: '/solutions' },
   { label: 'Work', href: '/work' },
-  { label: 'What we build', href: '/services' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Pricing', href: '/pricing' },
 ]
 
@@ -39,7 +40,6 @@ export default function Header() {
   useEffect(() => {
     if (!open) return
     const onKey = (e) => e.key === 'Escape' && setOpen(false)
-    // The menu belongs to small screens; close it if the window grows past them.
     const wide = window.matchMedia('(min-width: 768px)')
     const onWide = () => wide.matches && setOpen(false)
     window.addEventListener('keydown', onKey)
@@ -51,7 +51,11 @@ export default function Header() {
   }, [open])
 
   const close = () => setOpen(false)
-  const current = (href) => (pathname === href ? 'page' : undefined)
+  const current = (href) => {
+    if (href === '/') return pathname === '/' ? 'page' : undefined
+    if (href === '/solutions' && (pathname === '/services' || pathname.startsWith('/solutions'))) return 'page'
+    return pathname === href || pathname.startsWith(`${href}/`) ? 'page' : undefined
+  }
 
   return (
     <header
@@ -62,13 +66,13 @@ export default function Header() {
           <Logo className="h-7 w-auto sm:h-8" />
         </Link>
 
-        <nav aria-label="Main" className="hidden gap-0.5 md:flex lg:gap-1.5">
+        <nav aria-label="Main" className="hidden gap-0.5 md:flex lg:gap-1">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
               aria-current={current(l.href)}
-              className="rounded-full px-3 py-2 text-[19px] whitespace-nowrap lg:px-4 font-bold outline-current transition-colors hover:bg-current/10 aria-[current=page]:bg-current/14"
+              className="rounded-full px-3 py-2 text-[18px] whitespace-nowrap lg:px-4 font-bold outline-current transition-colors hover:bg-current/10 aria-[current=page]:bg-current/14"
             >
               {l.label}
             </Link>
@@ -76,7 +80,7 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2.5 justify-self-end">
-          <a href={telLink} className="mr-2 hidden rounded-md text-[19px] font-bold whitespace-nowrap decoration-2 underline-offset-6 outline-current hover:underline xl:block">
+          <a href={telLink} className="mr-2 hidden rounded-md text-[18px] font-bold whitespace-nowrap decoration-2 underline-offset-6 outline-current hover:underline xl:block">
             {site.phone}
           </a>
           <ThemeToggle />
