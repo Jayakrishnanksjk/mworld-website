@@ -107,10 +107,28 @@ export default function Footer() {
 
           <div className="mt-6 border-t border-white/10 pt-5">
             <p className="text-xs font-extrabold tracking-wider text-white/75 uppercase">DMS Ecosystem</p>
-            <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-              <a href="https://dms.family/" {...newTab} className="font-semibold text-foot-muted hover:text-white">dms.family ↗</a>
-              <a href="https://labm.in/" {...newTab} className="font-semibold text-foot-muted hover:text-white">labm.in ↗</a>
-            </div>
+            <ul className="mt-2.5 space-y-1 text-sm">
+              <li>
+                <a href="https://dms.family/" {...newTab} className="font-semibold text-foot-muted transition-colors hover:text-white">
+                  dms.family ↗
+                </a>
+              </li>
+              <li>
+                <a href="https://labm.in/" {...newTab} className="font-semibold text-foot-muted transition-colors hover:text-white">
+                  Labm (labm.in) ↗
+                </a>
+              </li>
+              <li>
+                <a href="https://mstream.in/" {...newTab} className="font-semibold text-foot-muted transition-colors hover:text-white">
+                  CMS Platform (mstream.in) ↗
+                </a>
+              </li>
+              <li>
+                <a href="https://primeads.ai/" {...newTab} className="font-semibold text-foot-muted transition-colors hover:text-white">
+                  PrimeAds (primeads.ai) ↗
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
