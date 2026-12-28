@@ -22,6 +22,7 @@ const WorkPage = lazy(() => import('./pages/WorkPage.jsx'))
 const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage.jsx'))
 const BlogPage = lazy(() => import('./pages/BlogPage.jsx'))
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage.jsx'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'))
 const LegalPage = lazy(() => import('./pages/LegalPage.jsx'))
 
 function HomePage() {
@@ -99,7 +100,11 @@ function Pages() {
     return <LegalPage type="refund" />
   }
 
-  return <HomePage />
+  if (pathname === '/') {
+    return <HomePage />
+  }
+
+  return <NotFoundPage />
 }
 
 export default function App() {

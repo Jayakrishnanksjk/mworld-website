@@ -13,7 +13,7 @@ export const solutions = [
     steps: [
       { title: 'We plan the pages', text: 'What customers ask you most decides what goes first.' },
       { title: 'We design it', text: 'Your logo, colours and photos, laid out for phones first.' },
-      { title: 'We set it up for Google', text: 'Page titles, descriptions and a map listing that match your business.' },
+      { title: 'We set it up for Google', text: 'Page titles and descriptions that say what you do and where.' },
       { title: 'It goes live', text: 'With call and WhatsApp buttons, and a QR code for your counter.' },
     ],
     capabilities: [

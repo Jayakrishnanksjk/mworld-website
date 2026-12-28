@@ -1,3 +1,4 @@
+import NotFoundPage from './NotFoundPage.jsx'
 import Quote from '../components/Quote.jsx'
 import { getProjectBySlug, projects } from '../data/projects.js'
 import { Link, usePageMeta } from '../hooks/useRouter.jsx'
@@ -5,7 +6,11 @@ import { Link, usePageMeta } from '../hooks/useRouter.jsx'
 const phoneFrame = 'rounded-[clamp(20px,2.4vw,34px)] border-[clamp(4px,.5vw,7px)] border-[#081a3a]'
 
 export default function ProjectDetailPage({ slug }) {
-  const p = getProjectBySlug(slug) ?? projects[0]
+  const project = getProjectBySlug(slug)
+  return project ? <Project p={project} /> : <NotFoundPage />
+}
+
+function Project({ p }) {
   const next = projects[(projects.indexOf(p) + 1) % projects.length]
   const concept = p.made.includes('concept')
   const screens = [...p.phones, ...(p.sides ?? [])]

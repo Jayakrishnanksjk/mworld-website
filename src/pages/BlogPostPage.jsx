@@ -1,10 +1,15 @@
+import NotFoundPage from './NotFoundPage.jsx'
 import Button from '../components/Button.jsx'
 import { blogPosts, getBlogPostBySlug } from '../data/blog.js'
 import { getSolutionBySlug } from '../data/solutions.js'
 import { Link, usePageMeta } from '../hooks/useRouter.jsx'
 
 export default function BlogPostPage({ slug }) {
-  const post = getBlogPostBySlug(slug) ?? blogPosts[0]
+  const post = getBlogPostBySlug(slug)
+  return post ? <Post post={post} /> : <NotFoundPage />
+}
+
+function Post({ post }) {
   const related = getSolutionBySlug(post.relatedSolution)
   const more = blogPosts.filter((p) => p !== post)
   usePageMeta(`${post.title} | 1000X`, post.excerpt)

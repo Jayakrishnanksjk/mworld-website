@@ -16,7 +16,7 @@ const docs = {
         p: 'We use your details solely to respond to your enquiry, prepare project estimates and architecture proposals, deliver contracted website/app services, and provide ongoing customer support. We never sell or rent your personal data.',
       },
       {
-        h: 'Data security & contact',
+        h: 'Data security and contact',
         p: `We apply reasonable technical and organisational safeguards to protect client data. To request access, correction, or deletion of your information, email ${site.email} or call ${site.phone}.`,
       },
     ],
@@ -24,14 +24,14 @@ const docs = {
   terms: {
     title: 'Terms and conditions',
     updated: 'December 2026',
-    intro: `These Terms & Conditions govern the use of this website and digital design, development, and integration services provided by ${site.company} (1000X, a DMS company).`,
+    intro: `These terms and conditions govern the use of this website and digital design, development, and integration services provided by ${site.company} (1000X, a DMS company).`,
     sections: [
       {
-        h: 'Scope & proposals',
+        h: 'Scope and proposals',
         p: 'Every website, e-commerce store, mobile app, or API/Tally integration project begins with a written scope, timeline, and transparent quote agreed upon before work starts. GST applies as per Indian tax regulations.',
       },
       {
-        h: 'Ownership & deliverables',
+        h: 'Ownership and deliverables',
         p: 'Upon full payment of agreed project milestones, clients receive ownership of their custom brand content, domain configurations, and agreed deliverables as defined in the project statement of work.',
       },
       {
@@ -54,7 +54,7 @@ const docs = {
         p: 'For custom websites, e-commerce stores, and mobile apps in progress, completed and approved milestones are non-refundable. Any unused advance for upcoming unstarted stages can be refunded upon written cancellation.',
       },
       {
-        h: 'Support & queries',
+        h: 'Support and queries',
         p: `For any billing, GST invoice, or cancellation requests, contact our team at ${site.email} or ${site.phone} (${site.hours}).`,
       },
     ],

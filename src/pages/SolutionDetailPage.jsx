@@ -1,3 +1,4 @@
+import NotFoundPage from './NotFoundPage.jsx'
 import Button from '../components/Button.jsx'
 import Drawing from '../components/Drawing.jsx'
 import Questions from '../components/Questions.jsx'
@@ -11,7 +12,11 @@ import { whatsappLink } from '../data/site.js'
 import { Link, usePageMeta } from '../hooks/useRouter.jsx'
 
 export default function SolutionDetailPage({ slug }) {
-  const s = getSolutionBySlug(slug) ?? solutions[0]
+  const solution = getSolutionBySlug(slug)
+  return solution ? <Solution s={solution} /> : <NotFoundPage />
+}
+
+function Solution({ s }) {
   const project = s.project && getProjectBySlug(s.project)
   usePageMeta(`${s.name} | 1000X`, s.summary)
 

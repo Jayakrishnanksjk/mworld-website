@@ -19,7 +19,10 @@ Open the address it prints (usually http://localhost:5173).
 | --- | --- |
 | Phone, WhatsApp, email, services, quote form options | `src/data/site.js` |
 | Website price, the offer and its last day, what is included, steps, questions | `src/data/offer.js` |
-| Portfolio projects and the changing headline | `src/data/projects.js` |
+| Customer reviews (hidden until there is one) | `src/data/reviews.js` |
+| Services and their pages | `src/data/solutions.js` |
+| Blog articles | `src/data/blog.js` |
+| Portfolio projects and the opening screen | `src/data/projects.js` |
 | Project screenshots (desktop 1280 x 800, one or more phone screens) | `src/assets/work/` |
 | The build animation in "What we build" | `src/components/buildParts.js`, `buildTimeline.js` |
 | Colours and fonts | `src/index.css` (`@theme`) |
@@ -46,3 +49,7 @@ the request filled in, addressed to `email`. Validate and rate-limit on the serv
 ## Publish it
 
 `npm run build` creates a `dist` folder. Upload its contents to the root of your domain on any static host.
+
+The build also writes one HTML file per page (so links shared on WhatsApp show the
+right title), `sitemap.xml` and `robots.txt`. They use the project's main domain on
+Vercel. On another host, set `SITE_URL` before building.
