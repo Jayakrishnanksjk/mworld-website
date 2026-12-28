@@ -1,19 +1,208 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-IN">
 <head>
-<meta charset="UTF-8">
-<title>Supreme Plaza: design concept</title>
-    <meta name="robots" content="noindex">
-<meta name="claude:search" content="Landing page for Supreme Plaza, a margin free supermarket at Mukkada, Kundara. Visitors tap illustrated groceries on a shelf to build a shopping list and send it on WhatsApp, and find departments, wholesale enquiries, opening hours and directions. Bright yellow, deep purple and red, with Malayalam names.">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Margin free supermarket at Mukkada, Kundara, Kollam. Wholesale and retail groceries, vegetables, bakery, household and stationery. Open every day from 9 am.">
+<title>Supreme Plaza: design concept</title>
+<meta name="description" content="A website design concept for Supreme Plaza Super Market, Kundara, by mWorld.">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFC81E">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23D81F2A'/%3E%3Cpath d='M8 12h16l-2 13H10zM12 12a4 4 0 0 1 8 0' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-CDcLwWjR.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-ZuNZMns5.css">
+<style>
+@font-face{font-family:Anek Malayalam Variable;font-style:normal;font-display:swap;font-weight:100 800;font-stretch:75% 125%;src:url(assets/anek-malayalam-latin-ext-wdth-normal-aBHqWprn.woff2)format("woff2-variations");unicode-range:U+0,U+D,U+20,U+A0,U+300-301,U+303-304,U+308,U+1E9E,U+20B9}
+@font-face{font-family:Anek Malayalam Variable;font-style:normal;font-display:swap;font-weight:100 800;font-stretch:75% 125%;src:url(assets/anek-malayalam-malayalam-wdth-normal-BbjU88b1.woff2)format("woff2-variations");unicode-range:U+0,U+D,U+20,U+A0,U+307,U+D00-D0C,U+D0E-D10,U+D12-D44,U+D46-D48,U+D4A-D4F,U+D54-D63,U+D66-D7F,U+200B-200D,U+20B9,U+25CC}
+@font-face{font-family:Anek Malayalam Variable;font-style:normal;font-display:swap;font-weight:100 800;font-stretch:75% 125%;src:url(assets/anek-malayalam-latin-wdth-normal-CSdhn1xR.woff2)format("woff2-variations");unicode-range:U+0,U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2212,U+2215}
+@font-face{font-family:Anek Malayalam Variable;font-style:normal;font-display:swap;font-weight:100 800;font-stretch:75% 125%;src:url(assets/anek-malayalam-extra-wdth-normal-bmwI3jkS.woff2)format("woff2-variations");unicode-range:U+302,U+30A,U+327,U+2007-2008,U+200A,U+2070,U+2074-2079,U+2080-2089,U+2219,U+FB01-FB02}
+
+:root{--yellow:#FFC81E;--plum:#35103F;--red:#C91822;--green:#0B6B34;--paper:#FFFBF0;--line:#E9DFC6;--soft:#6A5470}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--plum);font:400 18px/1.5 "Anek Malayalam Variable","Anek Malayalam",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}ul{list-style:none}img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit}
+h1,h2{font-weight:800;font-stretch:112%;line-height:1;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(44px,5.3vw,84px)}h2{font-size:clamp(34px,3.7vw,56px)}h3{font-weight:750;line-height:1.15}
+.wrap{width:min(1280px,100% - 40px);margin-inline:auto}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:3px 26px 0;border:0;border-radius:12px;background:var(--plum);color:#fff;font-weight:650;text-decoration:none;transition:background .2s}
+.btn:hover{background:#552063}.btn.green{background:var(--green)}.btn.green:hover{background:#08552A}.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.btn.line:hover{background:rgba(53,16,63,.08)}
+header{position:sticky;top:0;z-index:20;background:var(--yellow)}
+header .wrap{display:flex;align-items:center;gap:32px;height:76px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto;line-height:1.05}.logo svg{width:42px;flex:none}.logo b{display:block;white-space:nowrap;font-size:21px;font-weight:800;font-stretch:112%}.logo span span{font-size:15px}
+nav{display:flex;gap:28px;font-weight:600}nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+header .btn{white-space:nowrap;flex:none;min-height:48px;padding-inline:20px}
+
+.hero{background:var(--yellow);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);min-height:min(860px,calc(100svh - 76px))}
+.say{padding:48px 48px 56px max(20px,calc((100vw - 1280px)/2));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px}
+.say p{font-size:20px;max-width:30em}
+.now{display:flex;align-items:center;gap:10px;font-weight:650}.now i{width:12px;height:12px;border-radius:50%;background:var(--red)}.now.open i{background:var(--green)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.shot{position:relative;overflow:clip;border-radius:36px 0 0 0}.shot img{position:absolute;inset:0;animation:in 1.6s cubic-bezier(.2,.8,.2,1) both}@keyframes in{from{transform:scale(1.06)}}
+
+.shop{padding-block:clamp(56px,7vw,104px)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 48px;margin-bottom:36px}.top p{max-width:30em}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:40px;align-items:start}
+.goods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}
+.item{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
+.pic{position:relative;display:block;aspect-ratio:1;border-radius:18px;overflow:clip;background:var(--line)}
+.pic img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}.item:hover img{transform:scale(1.06)}
+.pic::after{content:"";position:absolute;inset:0;border-radius:18px;box-shadow:inset 0 0 0 0 var(--yellow);transition:box-shadow .2s}.on .pic::after{box-shadow:inset 0 0 0 6px var(--yellow)}
+.add{position:absolute;z-index:1;right:12px;bottom:12px;display:grid;place-items:center;min-width:44px;height:44px;padding:0 12px;border-radius:22px;background:#fff;font-weight:750;font-size:20px;line-height:1;transition:background .2s}.item:hover .add,.on .add{background:var(--yellow)}
+.item b{display:block;margin-top:12px;font-size:19px;font-weight:700;line-height:1.2}.item small{display:flex;justify-content:space-between;gap:8px;font-size:15px;color:var(--soft)}
+
+.slip{position:sticky;top:96px;background:#fff;border-radius:22px;padding:24px;box-shadow:0 18px 50px rgba(53,16,63,.12)}
+.slip header{all:unset;display:flex;justify-content:space-between;align-items:center;min-height:44px}.slip h3{font-size:26px;font-weight:800;font-stretch:108%}
+.slip .clear{border:0;background:none;padding:10px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.slip li{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.slip li img{width:44px;height:44px;border-radius:10px;flex:none}.slip li span{flex:1;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.slip li button{width:44px;height:44px;border:0;border-radius:10px;background:#F6EFDD;font-size:21px;font-weight:700;line-height:1}.slip li output{min-width:22px;text-align:center;font-weight:700}
+.slip .none{padding:12px 0 18px;color:var(--soft)}
+.slip #rows{max-height:318px;overflow-y:auto}
+.slip form{display:flex;gap:8px;margin:14px 0 8px}.slip input[type=text]{width:100%;height:50px;padding:3px 14px 0;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:17px}.slip input::placeholder{color:#75637A;opacity:1}
+.slip form .btn{min-height:50px;padding-inline:18px}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;padding:0;margin:8px 0 14px}.how label{position:relative;display:grid;place-items:center;min-height:50px;border:2px solid var(--line);border-radius:12px;font-weight:600;font-size:16px;cursor:pointer;padding-top:3px}.how input{position:absolute;opacity:0;inset:0}.how label:has(:checked){background:var(--yellow);border-color:var(--yellow)}.how label:has(:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.slip .btn.green{width:100%}.slip .note{margin-top:12px;font-size:15px;color:var(--soft)}
+
+.aisles{background:var(--plum);color:#fff;padding-block:clamp(56px,7vw,104px)}.aisles h2{margin-bottom:36px}
+.mosaic{display:grid;grid-template-columns:1.05fr 1fr 1fr;grid-template-rows:330px 330px;gap:18px}
+.dept{position:relative;border-radius:22px;overflow:clip}.dept:first-child{grid-row:span 2}
+.dept img{transition:transform 1s cubic-bezier(.2,.8,.2,1)}.dept:hover img{transform:scale(1.045)}
+.dept::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(24,5,30,.9) 72%)}
+.dept div{position:absolute;z-index:1;inset:auto 24px 20px}.dept h3{font-size:27px}.dept p{line-height:1.35}.dept .ml{font-weight:600;color:var(--yellow)}
+
+.bulk{background:var(--red);color:#fff;display:grid;grid-template-columns:1fr 1fr}
+.bulk figure{position:relative;min-height:440px}.bulk img{position:absolute;inset:0}
+.bulk>div{padding:clamp(48px,6vw,96px) max(20px,calc((100vw - 1280px)/2)) clamp(48px,6vw,96px) clamp(24px,5vw,80px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px}.bulk p{max-width:34em}
+.bulk .btn{background:var(--yellow);color:var(--plum)}.bulk .btn:hover{background:#fff}.bulk .btn.line{background:none;color:#fff}.bulk .btn.line:hover{background:rgba(255,255,255,.14)}.bulk :focus-visible{outline-color:#fff}
+
+.visit{padding-block:clamp(56px,7vw,104px)}.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px clamp(40px,7vw,110px)}
+address{font-style:normal;font-size:22px;line-height:1.4;margin:24px 0 10px}.visit .acts{margin-top:26px}
+.hours li{display:grid;grid-template-columns:7em 1fr auto;gap:16px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.hours i{height:10px;border-radius:5px;background:var(--line);overflow:clip}.hours i::after{content:"";display:block;height:100%;margin-left:var(--a);width:var(--b);border-radius:5px;background:var(--plum)}.hours .today{font-weight:750}.hours .today i::after{background:var(--red)}
+.visit h3{font-size:27px;margin-bottom:10px}
+footer{background:var(--plum);color:#fff}footer .wrap{display:flex;flex-wrap:wrap;gap:20px 56px;align-items:center;padding-block:36px}footer a{text-decoration:none}footer a:not(.logo):hover{text-decoration:underline}.tel{display:flex;flex-wrap:wrap;gap:4px 24px}.tel a{padding:9px 0}
+.credit{background:#260A2E;color:#E6D9EA;font-size:15px;text-align:center;padding:16px 20px}
+.bar{display:none}
+@media(max-width:1080px){.cols{grid-template-columns:minmax(0,1fr)}.slip{position:static;max-width:560px}.goods{grid-template-columns:repeat(4,minmax(0,1fr))}.slip #rows{max-height:none}nav{display:none}
+.bar:not([hidden]){display:flex;position:fixed;z-index:30;inset:auto 16px 16px;box-shadow:0 10px 30px rgba(53,16,63,.35)}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.say{padding:26px 20px 30px;gap:18px}.say p{font-size:18px}.shot{height:340px;border-radius:26px 26px 0 0}
+.goods{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:12px}.dept{height:230px}.dept:first-child,.dept:nth-child(2){grid-row:auto;grid-column:span 2}.dept div{inset:auto 16px 14px}.dept:nth-child(n+3) h3{font-size:21px}.dept:nth-child(5){grid-column:span 2;height:190px}.dept:nth-child(n+3) .ml{font-size:15px;overflow-wrap:anywhere}.dept:nth-child(3) p:last-child,.dept:nth-child(4) p:last-child{display:none}
+.bulk,.visit .wrap{grid-template-columns:minmax(0,1fr)}.bulk figure{min-height:260px}}
+@media(max-width:480px){header .wrap{height:68px;gap:12px}header .logo b{font-size:19px}.slip{padding:18px}.hours li{grid-template-columns:6em 1fr auto;font-size:16px;gap:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<div id="root"></div>
-    <p style="margin:0;padding:18px 24px;background:#35103f;color:#fff;font-size:15px;line-height:1.5;text-align:center">Design concept for Supreme Plaza. Designed by <a href="../../index.html" style="color:inherit;text-decoration:underline">mWorld</a></p>
+<header><div class="wrap">
+<a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#C91822"/><path d="M8 12h16l-2 13H10zM12 12a4 4 0 0 1 8 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg><span><b>Supreme Plaza</b><span lang="ml">സുപ്രീം പ്ലാസ</span></span></a>
+<nav aria-label="Main"><a href="#shop">Make a list</a><a href="#aisles">Departments</a><a href="#wholesale">Wholesale</a><a href="#visit">Find us</a></nav>
+<a class="btn" href="tel:+919846388404" aria-label="Call 98463 88404">Call us</a>
+</div></header>
+
+<main id="top">
+<section class="hero">
+<div class="say">
+<h1>Everything on your list, in one shop</h1>
+<p>Supreme Plaza is a margin free supermarket at Mukkada, Kundara. Fresh vegetables, groceries and home needs, wholesale and retail, since 2003.</p>
+<div class="acts"><a class="btn" href="#shop">Make your list</a><a class="btn line" href="#visit">Get directions</a></div>
+<p class="now" id="now"><i></i><span></span></p>
+</div>
+<div class="shot"><img src="img/hero.jpg" width="1254" height="814" alt="Supermarket shelves full of greens, peppers, cucumbers and cabbage" fetchpriority="high"></div>
+</section>
+
+<section class="shop" id="shop"><div class="wrap">
+<div class="top"><h2>Tap what you need</h2><p>Send the list on WhatsApp. The shop replies with stock and the total.</p></div>
+<div class="cols">
+<div class="goods" id="goods"></div>
+<section class="slip" id="list" aria-label="Your shopping list">
+<header><h3>Your list</h3><button class="clear" id="clear" type="button" hidden>Clear</button></header>
+<div id="rows" aria-live="polite"></div>
+<form id="other"><input type="text" id="extra" maxlength="60" placeholder="Something else" aria-label="Add something else"><button class="btn">Add</button></form>
+<input type="text" id="name" maxlength="60" autocomplete="name" placeholder="Your name (optional)" aria-label="Your name, optional">
+<fieldset class="how"><label><input type="radio" name="mode" value="collect" checked>I’ll collect it</label><label><input type="radio" name="mode" value="deliver">Ask for delivery</label></fieldset>
+<a class="btn green" id="send" target="_blank" rel="noreferrer">Message us on WhatsApp</a>
+<p class="note">Nothing is charged here.</p>
+</section>
+</div>
+</div></section>
+
+<section class="aisles" id="aisles"><div class="wrap">
+<h2>What’s in the shop</h2>
+<div class="mosaic">
+<article class="dept"><img src="img/d-staples.jpg" loading="lazy" alt="Turmeric, coriander seeds and cinnamon in open baskets"><div><h3>Rice, spices and staples</h3><p class="ml" lang="ml">അരിയും പലചരക്കും</p><p>Rice, atta, sugar, pulses, spices, tea and cooking oil.</p></div></article>
+<article class="dept"><img src="img/d-veg.jpg" loading="lazy" alt="Fresh greens in baskets along a shop shelf"><div><h3>Vegetables and fruit</h3><p class="ml" lang="ml">പച്ചക്കറിയും പഴങ്ങളും</p><p>Onions, tomatoes, bananas and the day’s greens.</p></div></article>
+<article class="dept"><img src="img/d-bakery.jpg" loading="lazy" alt="A basket of bread and buns"><div><h3>Bakery</h3><p class="ml" lang="ml">ബേക്കറി</p><p>Bread, buns, biscuits, chips and tea-time snacks.</p></div></article>
+<article class="dept"><img src="img/d-soap.jpg" loading="lazy" alt="Four wrapped bars of soap on a wooden table"><div><h3>Soap and home</h3><p class="ml" lang="ml">സോപ്പും വീട്ടുസാധനങ്ങളും</p><p>Soap, baby care, washing and cleaning.</p></div></article>
+<article class="dept"><img src="img/d-school.jpg" loading="lazy" alt="Coloured pencils in a row on blue"><div><h3>Stationery and toys</h3><p class="ml" lang="ml">സ്റ്റേഷനറിയും കളിപ്പാട്ടങ്ങളും</p><p>Notebooks, pens, school supplies and toys.</p></div></article>
+</div>
+</div></section>
+
+<section class="bulk" id="wholesale">
+<figure><img src="img/chilli-sack.jpg" loading="lazy" alt="A jute sack full of dried red chillies"></figure>
+<div><h2>Buying for a canteen or a function?</h2><p>Shops, hotels, caterers and hostels can ask for a wholesale rate. Tell us the items, the quantity and the day you need them.</p>
+<div class="acts"><a class="btn" id="bulk" target="_blank" rel="noreferrer">Ask for a wholesale rate</a><a class="btn line" href="tel:04742522141">Call 0474 252 2141</a></div></div>
+</section>
+
+<section class="visit" id="visit"><div class="wrap">
+<div><h2>Opposite St Antony’s Shrine, Mukkada</h2>
+<address>Supreme Plaza Super Market<br>Mukkada, Kundara<br>Kollam, Kerala 691501</address>
+<p>About half a kilometre from Kundara railway station. Rated 4.8 on Google, from 38 reviews.</p>
+<div class="acts"><a class="btn" target="_blank" rel="noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Supreme%20Plaza%20Super%20Market%20Kundara&amp;query_place_id=ChIJ0essvmsJBjsRUpDFc775xpY">Open in Google Maps</a><a class="btn line" href="tel:+919846388404">98463 88404</a></div></div>
+<div><h3>Opening hours</h3><ul class="hours" id="hours"></ul></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#C91822"/><path d="M8 12h16l-2 13H10zM12 12a4 4 0 0 1 8 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg><span><b>Supreme Plaza</b><span lang="ml">സുപ്രീം പ്ലാസ</span></span></a>
+<div class="tel"><a href="tel:+919846388404">98463 88404</a><a href="tel:04742522141">0474 252 2141</a><a href="tel:04742522140">0474 252 2140</a><a href="mailto:supremeplasa@gmail.com">supremeplasa@gmail.com</a><a href="https://www.facebook.com/supremeplaza/" target="_blank" rel="noreferrer">Facebook</a></div>
+</div></footer>
+<p class="credit">Design concept for Supreme Plaza. Designed by <a href="../../index.html">mWorld</a>. Photos are from Unsplash and do not show the shop.</p>
+<a class="btn bar" id="bar" href="#list" hidden></a>
+
+<script>
+{
+// The goods on the front page: photo in img/, name, Malayalam name, pack
+const GOODS=[['rice','Rice','അരി','1 kg'],['tomato','Tomato','തക്കാളി','1 kg'],['banana','Banana','പഴം','1 kg'],['egg','Eggs','മുട്ട','6 pack'],['onion','Onion','സവാള','1 kg'],['milk','Milk','പാൽ','500 ml'],['coconut','Coconut','തേങ്ങ','1 piece'],['bread','Bread','ബ്രെഡ്','1 loaf'],['tea','Tea','ചായപ്പൊടി','250 g'],['chilli','Chilli powder','മുളകുപൊടി','100 g'],['sugar','Sugar','പഞ്ചസാര','1 kg'],['oil','Cooking oil','എണ്ണ','1 litre']];
+// Opening and closing hour, Sunday first
+const DAYS=[['Sunday',9,14],['Monday',9,21],['Tuesday',9,21],['Wednesday',9,21],['Thursday',9,21],['Friday',9,21],['Saturday',9,21]];
+const $=id=>document.getElementById(id),KEY='supreme-plaza-list';
+const wa=t=>'https://wa.me/919846388404?text='+encodeURIComponent(t),hr=h=>(h%12||12)+(h<12?' am':' pm');
+let s={qty:{},name:'',mode:'collect'};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.qty)s={qty:o.qty,name:o.name||'',mode:o.mode==='deliver'?'deliver':'collect'}}catch{}
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const known=k=>GOODS.find(g=>g[0]===k);
+
+for(const [id,name,ml,unit] of GOODS){
+ const pic=el('span',{className:'pic'},el('img',{src:'img/'+id+'.jpg',alt:'',loading:'lazy',width:480,height:480}),el('span',{className:'add',textContent:'+'}));
+ const m=el('span',{textContent:ml,lang:'ml'});
+ const b=el('button',{type:'button',className:'item',onclick:()=>change(id,1)},pic,el('b',{textContent:name}),el('small',{},m,el('span',{textContent:unit})));
+ b.dataset.id=id;$('goods').append(b)}
+
+function change(k,by){const n=Math.min(99,(s.qty[k]||0)+by);if(n>0)s.qty[k]=n;else delete s.qty[k];draw()}
+function draw(){
+ const keys=Object.keys(s.qty),label=k=>known(k)?.[1]??k.replace(/^\+/,'');
+ for(const b of $('goods').children){const n=s.qty[b.dataset.id]||0;b.classList.toggle('on',n>0);b.querySelector('.add').textContent=n||'+';b.setAttribute('aria-label','Add '+label(b.dataset.id)+(n?', '+n+' on your list':''))}
+ $('rows').replaceChildren(keys.length?el('ul',{},...keys.map(k=>{const row=el('li'),g=known(k);if(g)row.append(el('img',{src:'img/'+k+'.jpg',alt:''}));
+  const btn=(t,by,say)=>{const b=el('button',{type:'button',textContent:t,onclick:()=>change(k,by)});b.setAttribute('aria-label',say+' '+label(k));return b};
+  row.append(el('span',{textContent:label(k)}),btn('−',-1,'One less'),el('output',{textContent:s.qty[k]}),btn('+',1,'One more'));return row})):el('p',{className:'none',textContent:'Nothing here yet. Tap a photo, or type an item below.'}));
+ $('clear').hidden=!keys.length;
+ const who=s.name.trim();
+ $('send').href=wa(keys.length?['Hello Supreme Plaza'+(who?', this is '+who:'')+'. Here is my shopping list:',...keys.map(k=>'- '+label(k)+': '+s.qty[k]+(known(k)?' x '+known(k)[3]:'')),s.mode==='deliver'?'Can you deliver this? Please tell me the total.':'I will collect it from the shop. Please tell me the total.'].join('\n'):'Hello Supreme Plaza, I would like to order some items.');
+ $('send').textContent=keys.length?'Send list on WhatsApp':'Message us on WhatsApp';
+ bar();try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}}
+let seen=false;
+const bar=()=>{const n=Object.keys(s.qty).length;$('bar').hidden=!n||seen;$('bar').textContent='See your list, '+n+(n===1?' item':' items')};
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;bar()},{rootMargin:'0px 0px -90px'}).observe($('list'));
+$('other').onsubmit=e=>{e.preventDefault();const v=$('extra').value.trim();if(v){change('+'+v,1);$('extra').value=''}};
+$('clear').onclick=()=>{s.qty={};draw()};
+$('name').value=s.name;$('name').oninput=e=>{s.name=e.target.value;draw()};
+for(const r of document.getElementsByName('mode')){r.checked=r.value===s.mode;r.onchange=()=>{s.mode=r.value;draw()}}
+$('bulk').href=wa('Hello Supreme Plaza, I need a wholesale rate.\nItems and quantity: \nNeeded by: ');
+
+function clock(){const d=new Date(Date.now()+198e5),day=d.getUTCDay(),t=d.getUTCHours()+d.getUTCMinutes()/60,[,a,b]=DAYS[day],open=t>=a&&t<b; // India time
+ $('now').classList.toggle('open',open);$('now').lastElementChild.textContent=open?'Open now, until '+hr(b):t<a?'Opens today at '+hr(a):'Closed now, opens tomorrow at '+hr(DAYS[(day+1)%7][1]);
+ $('hours').replaceChildren(...[1,2,3,4,5,6,0].map(i=>{const [n,x,y]=DAYS[i],bar=el('i');bar.style.setProperty('--a',(x-8)/14*100+'%');bar.style.setProperty('--b',(y-x)/14*100+'%');return el('li',{className:i===day?'today':''},el('span',{textContent:n}),bar,el('span',{textContent:hr(x)+' to '+hr(y)}))}))}
+clock();setInterval(clock,30000);draw();
+}
+</script>
 </body>
 </html>

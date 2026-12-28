@@ -160,16 +160,16 @@ export const projects = [
   {
     name: 'Supreme Plaza',
     tab: 'Supreme',
-    text: 'A supermarket in Kundara. Shoppers tap groceries on the shelf to make a list, then send it to the shop on WhatsApp.',
+    text: 'A supermarket in Kundara. Shoppers tap photos of groceries to make a list, then send it to the shop on WhatsApp.',
     // Change to 'Website' once the client has signed and the site is live.
     made: 'Website design concept',
     link: { label: 'View the design', href: 'concepts/supreme-plaza/index.html' },
     colour: '#4D2259',
     ink: '#FFFFFF',
-    web: { src: supremeWeb, alt: 'Supreme Plaza home page with groceries on a shelf' },
+    web: { src: supremeWeb, alt: 'Supreme Plaza home page with shelves of fresh vegetables' },
     phones: [
       { src: supremeHome, alt: 'Supreme Plaza home page on a phone' },
-      { src: supremeShelf, alt: 'The grocery shelf on a phone' },
+      { src: supremeShelf, alt: 'Grocery photos to tap on the Supreme Plaza page' },
       { src: supremeAisles, alt: 'Supreme Plaza departments on a phone' },
     ],
   },
@@ -191,17 +191,17 @@ export const projects = [
   },
   {
     name: 'Aryaas Park',
-    text: 'A vegetarian restaurant opposite Trivandrum Central. Travellers see the menu, the opening hours and the way from the platform.',
+    text: 'A vegetarian restaurant in Panampilly Nagar, Kochi. Visitors see the menu, the opening hours and how to get there.',
     // Change to 'Website' once the client has signed and the site is live.
     made: 'Website design concept',
     link: { label: 'View the design', href: 'concepts/aryaas-park/index.html' },
-    colour: '#0B3D24',
+    colour: '#12391F',
     ink: '#FFFFFF',
-    web: { src: parkWeb, alt: 'Aryaas Park home page with a long ghee roast on a banana leaf' },
+    web: { src: parkWeb, alt: 'Aryaas Park home page with a photo of a long dosa, sambar and chutneys' },
     phones: [
       { src: parkHome, alt: 'Aryaas Park home page on a phone' },
       { src: parkDishes, alt: 'Aryaas Park favourite dishes on a phone' },
-      { src: parkVisit, alt: 'Aryaas Park address and hours on a phone' },
+      { src: parkVisit, alt: 'Aryaas Park lunch and dinner section on a phone' },
     ],
   },
 ]
