@@ -2,21 +2,17 @@ import { lazy, Suspense } from 'react'
 import OfferBar from './components/OfferBar.jsx'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
-import ClientStrip from './components/ClientStrip.jsx'
-import SolutionsGrid from './components/SolutionsGrid.jsx'
-import UniqueSuite from './components/UniqueSuite.jsx'
+import Extras from './components/Extras.jsx'
 import Work from './components/Work.jsx'
-import PerformanceSEO from './components/PerformanceSEO.jsx'
 import Reasons from './components/Reasons.jsx'
-import Testimonials from './components/Testimonials.jsx'
 import Price from './components/Price.jsx'
 import Services from './components/Services.jsx'
-import BlogPreview from './components/BlogPreview.jsx'
 import Steps from './components/Steps.jsx'
 import Questions from './components/Questions.jsx'
 import Quote from './components/Quote.jsx'
 import Footer from './components/Footer.jsx'
 import WhatsAppButton from './components/WhatsAppButton.jsx'
+import { price, readyIn } from './data/offer.js'
 import { useSmoothScroll } from './hooks/useSmoothScroll.js'
 import { RouterProvider, usePageMeta, useRouter } from './hooks/useRouter.jsx'
 
@@ -29,23 +25,15 @@ const BlogPostPage = lazy(() => import('./pages/BlogPostPage.jsx'))
 const LegalPage = lazy(() => import('./pages/LegalPage.jsx'))
 
 function HomePage() {
-  usePageMeta(
-    '1000X — Websites, Mobile Apps, E-Commerce & Custom Integrations',
-    '1000X designs and builds fast, SEO-enabled websites, Android & iOS apps, e-commerce stores, Group Shopping, Multi-Shop marketplaces, Delivery Partner apps, WhatsApp & billing system integrations.',
-  )
+  usePageMeta('1000X: websites and apps that bring you customers', '1000X designs and builds websites, online stores and mobile apps in Kerala. See our work, prices and what you get.')
   return (
     <>
       <Hero />
-      <ClientStrip />
-      <SolutionsGrid />
-      <UniqueSuite />
       <Work />
-      <PerformanceSEO />
       <Reasons />
-      <Testimonials />
       <Price />
       <Services />
-      <BlogPreview />
+      <Extras />
       <Steps />
       <Questions />
       <Quote />
@@ -54,12 +42,10 @@ function HomePage() {
 }
 
 function PricingPage() {
-  usePageMeta(
-    'Pricing — Websites from ₹4,999, E-Commerce & Custom Apps | 1000X',
-    'Transparent pricing for business websites, e-commerce stores with payment gateway & billing sync, mobile apps, Group Shopping, Multi-Shop, and Delivery Partner apps.',
-  )
+  usePageMeta(`Websites from ${price} | 1000X`, `A business website from ${price} plus GST, ready in ${readyIn}, with hosting, a blog and support.`)
   return (
     <>
+      <h1 className="sr-only">Pricing</h1>
       <Price />
       <Steps />
       <Questions />
@@ -69,11 +55,13 @@ function PricingPage() {
 }
 
 function QuotePage() {
-  usePageMeta(
-    'Get a Quote — Start Your Website, App or Commerce Project | 1000X',
-    'Tell 1000X what you want to build — website, e-commerce, mobile app, Group Shopping, Multi-Shop, Delivery App, or billing & API integrations — and get a clear quote on WhatsApp or email.',
+  usePageMeta('Get a quote | 1000X', 'Tell us what you want to build and we’ll reply with a price and a plan.')
+  return (
+    <>
+      <h1 className="sr-only">Get a quote</h1>
+      <Quote />
+    </>
   )
-  return <Quote />
 }
 
 function Pages() {
@@ -124,7 +112,7 @@ export default function App() {
       <OfferBar />
       <Header />
       <main>
-        <Suspense fallback={<div className="wrap py-24 text-center text-muted font-bold">Loading…</div>}>
+        <Suspense fallback={<div className="min-h-svh" />}>
           <Pages />
         </Suspense>
       </main>

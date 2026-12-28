@@ -7,11 +7,10 @@ import { site, telLink, whatsappLink } from '../data/site.js'
 import { Link, useRouter } from '../hooks/useRouter.jsx'
 
 export const links = [
-  { label: 'Home', href: '/' },
-  { label: 'Solutions', href: '/solutions' },
   { label: 'Work', href: '/work' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'What we build', href: '/solutions' },
   { label: 'Pricing', href: '/pricing' },
+  { label: 'Blog', href: '/blog' },
 ]
 
 /** True while the opening screen is behind the header. */
@@ -52,7 +51,6 @@ export default function Header() {
 
   const close = () => setOpen(false)
   const current = (href) => {
-    if (href === '/') return pathname === '/' ? 'page' : undefined
     if (href === '/solutions' && (pathname === '/services' || pathname.startsWith('/solutions'))) return 'page'
     return pathname === href || pathname.startsWith(`${href}/`) ? 'page' : undefined
   }
@@ -72,7 +70,7 @@ export default function Header() {
               key={l.href}
               href={l.href}
               aria-current={current(l.href)}
-              className="rounded-full px-3 py-2 text-[18px] whitespace-nowrap lg:px-4 font-bold outline-current transition-colors hover:bg-current/10 aria-[current=page]:bg-current/14"
+              className="rounded-full px-3 py-2 text-[19px] whitespace-nowrap lg:px-4 font-bold outline-current transition-colors hover:bg-current/10 aria-[current=page]:bg-current/14"
             >
               {l.label}
             </Link>
@@ -80,7 +78,7 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2.5 justify-self-end">
-          <a href={telLink} className="mr-2 hidden rounded-md text-[18px] font-bold whitespace-nowrap decoration-2 underline-offset-6 outline-current hover:underline xl:block">
+          <a href={telLink} className="mr-2 hidden rounded-md text-[19px] font-bold whitespace-nowrap decoration-2 underline-offset-6 outline-current hover:underline xl:block">
             {site.phone}
           </a>
           <ThemeToggle />

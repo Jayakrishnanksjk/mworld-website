@@ -40,15 +40,17 @@ const kinds = {
   ),
 }
 
+const BANNER = PARTS.find((p) => p.kind === 'banner').app
 const layer = 'absolute [transform-style:preserve-3d] will-change-transform'
 
-/** The drawn website/app stage. Without motion it simply shows the finished website. */
+/** The drawn website/app. Without motion it simply shows the finished website. */
 export default function BuildStage() {
   const box = useRef(null)
   const fit = useRef(null)
 
   useEffect(() => {
     const resize = () => {
+      if (!box.current) return
       const { width, height } = box.current.getBoundingClientRect()
       const s = Math.min(width / STAGE.width, height / STAGE.height)
       fit.current.style.transform = `translate(-50%, -50%) scale(${s})`
@@ -61,21 +63,17 @@ export default function BuildStage() {
 
   return (
     <div ref={box} aria-hidden="true" className="relative h-[46svh] w-full text-[#17231d] select-none lg:h-[min(74svh,640px)]">
-      {/* Subtle ambient glow behind the 3D device */}
-      <div className="pointer-events-none absolute inset-6 rounded-full bg-brand/15 blur-[80px]" />
-
       <div ref={fit} className="absolute top-1/2 left-1/2 [perspective:1500px]" style={STAGE}>
         <div data-rig className="absolute inset-0 [transform-style:preserve-3d]">
-          <div data-part="frame" className="absolute overflow-clip bg-[#F4F6F5] shadow-[0_28px_60px_rgba(0,0,0,.38)] will-change-transform" style={FRAME.web}>
-            <div data-chrome className="flex h-[34px] items-center gap-[7px] bg-[#DDE3E8] px-4">
-              <i className="size-[10px] rounded-full bg-[#F87171]" />
-              <i className="size-[10px] rounded-full bg-[#FBBF24]" />
-              <i className="size-[10px] rounded-full bg-[#34D399]" />
-              <span className="mx-auto flex h-[20px] w-[240px] items-center justify-center rounded-full bg-white text-[11px] font-bold text-[#5A6C7D]">
-                🔒 yourshop.in
-              </span>
+          <div data-part="frame" className="absolute origin-top-left bg-[#F4F6F5] shadow-[0_24px_50px_rgba(0,0,0,.4)] will-change-transform" style={FRAME.web}>
+            <div data-chrome className="flex h-[34px] items-center gap-[7px] rounded-t-[18px] bg-[#DDE3E8] will-change-[opacity] px-4">
+              <i className="size-[10px] rounded-full bg-[#9FB0BF]" /><i className="size-[10px] rounded-full bg-[#9FB0BF]" /><i className="size-[10px] rounded-full bg-[#9FB0BF]" />
+              <i className="mx-auto h-[18px] w-[260px] rounded-full bg-white" />
             </div>
           </div>
+
+          {/* The same two boxes in their app shape. buildTimeline.js swaps them in. */}
+          <div data-part="frame-app" className="invisible absolute origin-top-left bg-[#F4F6F5] opacity-0 shadow-[0_24px_50px_rgba(0,0,0,.4)] will-change-transform" style={{ ...FRAME.app, transform: 'translateZ(1px)' }} />
 
           {PARTS.map((p) => {
             const Kind = kinds[p.kind]
@@ -87,6 +85,8 @@ export default function BuildStage() {
             )
           })}
 
+          <div data-part="banner-app" className="invisible absolute origin-top-left rounded-[18px] bg-[#12573B] opacity-0 will-change-transform" style={{ left: BANNER.x, top: BANNER.y, width: BANNER.width, height: BANNER.height, transform: 'translateZ(4px)' }} />
+
           <div data-tabs className={`${layer} invisible flex items-center justify-around rounded-b-[34px] bg-white px-5 opacity-0 shadow-[0_-8px_24px_rgba(9,24,60,.1)]`} style={{ left: 248, top: 492, width: 264, height: 56 }}>
             <TabIcon d="M3 11 12 3l9 8v9h-6v-6H9v6H3z" active />
             <TabIcon d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm5 12 5 5" />
@@ -97,12 +97,9 @@ export default function BuildStage() {
             <TabIcon d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21c0-9 16-9 16 0" />
           </div>
           <i data-tap className={`${layer} invisible size-[46px] rounded-full border-4 border-white bg-[#17231d]/45 opacity-0`} style={{ left: 422, top: 264 }} />
-          <div data-order className={`${layer} invisible flex items-center gap-3 rounded-[18px] bg-white py-3.5 pr-5 pl-3.5 whitespace-nowrap opacity-0 shadow-[0_24px_50px_rgba(0,0,0,.4)]`} style={{ left: 404, top: 184 }}>
+          <div data-order className={`${layer} invisible flex items-center gap-3 rounded-[18px] bg-white py-3.5 pr-5 pl-3.5 whitespace-nowrap opacity-0 shadow-[0_24px_50px_rgba(0,0,0,.4)]`} style={{ left: 424, top: 188 }}>
             <Tin colours={['#2F8F63', '#1B5F40']} className="h-11" />
-            <span className="text-[14px] leading-snug">
-              <b className="block text-[#081A3A]">Order paid via UPI ✓</b>
-              <span className="block text-[12px] font-semibold text-[#2F8F63]">WhatsApp sent · Invoice synced</span>
-            </span>
+            <span className="text-[15px] leading-snug"><b className="block">Order placed</b>Arriving tomorrow</span>
           </div>
         </div>
       </div>

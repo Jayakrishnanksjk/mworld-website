@@ -1,102 +1,65 @@
-import { useState } from 'react'
-import Work from '../components/Work.jsx'
-import Testimonials from '../components/Testimonials.jsx'
+import PageTitle from '../components/PageTitle.jsx'
 import Quote from '../components/Quote.jsx'
-import { Icon } from '../components/Icons.jsx'
 import { projects } from '../data/projects.js'
 import { Link, usePageMeta } from '../hooks/useRouter.jsx'
 
-const FILTERS = ['All', 'Live Projects', 'Mobile Apps', 'Design Concepts']
+const isConcept = (p) => p.made.includes('concept')
+const built = projects.filter((p) => !isConcept(p))
+const concepts = projects.filter(isConcept)
+
+/** A finished project on its own colour, screens and all. */
+function Built({ p, wide }) {
+  return (
+    <li className={wide ? 'lg:col-span-7' : 'lg:col-span-5'}>
+      <Link href={`/work/${p.slug}`} style={{ backgroundColor: p.colour, color: p.ink }} className="group flex h-full min-h-[520px] flex-col overflow-clip rounded-[28px]">
+        <div className="px-7 pt-7 lg:px-10 lg:pt-10">
+          <h3 className="text-[clamp(38px,4vw,58px)]">{p.name}</h3>
+          <p className="mt-3 max-w-[38ch] text-[19px] leading-normal">{p.text}</p>
+        </div>
+        <div className="relative mt-8 min-h-[270px] flex-1">
+          {p.web ? (
+            <img src={p.web.src} alt={p.web.alt} loading="lazy" className="absolute top-0 left-7 h-full w-full rounded-tl-2xl object-cover object-left-top shadow-[0_18px_44px_rgba(0,0,0,.35)] transition-transform duration-500 ease-soft group-hover:-translate-y-2 lg:left-10" />
+          ) : (
+            <div className="absolute inset-x-7 top-0 flex justify-center gap-5 lg:inset-x-10">
+              {p.phones.map((s, i) => (
+                <img key={s.src} {...s} loading="lazy" className={`w-[30%] min-w-[130px] max-w-[190px] rounded-[22px] border-[5px] border-[#081a3a] shadow-[0_18px_44px_rgba(0,0,0,.35)] transition-transform duration-500 ease-soft group-hover:-translate-y-2 ${i === 1 ? '' : 'mt-10'} ${i === 2 ? 'max-sm:hidden' : ''}`} />
+              ))}
+            </div>
+          )}
+        </div>
+      </Link>
+    </li>
+  )
+}
 
 export default function WorkPage() {
-  const [filter, setFilter] = useState('All')
-
-  usePageMeta(
-    'Our Work & Client References | 1000X',
-    'Browse websites, mobile apps, e-commerce platforms, and interactive design concepts crafted by 1000X for clients across Kerala and India.',
-  )
-
-  const filtered = projects.filter((p) => {
-    if (filter === 'Live Projects') return Boolean(p.link?.href.startsWith('https://')) || p.slug === 'grabzo'
-    if (filter === 'Mobile Apps') return p.made.toLowerCase().includes('app')
-    if (filter === 'Design Concepts') return p.made.toLowerCase().includes('concept')
-    return true
-  })
+  usePageMeta('Our work | 1000X', 'Apps and websites we have built, and website designs for hotels, shops, jewellers and restaurants.')
 
   return (
     <>
-      <section className="border-b border-line bg-surface/65 py-14 lg:py-20">
-        <div className="wrap">
-          <p className="text-sm font-extrabold tracking-widest text-brand uppercase">Portfolio &amp; References</p>
-          <h1 className="section-title mt-3 max-w-[16ch]">Real projects, real businesses</h1>
-          <p className="mt-5 max-w-[54ch] text-xl text-muted">
-            From live grocery and fleet apps to hospitality, jewellery, maritime, and supermarket storefronts — inspect every project up close.
-          </p>
-
-          <div className="mt-8 flex flex-wrap gap-2">
-            {FILTERS.map((f) => (
-              <button
-                key={f}
-                type="button"
-                onClick={() => setFilter(f)}
-                className={`rounded-full border-2 px-5 py-2 text-base font-bold transition ${
-                  filter === f ? 'border-action bg-action text-white' : 'border-line bg-ink text-text hover:border-brand'
-                }`}
-              >
-                {f}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Filterable case study cards */}
-      <section className="wrap py-14 lg:py-20">
-        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((p) => {
-            const thumb = p.web?.src ?? p.phones[1]?.src ?? p.phones[0]?.src
-            return (
-              <li key={p.slug} className="group flex flex-col overflow-hidden rounded-[26px] border border-line bg-surface transition hover:-translate-y-0.5 hover:border-brand">
-                <Link href={`/work/${p.slug}`} className="block aspect-[16/10] overflow-hidden bg-ink" style={{ backgroundColor: p.colour }}>
-                  <img
-                    src={thumb}
-                    alt={p.name}
-                    loading="lazy"
-                    className="size-full object-cover object-top transition duration-500 group-hover:scale-103"
-                  />
-                </Link>
-                <div className="flex flex-1 flex-col justify-between p-6">
-                  <div>
-                    <div className="flex items-center justify-between gap-2 text-xs font-extrabold">
-                      <span className="text-brand uppercase">{p.industry}</span>
-                      <span className="rounded-full border border-line bg-ink px-2.5 py-0.5 text-muted">{p.made}</span>
-                    </div>
-                    <h2 className="mt-3 text-3xl">
-                      <Link href={`/work/${p.slug}`} className="group-hover:text-brand">{p.name}</Link>
-                    </h2>
-                    <p className="mt-2 text-[15px] leading-relaxed text-muted">{p.text}</p>
-                  </div>
-
-                  <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
-                    <Link href={`/work/${p.slug}`} className="inline-flex items-center gap-1.5 text-sm font-extrabold text-brand">
-                      Read case study
-                      <Icon name="arrowRight" className="size-4" />
-                    </Link>
-                    {p.link && (
-                      <a href={p.link.href} target="_blank" rel="noopener" className="text-sm font-bold text-muted hover:text-text">
-                        Open live ↗
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </li>
-            )
-          })}
+      <PageTitle title="Our work">Apps and websites in use today, and designs we’ve made for businesses across South India.</PageTitle>
+      <section className="wrap">
+        <h2 className="sr-only">Built and in use</h2>
+        <ul className="grid gap-4 lg:grid-cols-12 lg:gap-5">
+          {built.map((p, i) => <Built key={p.slug} p={p} wide={i % 4 === 0 || i % 4 === 3} />)}
         </ul>
       </section>
-
-      <Work />
-      <Testimonials />
+      <section className="wrap pt-[clamp(64px,8vw,120px)]">
+        <h2 className="text-[clamp(38px,4.8vw,68px)]">Design concepts</h2>
+        <p className="mt-4 max-w-[52ch] text-xl leading-normal text-muted">Full home pages we designed to show what these businesses could have. They aren’t the businesses’ official websites.</p>
+        <ul className="mt-[clamp(28px,3.6vw,48px)] grid gap-x-6 gap-y-11 sm:grid-cols-2 lg:gap-x-8">
+          {concepts.map((p, i) => (
+            // An odd one out would leave a gap at the end, so the first takes a full row.
+            <li key={p.slug} className={i === 0 && concepts.length % 2 ? 'sm:col-span-2' : ''}>
+              <Link href={`/work/${p.slug}`} className="group block">
+                <img src={p.web.src} alt={p.web.alt} loading="lazy" width="1280" height="800" className="aspect-[16/10] w-full rounded-2xl border border-line object-cover object-top" />
+                <h3 className="mt-5 text-[30px] decoration-brand decoration-3 underline-offset-6 group-hover:underline">{p.name}</h3>
+                <p className="mt-2 max-w-[48ch] leading-normal text-muted">{p.text}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
       <Quote />
     </>
   )

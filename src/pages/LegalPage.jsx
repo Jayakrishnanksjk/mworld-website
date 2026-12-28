@@ -1,9 +1,9 @@
 import { site, telLink } from '../data/site.js'
-import { Link, usePageMeta } from '../hooks/useRouter.jsx'
+import { usePageMeta } from '../hooks/useRouter.jsx'
 
 const docs = {
   privacy: {
-    title: 'Privacy Policy',
+    title: 'Privacy',
     updated: 'December 2026',
     intro: `This Privacy Policy explains how ${site.company} ("1000X", "we", "our") collects, uses, and protects information you share when visiting our website or requesting a quote.`,
     sections: [
@@ -22,9 +22,9 @@ const docs = {
     ],
   },
   terms: {
-    title: 'Terms & Conditions',
+    title: 'Terms and conditions',
     updated: 'December 2026',
-    intro: `These Terms & Conditions govern the use of this website and digital design, development, and integration services provided by ${site.company} (1000X, A DMS Product Solution).`,
+    intro: `These Terms & Conditions govern the use of this website and digital design, development, and integration services provided by ${site.company} (1000X, a DMS company).`,
     sections: [
       {
         h: 'Scope & proposals',
@@ -41,7 +41,7 @@ const docs = {
     ],
   },
   refund: {
-    title: 'Cancellation & Refund Policy',
+    title: 'Cancellations and refunds',
     updated: 'December 2026',
     intro: `${site.company} strives for complete clarity before any project begins. This policy outlines how cancellations and refunds are handled for 1000X services.`,
     sections: [
@@ -63,36 +63,28 @@ const docs = {
 
 export default function LegalPage({ type }) {
   const doc = docs[type] ?? docs.privacy
-  usePageMeta(`${doc.title} | 1000X (${site.company})`, doc.intro)
+  usePageMeta(`${doc.title} | 1000X`, doc.intro)
 
   return (
-    <section className="wrap py-14 lg:py-20">
-      <div className="mx-auto max-w-[780px]">
-        <Link href="/" className="text-sm font-extrabold text-brand hover:underline">← Back to home</Link>
-        <h1 className="section-title mt-5">{doc.title}</h1>
-        <p className="mt-3 text-sm font-bold text-muted">
-          Last updated: {doc.updated} · {site.company} (GSTIN: {site.gstin})
-        </p>
-        <p className="mt-6 text-xl leading-relaxed text-text/90">{doc.intro}</p>
-
-        <div className="mt-10 space-y-8 border-t border-line pt-8">
-          {doc.sections.map((s) => (
-            <div key={s.h}>
-              <h2 className="text-2xl">{s.h}</h2>
-              <p className="mt-2.5 text-lg leading-relaxed text-muted">{s.p}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-12 rounded-[22px] border border-line bg-surface p-6 text-sm text-muted">
-          <p className="font-bold text-text">{site.company}</p>
-          <p className="mt-1">{site.address}</p>
-          <p className="mt-1">
-            Email: <a href={`mailto:${site.email}`} className="font-bold text-brand hover:underline">{site.email}</a> · Phone:{' '}
-            <a href={telLink} className="font-bold text-brand hover:underline">{site.phone}</a> · {site.hours}
-          </p>
-        </div>
+    <article className="wrap pt-[clamp(40px,5vw,72px)]">
+      <div className="mx-auto max-w-[760px]">
+        <h1 className="text-[clamp(44px,6vw,80px)]">{doc.title}</h1>
+        <p className="mt-5 text-muted">Last updated {doc.updated}</p>
+        <p className="mt-7 text-[21px] leading-normal">{doc.intro}</p>
+        {doc.sections.map((s) => (
+          <section key={s.h} className="mt-10">
+            <h2 className="text-[clamp(26px,2.6vw,34px)]">{s.h}</h2>
+            <p className="mt-3 text-[19px]">{s.p}</p>
+          </section>
+        ))}
+        <address className="mt-14 border-t border-line pt-7 not-italic text-muted">
+          <b className="block text-text">{site.company}</b>
+          {site.address}
+          <span className="mt-3 block">GSTIN {site.gstin}</span>
+          <a href={`mailto:${site.email}`} className="mt-3 block w-fit font-bold text-text underline underline-offset-4">{site.email}</a>
+          <a href={telLink} className="mt-2 block w-fit font-bold text-text underline underline-offset-4">{site.phone}</a>
+        </address>
       </div>
-    </section>
+    </article>
   )
 }

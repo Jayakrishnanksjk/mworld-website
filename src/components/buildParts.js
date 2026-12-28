@@ -19,7 +19,7 @@ const card = (n, name, price, tint, tin) => ({
 export const PARTS = [
   { name: 'brand', kind: 'brand', web: { x: 26, y: 76 }, app: { x: 260, y: 34, scale: 0.86 }, lift: 10 },
   { name: 'links', kind: 'links', web: { x: 470, y: 80, width: 266 }, app: { x: 440, y: 40, scale: 0.6, opacity: 0 }, lift: 10 },
-  { name: 'banner', kind: 'banner', web: { x: 24, y: 120, width: 712, height: 190 }, app: { x: 256, y: 72, width: 248, height: 148 }, lift: 0 },
+  { name: 'banner', kind: 'banner', web: { x: 24, y: 120, width: 712, height: 190 }, app: { x: 256, y: 72, width: 248, height: 148 }, lift: 2 },
   { name: 'headline', kind: 'headline', web: { x: 52, y: 148 }, app: { x: 272, y: 90, scale: 0.56 }, lift: 22 },
   { name: 'button', kind: 'button', web: { x: 52, y: 246 }, app: { x: 272, y: 158, scale: 0.8 }, lift: 30 },
   { name: 'tin', kind: 'tin', web: { x: 530, y: 104, width: 150, height: 200 }, app: { x: 402, y: 84, scale: 0.62 }, lift: 55 },

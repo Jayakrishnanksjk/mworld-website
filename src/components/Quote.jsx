@@ -20,33 +20,27 @@ function Field({ label, optional, as: Tag = 'input', className = '', ...props })
   )
 }
 
-function matchInitialType(search) {
-  const topic = new URLSearchParams(search).get('topic')?.toLowerCase() || ''
-  if (!topic) return projectTypes[0]
-  const found = projectTypes.find((t) => t.toLowerCase().includes(topic) || topic.includes(t.toLowerCase().split(' ')[0]))
-  return found ?? projectTypes[0]
+/** A link such as /quote?topic=E-commerce%20store opens the form with that choice ticked. */
+const typeFrom = (search) => {
+  const topic = new URLSearchParams(search).get('topic')
+  return projectTypes.includes(topic) ? topic : projectTypes[0]
 }
 
-function QuoteForm({ onDone }) {
+function QuoteForm({ onDone, topic }) {
   const { search } = useRouter()
   const [status, setStatus] = useState('idle')
-  const [selectedType, setSelectedType] = useState(() => matchInitialType(search))
-  const [selectedFeatures, setSelectedFeatures] = useState([])
+  const [type, setType] = useState(() => topic ?? typeFrom(search))
 
-  useEffect(() => {
-    setSelectedType(matchInitialType(search))
-  }, [search])
-
-  const toggleFeature = (feat) => {
-    setSelectedFeatures((prev) => (prev.includes(feat) ? prev.filter((f) => f !== feat) : [...prev, feat]))
-  }
+  useEffect(() => setType(topic ?? typeFrom(search)), [search, topic])
 
   const submit = async (e) => {
     e.preventDefault()
     const by = e.nativeEvent.submitter?.value
-    const data = Object.fromEntries(new FormData(e.currentTarget))
+    const form = new FormData(e.currentTarget)
+    const features = form.getAll('feature').join(', ')
+    form.delete('feature')
+    const data = { ...Object.fromEntries(form), features }
     const quote = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, v.trim()]))
-    if (selectedFeatures.length) quote.features = selectedFeatures.join(', ')
     setStatus('sending')
     try {
       onDone({ result: await sendQuote(quote, by), quote })
@@ -55,71 +49,50 @@ function QuoteForm({ onDone }) {
     }
   }
 
+  // WhatsApp already gives us a way to reply, so only the other route needs an email address.
   const needEmail = (need) => (e) => (e.currentTarget.form.elements.email.required = need)
 
   return (
     <form onSubmit={submit} className="grid gap-5 sm:grid-cols-2">
       <fieldset className="sm:col-span-2">
-        <legend className="font-semibold">What do you want to build?</legend>
-        <div className="mt-2.5 flex flex-wrap gap-2">
-          {projectTypes.map((type) => (
+        <legend className="font-semibold">What do you need?</legend>
+        <div className="mt-2.5 flex flex-wrap gap-2.5">
+          {projectTypes.map((name) => (
             <label
-              key={type}
-              className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-field-border px-4 text-[15px] font-semibold transition-colors hover:border-text has-checked:border-action has-checked:bg-action has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-brand"
+              key={name}
+              className="inline-flex min-h-12 cursor-pointer items-center rounded-full border border-field-border px-4.5 font-semibold transition-colors hover:border-text has-checked:border-action has-checked:bg-action has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-brand"
             >
-              <input
-                type="radio"
-                name="type"
-                value={type}
-                checked={selectedType === type}
-                onChange={() => setSelectedType(type)}
-                className="sr-only"
-              />
-              {type}
+              <input type="radio" name="type" value={name} checked={type === name} onChange={() => setType(name)} className="sr-only" />
+              {name}
             </label>
           ))}
         </div>
       </fieldset>
-
-      <fieldset className="sm:col-span-2">
-        <legend className="font-semibold">
-          Integrations &amp; features needed <span className="font-normal text-muted">(optional)</span>
-        </legend>
-        <div className="mt-2.5 flex flex-wrap gap-2">
-          {featureAddons.map((feat) => {
-            const on = selectedFeatures.includes(feat)
-            return (
-              <button
-                key={feat}
-                type="button"
-                aria-pressed={on}
-                onClick={() => toggleFeature(feat)}
-                className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 text-sm font-semibold transition ${
-                  on
-                    ? 'border-brand bg-brand/20 text-brand'
-                    : 'border-line bg-ink text-muted hover:border-text hover:text-text'
-                }`}
-              >
-                {on && <Icon name="check" className="size-3.5" />}
-                {feat}
-              </button>
-            )
-          })}
-        </div>
-      </fieldset>
-
+      {type !== projectTypes[0] && (
+        <fieldset className="sm:col-span-2">
+          <legend className="font-semibold">What should it include? <span className="font-normal text-muted">(optional)</span></legend>
+          <div className="mt-3 grid gap-x-6 gap-y-1 sm:grid-cols-2">
+            {featureAddons.map((name) => (
+              <label key={name} className="flex min-h-11 cursor-pointer items-center gap-3">
+                <input type="checkbox" name="feature" value={name} className="size-5 shrink-0 accent-action" />
+                {name}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
       <Field label="Your name" name="name" autoComplete="name" maxLength={100} required />
-      <Field label="Company / Shop name" optional name="company" autoComplete="organization" maxLength={120} />
+      <Field label="Company" optional name="company" autoComplete="organization" maxLength={120} />
       <Field label="Email" name="email" type="email" autoComplete="email" maxLength={160} required />
-      <Field label="Phone / WhatsApp" optional name="phone" type="tel" autoComplete="tel" maxLength={30} />
+      <Field label="Phone" optional name="phone" type="tel" autoComplete="tel" maxLength={30} />
       <Field
         as="textarea"
         label="About your project"
         name="details"
-        rows={4}
+        rows={5}
         maxLength={3000}
         required
-        placeholder="Tell us about your business, billing software (e.g. TallyPrime), delivery needs, or target launch date"
+        placeholder="What it should do, who will use it, and when you need it"
         className="sm:col-span-2"
       />
       <div className="sm:col-span-2">
@@ -186,7 +159,8 @@ function Done({ result, quote, onReset }) {
   )
 }
 
-export default function Quote() {
+/** `topic` ticks a project type for the page the form is on. */
+export default function Quote({ topic }) {
   const [done, setDone] = useState(null)
   const root = useRef(null)
 
@@ -194,13 +168,13 @@ export default function Quote() {
     () => {
       const mm = gsap.matchMedia()
       mm.add(MOTION, () => {
-        gsap.fromTo('[data-sheet]', { scale: 0.94, y: 40 }, {
+        gsap.fromTo('[data-sheet]', { scale: 0.9, y: 60 }, {
           scale: 1, y: 0, transformOrigin: '50% 0%', ease: 'none',
-          scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'top 35%', scrub: 0.4 },
+          scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'top 30%', scrub: 0.4 },
         })
         gsap.fromTo('h2 [data-word]', { yPercent: 115 }, {
           yPercent: 0, stagger: 0.08, duration: 1, ease: 'power4.out',
-          scrollTrigger: { trigger: root.current, start: 'top 65%' },
+          scrollTrigger: { trigger: root.current, start: 'top 60%' },
         })
       })
     },
@@ -209,17 +183,11 @@ export default function Quote() {
 
   return (
     <section ref={root} id="quote" className="wrap pt-[clamp(48px,7vw,100px)] pb-6 scroll-mt-[calc(-1*clamp(32px,5.5vw,84px))] md:pb-8">
-      <div data-sheet className="grid overflow-clip rounded-[26px] bg-surface lg:grid-cols-[minmax(0,.78fr)_minmax(0,1.22fr)] lg:rounded-[32px]">
-        <div className="flex flex-col px-[26px] pt-9 lg:p-[clamp(28px,4vw,52px)] lg:pb-0">
-          <span className="mb-3 inline-flex w-fit items-center gap-2 rounded-full bg-brand/15 px-3.5 py-1 text-xs font-extrabold text-brand uppercase">
-            <span className="size-2 rounded-full bg-[#25d366]" />
-            Fast reply within 2 hours · Zero obligation
-          </span>
+      <div data-sheet className="grid overflow-clip rounded-[26px] bg-surface lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:rounded-[32px]">
+        <div className="flex flex-col px-[26px] pt-9 lg:p-[clamp(28px,4vw,56px)] lg:pb-0">
           <h2 className="section-title"><Words>Get a quote</Words></h2>
-          <p className="mt-5 max-w-[32ch] text-lg text-muted">
-            Tell us what you want to build — website, store, app, Group Shopping, or billing &amp; API integrations — and we’ll reply with a clear price and plan.
-          </p>
-          <ul className="mt-7 grid gap-1 lg:mt-auto lg:pb-[clamp(28px,4vw,52px)]">
+          <p className="mt-5 max-w-[32ch] text-lg text-muted">Tell us what you want to build and we’ll reply with a price and a plan.</p>
+          <ul className="mt-7 grid gap-1 lg:mt-auto lg:pb-[clamp(28px,4vw,56px)]">
             {[
               ['WhatsApp', site.whatsappShown, whatsappLink(), <WhatsAppIcon key="i" />],
               ['Call', site.phone, telLink, <Icon key="i" name="phone" />],
@@ -237,8 +205,8 @@ export default function Quote() {
             ))}
           </ul>
         </div>
-        <div className="px-[26px] pt-8 pb-9 lg:p-[clamp(28px,4vw,52px)]">
-          {done ? <Done {...done} onReset={() => setDone(null)} /> : <QuoteForm onDone={setDone} />}
+        <div className="px-[26px] pt-8 pb-9 lg:p-[clamp(28px,4vw,56px)]">
+          {done ? <Done {...done} onReset={() => setDone(null)} /> : <QuoteForm topic={topic} onDone={setDone} />}
         </div>
       </div>
     </section>

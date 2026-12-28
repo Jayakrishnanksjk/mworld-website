@@ -1,133 +1,72 @@
-import Button from '../components/Button.jsx'
 import Quote from '../components/Quote.jsx'
-import { Icon } from '../components/Icons.jsx'
 import { getProjectBySlug, projects } from '../data/projects.js'
 import { Link, usePageMeta } from '../hooks/useRouter.jsx'
 
-export default function ProjectDetailPage({ slug }) {
-  const project = getProjectBySlug(slug) ?? projects[0]
-  const others = projects.filter((p) => p.slug !== project.slug).slice(0, 3)
+const phoneFrame = 'rounded-[clamp(20px,2.4vw,34px)] border-[clamp(4px,.5vw,7px)] border-[#081a3a]'
 
-  usePageMeta(`${project.name} — Case Study | 1000X`, project.text)
+export default function ProjectDetailPage({ slug }) {
+  const p = getProjectBySlug(slug) ?? projects[0]
+  const next = projects[(projects.indexOf(p) + 1) % projects.length]
+  const concept = p.made.includes('concept')
+  const screens = [...p.phones, ...(p.sides ?? [])]
+  usePageMeta(`${p.name} | 1000X`, p.text)
 
   return (
     <>
-      <section className="py-12 lg:py-18" style={{ backgroundColor: project.colour, color: project.ink }}>
+      <section style={{ backgroundColor: p.colour, color: p.ink }} className="flow-root overflow-clip pt-[clamp(40px,5vw,72px)]">
         <div className="wrap">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm font-bold opacity-85">
-            <Link href="/" className="hover:underline">Home</Link>
-            <span>/</span>
-            <Link href="/work" className="hover:underline">Work</Link>
-            <span>/</span>
-            <span>{project.name}</span>
-          </nav>
-
-          <div className="mt-8 grid items-center gap-10 lg:grid-cols-[minmax(0,.95fr)_minmax(0,1.05fr)]">
-            <div>
-              <span className="inline-block rounded-full border border-current/35 px-3.5 py-1 text-sm font-bold">
-                {project.industry} · {project.made}
-              </span>
-              <h1 className="section-title mt-4">{project.name}</h1>
-              <p className="mt-5 max-w-[44ch] text-xl leading-relaxed opacity-90">{project.text}</p>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                {project.link && (
-                  <a
-                    href={project.link.href}
-                    target="_blank"
-                    rel="noopener"
-                    className="inline-flex min-h-[54px] items-center gap-2 rounded-full border-2 border-current bg-current/12 px-6 text-lg font-bold transition hover:bg-current/22"
-                  >
-                    {project.link.label} ↗
-                  </a>
-                )}
-                <Link
-                  href={`/quote?topic=${encodeURIComponent(project.made)}`}
-                  className="inline-flex min-h-[54px] items-center gap-2 rounded-full border-2 border-current/55 px-6 text-lg font-bold transition hover:border-current"
-                >
-                  Build something like this
-                </Link>
-              </div>
-            </div>
-
-            {project.web ? (
-              <div className="overflow-hidden rounded-[22px] border border-white/25 shadow-[0_32px_70px_rgba(0,0,0,.35)]">
-                <img src={project.web.src} alt={project.web.alt} className="block w-full" />
-              </div>
-            ) : (
-              <div className="grid grid-cols-3 gap-4">
-                {project.phones.map((ph) => (
-                  <div key={ph.alt} className="overflow-hidden rounded-[22px] border border-white/25 shadow-[0_24px_50px_rgba(0,0,0,.35)]">
-                    <img src={ph.src} alt={ph.alt} className="block w-full" />
-                  </div>
-                ))}
-              </div>
+          <h1 className="text-[clamp(54px,8.4vw,128px)] leading-[.92]">{p.name}</h1>
+          <div className="mt-7 flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+            <p className="max-w-[44ch] text-[clamp(20px,1.8vw,25px)] leading-snug font-medium">{p.text}</p>
+            {p.link && (
+              <a href={p.link.href} target="_blank" rel="noopener" className="inline-flex min-h-[56px] items-center rounded-full border-2 border-current px-7 text-[19px] font-bold outline-current transition-colors hover:bg-current/12">{p.link.label}</a>
             )}
           </div>
+          {p.web ? (
+            <img src={p.web.src} alt={p.web.alt} width="1280" height="800" className="mt-[clamp(32px,4vw,60px)] block w-full rounded-t-[clamp(12px,1.6vw,22px)] shadow-[0_0_70px_rgba(0,0,0,.32)]" />
+          ) : (
+            <div className="mt-[clamp(32px,4vw,60px)] -mb-16 grid grid-cols-3 items-start gap-[4%] sm:px-[12%]">
+              {p.phones.map((s, i) => <img key={s.src} {...s} className={`${phoneFrame} w-full shadow-[0_0_50px_rgba(0,0,0,.32)] ${i === 1 ? '' : 'mt-[18%]'}`} />)}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Case study details */}
-      <section className="wrap pt-16 lg:pt-24">
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="rounded-[24px] border border-line bg-surface p-7">
-            <p className="text-xs font-extrabold tracking-widest text-brand uppercase">The Challenge</p>
-            <p className="mt-3 text-lg leading-relaxed text-muted">{project.challenge}</p>
+      <section className="wrap grid gap-x-[clamp(32px,5vw,80px)] gap-y-10 pt-[clamp(56px,7vw,104px)] lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <div className="grid gap-9">
+          <div>
+            <h2 className="text-[clamp(30px,3.2vw,46px)]">What was needed</h2>
+            <p className="mt-3 max-w-[50ch] text-[21px] leading-normal text-muted">{p.challenge}</p>
           </div>
-          <div className="rounded-[24px] border border-line bg-surface p-7">
-            <p className="text-xs font-extrabold tracking-widest text-brand uppercase">What We Built</p>
-            <p className="mt-3 text-lg leading-relaxed text-muted">{project.solution}</p>
+          <div>
+            <h2 className="text-[clamp(30px,3.2vw,46px)]">What we made</h2>
+            <p className="mt-3 max-w-[50ch] text-[21px] leading-normal text-muted">{p.solution}</p>
           </div>
-          <div className="rounded-[24px] border border-line bg-surface p-7">
-            <p className="text-xs font-extrabold tracking-widest text-brand uppercase">Key Deliverables</p>
-            <ul className="mt-3 grid gap-2.5">
-              {project.features.map((f) => (
-                <li key={f} className="flex items-center gap-2.5 font-semibold">
-                  <Icon name="check" className="size-4 shrink-0 text-brand" />
-                  <span>{f}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {concept && <p className="max-w-[60ch] text-muted">This is a design concept by 1000X. It isn’t the official website of {p.name}.</p>}
         </div>
-
-        {/* Mobile screens gallery */}
-        {project.phones?.length > 0 && (
-          <div className="mt-16">
-            <h2 className="text-[clamp(28px,3vw,42px)]">Mobile screens &amp; responsive views</h2>
-            <div className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-3">
-              {project.phones.map((ph) => (
-                <figure key={ph.alt} className="overflow-hidden rounded-[24px] border border-line bg-surface p-3">
-                  <img src={ph.src} alt={ph.alt} loading="lazy" className="w-full rounded-[16px]" />
-                  <figcaption className="mt-3 px-1 text-sm font-semibold text-muted">{ph.alt}</figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* More work */}
-        <div className="mt-18 border-t border-line pt-12">
-          <div className="flex items-center justify-between gap-4">
-            <h2 className="text-[clamp(26px,3vw,38px)]">More client references</h2>
-            <Link href="/work" className="font-bold text-brand hover:underline">All projects →</Link>
-          </div>
-          <ul className="mt-6 grid gap-5 md:grid-cols-3">
-            {others.map((o) => (
-              <li key={o.slug} className="rounded-[22px] border border-line bg-surface p-6 transition hover:border-brand">
-                <p className="text-xs font-extrabold text-brand uppercase">{o.industry}</p>
-                <h3 className="mt-2 text-2xl">{o.name}</h3>
-                <p className="mt-2 text-sm text-muted">{o.text}</p>
-                <Link href={`/work/${o.slug}`} className="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-brand">
-                  View case study
-                  <Icon name="arrowRight" className="size-4" />
-                </Link>
-              </li>
-            ))}
+        <div>
+          <h2 className="text-[26px]">In this project</h2>
+          <ul className="mt-4 border-t border-line text-[19px]">
+            {p.features.map((f) => <li key={f} className="border-b border-line py-3.5">{f}</li>)}
           </ul>
         </div>
       </section>
 
+      {p.web && (
+        <section className="wrap pt-[clamp(56px,7vw,104px)]">
+          <h2 className="text-[clamp(30px,3.2vw,46px)]">On a phone</h2>
+          <ul style={{ backgroundColor: p.colour }} className="mt-7 flex justify-center gap-[clamp(12px,4vw,56px)] rounded-[28px] px-[clamp(14px,5vw,72px)] py-[clamp(24px,5vw,72px)]">
+            {screens.map((s) => <li key={s.src} className="min-w-0 max-w-[300px] flex-1"><img {...s} loading="lazy" className={`${phoneFrame} w-full shadow-[0_20px_44px_rgba(0,0,0,.3)]`} /></li>)}
+          </ul>
+        </section>
+      )}
+
+      <Link href={`/work/${next.slug}`} style={{ backgroundColor: next.colour, color: next.ink }} className="group mt-[clamp(64px,8vw,120px)] block outline-current">
+        <span className="wrap block py-[clamp(36px,4.6vw,68px)]">
+          <span className="block text-xl font-bold">Next project</span>
+          <span className="mt-2 block font-display text-[clamp(44px,6.4vw,92px)] leading-none font-extrabold tracking-[-.02em] decoration-4 underline-offset-8 group-hover:underline">{next.name}</span>
+        </span>
+      </Link>
       <Quote />
     </>
   )

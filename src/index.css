@@ -81,26 +81,11 @@
   font-size: clamp(48px, 6.4vw, 92px);
 }
 
-@keyframes marquee-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 34s linear infinite;
-}
-.marquee-track:hover {
-  animation-play-state: paused;
-}
-
 /* The whole page fades between light and dark together. */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.28s; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .marquee-track { animation: none !important; }
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
