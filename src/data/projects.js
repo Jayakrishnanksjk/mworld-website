@@ -164,8 +164,8 @@ export const projects = [
     // Change to 'Website' once the client has signed and the site is live.
     made: 'Website design concept',
     link: { label: 'View the design', href: 'concepts/supreme-plaza/index.html' },
-    colour: '#4D2259',
-    ink: '#FFFFFF',
+    colour: '#00AEEF',
+    ink: '#08263D',
     web: { src: supremeWeb, alt: 'Supreme Plaza home page with shelves of fresh vegetables' },
     phones: [
       { src: supremeHome, alt: 'Supreme Plaza home page on a phone' },

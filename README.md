@@ -1,6 +1,6 @@
-# mWorld website
+# 1000X website
 
-Portfolio site for mWorld. Vite, React, Tailwind CSS, GSAP (animation) and Lenis (smooth scrolling).
+Portfolio site for 1000X. Vite, React, Tailwind CSS, GSAP (animation) and Lenis (smooth scrolling).
 
 ## Run it
 
@@ -17,12 +17,13 @@ Open the address it prints (usually http://localhost:5173).
 
 | To change | Open |
 | --- | --- |
-| Phone, email, services, quote form options | `src/data/site.js` |
+| Phone, WhatsApp, email, services, quote form options | `src/data/site.js` |
 | Portfolio projects and the changing headline | `src/data/projects.js` |
 | Project screenshots (desktop 1280 x 800, one or more phone screens) | `src/assets/work/` |
 | The build animation in "What we build" | `src/components/buildParts.js`, `buildTimeline.js` |
 | Colours and fonts | `src/index.css` (`@theme`) |
 | Page title and search description | `index.html` |
+| Logo | `src/data/logoPaths.js`, `public/favicon.svg` |
 
 ## Design concepts
 
@@ -31,11 +32,14 @@ self-contained page (HTML, images, fonts) that can be handed over or hosted on i
 
 ## Quote form
 
+"Send on WhatsApp" opens a chat with `whatsapp` (in `src/data/site.js`) with the
+request typed in. The second button sends the request by email:
+
 Set `quoteEndpoint` in `src/data/site.js` to a URL that accepts a JSON POST
 (your own API or a form service). Fields sent: `type`, `name`, `company`,
 `email`, `phone`, `details`. Any 2xx reply counts as sent.
 
-While `quoteEndpoint` is empty, submitting opens the visitor's email app with
+While `quoteEndpoint` is empty, it opens the visitor's email app with
 the request filled in, addressed to `email`. Validate and rate-limit on the server.
 
 ## Publish it

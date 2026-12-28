@@ -3,23 +3,25 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>mWorld: websites and apps, built with you</title>
-    <meta name="description" content="mWorld designs and builds websites and mobile apps. See our work and get a quote." />
-    <meta name="theme-color" content="#050B1C" />
+    <title>1000X: websites and apps, built with you</title>
+    <meta name="description" content="1000X designs and builds websites and mobile apps. See our work and get a quote." />
+    <meta name="theme-color" content="#2F80ED" />
     <script>
       ;(function () {
-        var t = localStorage.getItem('theme')
+        var t = null
+        try { t = localStorage.getItem('theme') } catch (e) {}
         if (t !== 'light' && t !== 'dark') {
           t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
         }
         document.documentElement.dataset.theme = t
-        var m = document.querySelector('meta[name="theme-color"]')
-        if (m) m.setAttribute('content', t === 'light' ? '#f8fafc' : '#050B1C')
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'light' ? '#2f80ed' : '#071226')
       })()
     </script>
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="mWorld: websites and apps, built with you" />
+    <meta property="og:title" content="1000X: websites and apps, built with you" />
     <meta property="og:description" content="See our work and get a quote for your website or app." />
+    <meta property="og:image" content="/share.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>

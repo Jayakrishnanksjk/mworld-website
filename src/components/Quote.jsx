@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import Button from './Button.jsx'
-import FigurePair from './FigurePair.jsx'
 import Words from './Words.jsx'
-import { projectTypes, site } from '../data/site.js'
+import { Icon, WhatsAppIcon } from './Icons.jsx'
+import { projectTypes, site, telLink, whatsappLink } from '../data/site.js'
 import { quoteText, sendQuote } from '../data/sendQuote.js'
 import { gsap, MOTION, useGSAP } from '../hooks/motion.js'
 
 const field =
-  'mt-2 block w-full rounded-[14px] border border-field-border bg-ink px-4 py-3 text-[17px] text-text transition-colors hover:border-muted focus:border-cyan focus:outline-2 focus:outline-offset-0 focus:outline-cyan'
+  'mt-2 block w-full rounded-[14px] border border-field-border bg-ink px-4 py-3 text-[17px] text-text transition-colors hover:border-muted focus:border-brand focus:outline-2 focus:outline-offset-0 focus:outline-brand'
 
 function Field({ label, optional, as: Tag = 'input', className = '', ...props }) {
   return (
@@ -24,15 +24,19 @@ function QuoteForm({ onDone }) {
 
   const submit = async (e) => {
     e.preventDefault()
+    const by = e.nativeEvent.submitter?.value
     const data = Object.fromEntries(new FormData(e.currentTarget))
     const quote = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, v.trim()]))
     setStatus('sending')
     try {
-      onDone({ result: await sendQuote(quote), quote })
+      onDone({ result: await sendQuote(quote, by), quote })
     } catch {
       setStatus('failed')
     }
   }
+
+  // WhatsApp already gives us a way to reply, so only the other route needs an email address.
+  const needEmail = (need) => (e) => (e.currentTarget.form.elements.email.required = need)
 
   return (
     <form onSubmit={submit} className="grid gap-5 sm:grid-cols-2">
@@ -42,7 +46,7 @@ function QuoteForm({ onDone }) {
           {projectTypes.map((type, i) => (
             <label
               key={type}
-              className="inline-flex min-h-12 cursor-pointer items-center rounded-[14px] border border-[#5b6d92] px-4.5 font-semibold transition-colors hover:border-text has-checked:border-text has-checked:bg-text has-checked:text-ink has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-cyan"
+              className="inline-flex min-h-12 cursor-pointer items-center rounded-full border border-field-border px-4.5 font-semibold transition-colors hover:border-text has-checked:border-action has-checked:bg-action has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-brand"
             >
               <input type="radio" name="type" value={type} defaultChecked={i === 0} className="sr-only" />
               {type}
@@ -65,9 +69,14 @@ function QuoteForm({ onDone }) {
         className="sm:col-span-2"
       />
       <div className="sm:col-span-2">
-        <Button as="button" type="submit" variant="primary" disabled={status === 'sending'} className="min-h-[56px] w-full px-8 sm:w-auto">
-          {status === 'sending' ? 'Sending request' : 'Request a quote'}
-        </Button>
+        <div className="flex flex-wrap gap-3">
+          <Button as="button" type="submit" value="whatsapp" onClick={needEmail(false)} variant="primary" className="min-h-[56px] w-full px-7 sm:w-auto">
+            <WhatsAppIcon />Send on WhatsApp
+          </Button>
+          <Button as="button" type="submit" value="email" onClick={needEmail(true)} disabled={status === 'sending'} className="min-h-[56px] w-full px-7 sm:w-auto">
+            {status === 'sending' ? 'Sending request' : site.quoteEndpoint ? 'Request a quote' : 'Send by email'}
+          </Button>
+        </div>
         {status === 'failed' && (
           <p role="alert" className="mt-4 text-alert">
             Your request wasn’t sent. Check your connection and try again, or email {site.email}.
@@ -81,7 +90,10 @@ function QuoteForm({ onDone }) {
 function Done({ result, quote, onReset }) {
   const heading = useRef(null)
   const [copied, setCopied] = useState(null)
-  useEffect(() => heading.current.focus({ preventScroll: true }), [])
+  useEffect(() => {
+    heading.current.focus({ preventScroll: true })
+    heading.current.scrollIntoView({ block: 'center' })
+  }, [])
 
   const copy = async () => {
     try {
@@ -93,15 +105,17 @@ function Done({ result, quote, onReset }) {
   }
 
   const sent = result === 'sent'
+  const app = result === 'whatsapp' ? 'WhatsApp' : 'Your email app'
+  const to = result === 'whatsapp' ? `send it to ${site.whatsappShown}` : `email it to ${site.email}`
   return (
     <div className="flex min-h-[320px] flex-col items-start justify-center">
       <h3 ref={heading} tabIndex={-1} className="text-[clamp(30px,3.4vw,44px)] outline-none">
-        {sent ? 'Request sent' : 'One step left: send the email'}
+        {sent ? 'Request sent' : result === 'whatsapp' ? 'One step left: press send in WhatsApp' : 'One step left: send the email'}
       </h3>
       <p className="mt-5 max-w-[44ch] text-muted">
         {sent
           ? `Thanks, ${quote.name}. We’ll reply to ${quote.email}.`
-          : `Your email app should have opened with your request filled in. If it didn’t, copy the request and email it to ${site.email}.`}
+          : `${app} should have opened with your request filled in. If it didn’t, copy the request and ${to}.`}
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
         {!sent && (
@@ -145,7 +159,23 @@ export default function Quote() {
         <div className="flex flex-col px-[26px] pt-9 lg:p-[clamp(28px,4vw,56px)] lg:pb-0">
           <h2 className="section-title"><Words>Get a quote</Words></h2>
           <p className="mt-5 max-w-[32ch] text-lg text-muted">Tell us what you want to build and we’ll reply with a price and a plan.</p>
-          <FigurePair className="mt-auto hidden w-[78%] pt-12 lg:block" />
+          <ul className="mt-7 grid gap-1 lg:mt-auto lg:pb-[clamp(28px,4vw,56px)]">
+            {[
+              ['WhatsApp', site.whatsappShown, whatsappLink(), <WhatsAppIcon key="i" />],
+              ['Call', site.phone, telLink, <Icon key="i" name="phone" />],
+              ['Email', site.email, `mailto:${site.email}`, <Icon key="i" name="mail" />],
+            ].map(([label, value, href, icon]) => (
+              <li key={label}>
+                <a href={href} {...(label === 'WhatsApp' && { target: '_blank', rel: 'noopener' })} className="group flex items-center gap-3.5 rounded-2xl py-2">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-action text-white transition-colors group-hover:bg-action-deep">{icon}</span>
+                  <span className="leading-tight">
+                    <span className="block text-base text-muted">{label}</span>
+                    <b className="block text-xl underline-offset-4 group-hover:underline">{value}</b>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="px-[26px] pt-8 pb-9 lg:p-[clamp(28px,4vw,56px)]">
           {done ? <Done {...done} onReset={() => setDone(null)} /> : <QuoteForm onDone={setDone} />}

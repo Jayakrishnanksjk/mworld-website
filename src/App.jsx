@@ -4,6 +4,7 @@ import Work from './components/Work.jsx'
 import Services from './components/Services.jsx'
 import Quote from './components/Quote.jsx'
 import Footer from './components/Footer.jsx'
+import WhatsAppButton from './components/WhatsAppButton.jsx'
 import { useSmoothScroll } from './hooks/useSmoothScroll.js'
 import { RouterProvider, useRouter } from './hooks/useRouter.jsx'
 
@@ -39,6 +40,7 @@ export default function App() {
         <Pages />
       </main>
       <Footer />
+      <WhatsAppButton />
     </RouterProvider>
   )
 }

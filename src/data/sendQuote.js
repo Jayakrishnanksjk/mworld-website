@@ -1,4 +1,4 @@
-import { site } from './site.js'
+import { site, whatsappLink } from './site.js'
 
 /** The request as plain text, for the email fallback and the copy button. */
 export const quoteText = (q) =>
@@ -6,14 +6,21 @@ export const quoteText = (q) =>
     `Project: ${q.type}`,
     `Name: ${q.name}`,
     ...(q.company ? [`Company: ${q.company}`] : []),
-    `Email: ${q.email}`,
+    ...(q.email ? [`Email: ${q.email}`] : []),
     ...(q.phone ? [`Phone: ${q.phone}`] : []),
     '',
     q.details,
   ].join('\n')
 
-/** Returns 'sent' or 'email' (email app opened). Throws if the server refuses. */
-export async function sendQuote(quote) {
+/**
+ * Returns 'whatsapp' or 'email' (that app was opened with the request typed in)
+ * or 'sent'. Throws if the server refuses.
+ */
+export async function sendQuote(quote, by) {
+  if (by === 'whatsapp') {
+    window.open(whatsappLink(`Hi 1000X, I’d like a quote.\n\n${quoteText(quote)}`), '_blank', 'noopener')
+    return 'whatsapp'
+  }
   if (!site.quoteEndpoint) {
     const subject = encodeURIComponent(`Quote request from ${quote.name}`)
     window.location.href = `mailto:${site.email}?subject=${subject}&body=${encodeURIComponent(quoteText(quote))}`

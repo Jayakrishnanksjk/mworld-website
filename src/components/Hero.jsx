@@ -4,8 +4,10 @@ import HeroScreens from './HeroScreens.jsx'
 import { headlines } from '../data/projects.js'
 import { gsap, MOTION, ScrollTrigger, useGSAP } from '../hooks/motion.js'
 
-const HOLD = 2.9 // seconds each phrase stays
-const ROUNDS = 3 // times through the list before it rests on the first phrase
+const HOLD = 2.9 // seconds each project stays
+const ROUNDS = 3 // times through the list before it rests on the first project
+
+const LINES = ['Websites and', 'apps that bring', 'you customers.']
 
 function Line({ children }) {
   return (
@@ -15,7 +17,7 @@ function Line({ children }) {
   )
 }
 
-/** The headline's phrase and the screens change together, one real project at a time. */
+/** The headline, beside one real project at a time. */
 export default function Hero() {
   const root = useRef(null)
 
@@ -24,7 +26,6 @@ export default function Hero() {
       const mm = gsap.matchMedia()
       mm.add(MOTION, () => {
         const all = (sel) => gsap.utils.toArray(sel, root.current)
-        const [pill] = all('[data-pill]')
         const [disc] = all('[data-disc]')
         const backs = all('[data-back]')
         const phones = all('[data-phone]')
@@ -35,16 +36,12 @@ export default function Hero() {
         gsap.set(phones.slice(1), { yPercent: 101, visibility: 'visible' })
         gsap.set(phones[0], { yPercent: 0 })
         backs.forEach((b, i) => gsap.set(b, { autoAlpha: i ? 0 : 1, xPercent: 0, rotationY: 0 }))
-        gsap.set([pill, disc], { backgroundColor: headlines[0].colour })
 
         const change = () => {
           const next = (now + 1) % headlines.length
-          const { colour } = headlines[next]
           step = gsap
             .timeline({ onComplete: queue })
-            .to(pill, { backgroundColor: colour, duration: 0.4, ease: 'none' }, 0.08)
             .to(disc, { scale: 0.82, duration: 0.35, ease: 'power2.in' }, 0)
-            .to(disc, { backgroundColor: colour, duration: 0.2, ease: 'none' }, 0.25)
             .to(disc, { scale: 1, duration: 0.7, ease: 'power3.out' }, 0.35)
             .to(backs[now], { xPercent: 22, rotationY: 32, autoAlpha: 0, duration: 0.5, ease: 'power2.in' }, 0)
             .set(backs[now], { xPercent: 0 }, 0.55)
@@ -97,35 +94,27 @@ export default function Hero() {
   )
 
   return (
-    <section
-      ref={root}
-      id="home"
-      className="wrap grid items-center gap-y-2 overflow-y-clip pb-10 lg:min-h-[min(calc(100svh-76px),840px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:gap-x-[clamp(24px,3.5vw,64px)] lg:pb-0"
-    >
-      <div data-say className="pt-11 pb-6 lg:py-12">
-        <h1 className="text-[clamp(36px,11.2vw,68px)] whitespace-nowrap lg:text-[clamp(50px,5.1vw,72px)]">
-          <span className="sr-only">We build websites and apps for every screen</span>
-          <span aria-hidden="true">
-            <Line>We build</Line>
-            <Line>
-              <span data-pill style={{ backgroundColor: headlines[0].colour }} className="relative my-[.07em] block w-fit rounded-[.2em] text-[#050B1C]">
-                <span className="block w-max pt-[.05em] pr-[.2em] pb-[.17em] pl-[.17em] whitespace-nowrap">
-                  websites &amp; apps
-                </span>
-              </span>
-            </Line>
-            <Line>for every screen.</Line>
-          </span>
-        </h1>
-        <p data-after className="mt-6 mb-8 max-w-[36ch] text-[clamp(18px,1.6vw,21px)] text-muted lg:mt-8">
-          We design and build websites and mobile apps, from the first sketch to launch day.
-        </p>
-        <div data-after className="flex flex-wrap gap-3">
-          <Button variant="primary" href="/quote">Get a quote</Button>
-          <Button href="/work">See our work</Button>
+    <section ref={root} id="home" className="overflow-clip bg-stage text-white">
+      <div className="wrap grid grid-cols-1 items-center gap-y-2 pb-10 lg:min-h-[min(calc(100svh-76px),860px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:gap-x-[clamp(24px,3.5vw,64px)] lg:pb-0">
+        <div data-say className="pt-9 pb-6 lg:py-12">
+          <h1 className="text-[clamp(44px,13.6vw,92px)] leading-[.98] whitespace-nowrap lg:text-[clamp(64px,6.6vw,92px)]">
+            <span className="sr-only">Websites and apps that bring you customers</span>
+            <span aria-hidden="true">
+              {LINES.map((line) => (
+                <Line key={line}>{line}</Line>
+              ))}
+            </span>
+          </h1>
+          <p data-after className="mt-8 mb-8 max-w-[34ch] text-[19px] leading-normal font-bold lg:mt-10 lg:text-[24px] lg:font-medium">
+            We design and build them with you, from the first sketch to launch day.
+          </p>
+          <div data-after className="flex flex-wrap gap-3">
+            <Button variant="invert" href="/quote">Get a quote</Button>
+            <Button href="/work">See our work</Button>
+          </div>
         </div>
+        <HeroScreens />
       </div>
-      <HeroScreens />
     </section>
   )
 }

@@ -39,7 +39,7 @@ function PhoneScreens({ name, screens, playing, active, onTake }) {
 }
 
 const phone =
-  'absolute overflow-clip border-[clamp(3px,.45vw,7px)] border-[#050B1C] bg-[#050B1C] rounded-[clamp(14px,2.2vw,34px)] shadow-[0_24px_44px_rgba(5,11,28,.45)] will-change-transform'
+  'absolute overflow-clip border-[clamp(3px,.45vw,7px)] border-[#081A3A] bg-[#081A3A] rounded-[clamp(14px,2.2vw,34px)] shadow-[0_24px_44px_rgba(5,11,28,.45)] will-change-transform'
 const stage =
   'relative mx-auto aspect-[1.44] w-[min(100%,calc(44svh*1.44))] [transform-style:preserve-3d] lg:w-[min(100%,calc(62svh*1.44))]'
 

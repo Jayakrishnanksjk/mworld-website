@@ -1,21 +1,33 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink: #050b1c;
-  --color-text: #eef3fb;
-  --color-muted: #9aabcb;
-  --color-line: rgba(146, 186, 255, 0.16);
-  --color-surface: #0c1b3e;
-  --color-field-border: #5b6d92;
+  /* Dark theme. The light one is below, under html[data-theme='light']. */
+  --color-ink: #071226;
+  --color-text: #f1f6ff;
+  --color-muted: #a3b6d6;
+  --color-line: rgba(163, 198, 255, 0.18);
+  --color-surface: #0f2247;
+  --color-field-border: #64799f;
   --color-alert: #ffb066;
-  --color-cyan: #00aeef;
-  --color-cyan-soft: #5cd6ff;
-  --color-cyan-ink: #001a33;
-  --color-orange: #ff8200;
-  --color-orange-ink: #2b1300;
 
-  --font-display: 'Bricolage Grotesque Variable', 'Manrope Variable', system-ui, sans-serif;
-  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+  /* Opening screen: navy with a blue circle here, blue with a white circle in light. */
+  --color-stage: #071226;
+  --color-disc: #2f80ed;
+  --color-cta: #1d66cf;
+  --color-cta-hover: #154fa6;
+  --color-cta-text: #ffffff;
+  /* The footer is dark in both themes, so its text is always light. */
+  --color-foot: #040b19;
+  --color-foot-muted: #a9bad8;
+
+  /* The logo blue. White text on it must be bold and 19px or larger. */
+  --color-brand: #2f80ed;
+  /* Buttons: a step darker, so white labels of any size are easy to read. */
+  --color-action: #1d66cf;
+  --color-action-deep: #154fa6;
+
+  --font-display: 'Sofia Sans Semi Condensed Variable', 'Sofia Sans Variable', system-ui, sans-serif;
+  --font-sans: 'Sofia Sans Variable', system-ui, sans-serif;
 
   --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -28,27 +40,33 @@
   }
   html[data-theme='light'] {
     color-scheme: light;
-    --color-ink: #f8fafc;
-    --color-text: #0b1426;
-    --color-muted: #475569;
-    --color-line: rgba(15, 23, 42, 0.12);
-    --color-surface: #e8eef7;
-    --color-field-border: #94a3b8;
+    --color-ink: #ffffff;
+    --color-text: #081a3a;
+    --color-muted: #4a5d7e;
+    --color-line: rgba(8, 26, 58, 0.14);
+    --color-surface: #eaf2fe;
+    --color-field-border: #7d90b0;
     --color-alert: #c2410c;
+    --color-stage: #2f80ed;
+    --color-disc: #ffffff;
+    --color-cta: #ffffff;
+    --color-cta-hover: #dbe9fd;
+    --color-cta-text: #154fa6;
+    --color-foot: #081a3a;
   }
   body {
-    @apply bg-ink font-sans text-[17px] leading-relaxed text-text antialiased transition-colors duration-200;
+    @apply bg-ink font-sans text-[18px] leading-relaxed text-text antialiased;
     overflow-x: clip;
   }
   h1, h2, h3 {
-    @apply font-display font-bold;
-    line-height: 1.02;
-    letter-spacing: -0.035em;
+    @apply font-display font-extrabold;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
   button { cursor: pointer; }
   :focus-visible {
-    outline: 3px solid var(--color-cyan);
+    outline: 3px solid var(--color-brand);
     outline-offset: 4px;
   }
 }
@@ -60,8 +78,11 @@
 }
 
 @utility section-title {
-  font-size: clamp(36px, 4.8vw, 64px);
+  font-size: clamp(48px, 6.4vw, 92px);
 }
+
+/* The whole page fades between light and dark together. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.28s; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

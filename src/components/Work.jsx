@@ -9,7 +9,7 @@ const showFor = ({ phones }) => Math.max(6, phones.length * (SCREEN_TIME / 1000)
 const wrapIndex = gsap.utils.wrap(0, projects.length)
 
 /**
- * One full-screen showcase. Each project has a dot, like a head in the logo;
+ * One full-screen showcase. Each project has a dot;
  * choosing a project grows its dot until the colour fills the section, and
  * its website and phone swing in. It moves on by itself until someone picks,
  * and waits while the pointer or keyboard is inside.
@@ -33,11 +33,11 @@ export default function Work() {
 
       const mm = gsap.matchMedia()
       mm.add(MOTION, () => {
-        // Arriving: the first colour opens out from a dot at the top.
+        // Arriving: the first colour rises out of the blue as one wide curve.
         gsap.fromTo(
           '[data-field]',
-          { clipPath: 'circle(9% at 50% 12%)' },
-          { clipPath: 'circle(125% at 50% 12%)', ease: 'none', scrollTrigger: { trigger: root.current, start: 'top 85%', end: 'top 25%', scrub: 0.2 } },
+          { clipPath: 'ellipse(120% 25% at 50% 100%)' },
+          { clipPath: 'ellipse(120% 114% at 50% 100%)', ease: 'none', scrollTrigger: { trigger: root.current, start: 'top 85%', end: 'top 25%', scrub: 0.2 } },
         )
         gsap.fromTo(
           '[data-tilt]',
@@ -170,13 +170,13 @@ export default function Work() {
       ref={root}
       id="work"
       style={{ color: projects[active].ink }}
-      className="relative z-1 mt-[clamp(40px,6vw,90px)] scroll-mt-[-12px] overflow-clip transition-colors duration-300 delay-200"
+      className="relative z-1 scroll-mt-[-12px] overflow-clip transition-colors duration-300 delay-200"
       onPointerEnter={hold(true)}
       onPointerLeave={hold(false)}
       onFocus={hold(true)}
       onBlur={hold(false)}
     >
-      <div className="absolute inset-0 bg-ink" />
+      <div className="absolute inset-0 bg-stage" />
       <div data-field style={{ backgroundColor: projects[0].colour }} className="absolute inset-0" />
       <div ref={flood} className="invisible absolute inset-0" />
 
@@ -203,7 +203,7 @@ export default function Work() {
               className="flex flex-col justify-center gap-7 [grid-area:1/1] lg:grid lg:grid-cols-[minmax(0,.62fr)_minmax(0,1.38fr)] lg:items-center lg:gap-[clamp(32px,4vw,72px)]"
             >
               <div className="order-2 lg:order-1">
-                <h3 className={p.name.length > 9 ? 'text-[clamp(42px,5vw,76px)]' : 'text-[clamp(44px,6vw,92px)]'}><Words>{p.name}</Words></h3>
+                <h3 className={p.name.length > 9 ? 'text-[clamp(50px,6.2vw,96px)]' : 'text-[clamp(56px,7.4vw,116px)]'}><Words>{p.name}</Words></h3>
                 <p data-copy className="mt-3 max-w-[34ch] text-[clamp(17px,1.4vw,20px)] leading-normal lg:mt-6">{p.text}</p>
                 <p data-copy className="mt-2.5 text-base opacity-80 lg:mt-4">{p.made}</p>
                 {p.link && (
@@ -222,7 +222,7 @@ export default function Work() {
         </div>
 
         {/* One dot per project. The current one opens to show its name, the others show theirs on hover. */}
-        <div className="flex items-center justify-between gap-6">
+        <div className="flex items-center gap-8">
           <div role="tablist" aria-label="Choose a project" onKeyDown={onKeyDown} className="-ml-1 flex items-center sm:-ml-2">
             {projects.map((p, i) => {
               const on = active === i
