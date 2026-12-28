@@ -1,9 +1,9 @@
 // Contact details and page text.
 export const site = {
   phone: '+91 95261 51000',
-  // Country code first, digits only. The same WhatsApp line as mStream.
-  whatsapp: '919526151500',
-  whatsappShown: '+91 95261 51500',
+  // Country code first, digits only.
+  whatsapp: '919526151000',
+  whatsappShown: '+91 95261 51000',
   email: 'care@dms.family',
   // Where the quote form sends requests: a URL that accepts a JSON POST.
   // While this is empty, the form opens the visitor's email app instead.

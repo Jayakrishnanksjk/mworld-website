@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import Button from './Button.jsx'
 import HeroScreens from './HeroScreens.jsx'
+import { price, readyIn } from '../data/offer.js'
 import { headlines } from '../data/projects.js'
 import { gsap, MOTION, ScrollTrigger, useGSAP } from '../hooks/motion.js'
 
@@ -112,6 +113,7 @@ export default function Hero() {
             <Button variant="invert" href="/quote">Get a quote</Button>
             <Button href="/work">See our work</Button>
           </div>
+          <p data-after className="mt-6 text-[19px] leading-snug font-bold">Business websites from {price}, ready in {readyIn}.</p>
         </div>
         <HeroScreens />
       </div>

@@ -18,6 +18,7 @@ Open the address it prints (usually http://localhost:5173).
 | To change | Open |
 | --- | --- |
 | Phone, WhatsApp, email, services, quote form options | `src/data/site.js` |
+| Website price, the offer and its last day, what is included, steps, questions | `src/data/offer.js` |
 | Portfolio projects and the changing headline | `src/data/projects.js` |
 | Project screenshots (desktop 1280 x 800, one or more phone screens) | `src/assets/work/` |
 | The build animation in "What we build" | `src/components/buildParts.js`, `buildTimeline.js` |

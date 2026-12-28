@@ -10,6 +10,7 @@ export const links = [
   { label: 'Home', href: '/' },
   { label: 'Work', href: '/work' },
   { label: 'What we build', href: '/services' },
+  { label: 'Pricing', href: '/pricing' },
 ]
 
 /** True while the opening screen is behind the header. */
@@ -61,13 +62,13 @@ export default function Header() {
           <Logo className="h-7 w-auto sm:h-8" />
         </Link>
 
-        <nav aria-label="Main" className="hidden gap-1.5 md:flex">
+        <nav aria-label="Main" className="hidden gap-0.5 md:flex lg:gap-1.5">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
               aria-current={current(l.href)}
-              className="rounded-full px-4 py-2 text-[19px] font-bold outline-current transition-colors hover:bg-current/10 aria-[current=page]:bg-current/14"
+              className="rounded-full px-3 py-2 text-[19px] whitespace-nowrap lg:px-4 font-bold outline-current transition-colors hover:bg-current/10 aria-[current=page]:bg-current/14"
             >
               {l.label}
             </Link>
