@@ -168,8 +168,8 @@ export default function Quote({ topic }) {
     () => {
       const mm = gsap.matchMedia()
       mm.add(MOTION, () => {
-        gsap.fromTo('[data-sheet]', { scale: 0.9, y: 60 }, {
-          scale: 1, y: 0, transformOrigin: '50% 0%', ease: 'none',
+        gsap.fromTo('[data-sheet]', { y: 90 }, {
+          y: 0, ease: 'none',
           scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'top 30%', scrub: 0.4 },
         })
         gsap.fromTo('h2 [data-word]', { yPercent: 115 }, {
@@ -182,30 +182,27 @@ export default function Quote({ topic }) {
   )
 
   return (
-    <section ref={root} id="quote" className="wrap pt-[clamp(48px,7vw,100px)] pb-6 scroll-mt-[calc(-1*clamp(32px,5.5vw,84px))] md:pb-8">
-      <div data-sheet className="grid overflow-clip rounded-[26px] bg-surface lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:rounded-[32px]">
-        <div className="flex flex-col px-[26px] pt-9 lg:p-[clamp(28px,4vw,56px)] lg:pb-0">
-          <h2 className="section-title"><Words>Get a quote</Words></h2>
-          <p className="mt-5 max-w-[32ch] text-lg text-muted">Tell us what you want to build and we’ll reply with a price and a plan.</p>
-          <ul className="mt-7 grid gap-1 lg:mt-auto lg:pb-[clamp(28px,4vw,56px)]">
+    <section ref={root} id="quote" className="mt-[clamp(64px,8vw,120px)] mb-[calc(-1*clamp(56px,8vw,120px))] overflow-clip bg-brand py-[clamp(56px,7vw,112px)] text-white">
+      <div className="wrap grid gap-x-[clamp(32px,6vw,96px)] gap-y-10 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
+        <div className="flex flex-col">
+          <h2 className="text-[clamp(60px,8.4vw,124px)] leading-[.92]"><Words>Get a quote</Words></h2>
+          <p className="mt-6 max-w-[30ch] text-[clamp(20px,1.7vw,24px)] leading-snug font-bold">Tell us what you want to build and we’ll reply with a price and a plan.</p>
+          <ul className="mt-8 grid gap-2 lg:mt-auto">
             {[
-              ['WhatsApp', site.whatsappShown, whatsappLink(), <WhatsAppIcon key="i" />],
+              ['WhatsApp', site.whatsappShown, whatsappLink(), <WhatsAppIcon key="i" className="size-6" />],
               ['Call', site.phone, telLink, <Icon key="i" name="phone" />],
               ['Email', site.email, `mailto:${site.email}`, <Icon key="i" name="mail" />],
             ].map(([label, value, href, icon]) => (
               <li key={label}>
-                <a href={href} {...(label === 'WhatsApp' && { target: '_blank', rel: 'noopener' })} className="group flex items-center gap-3.5 rounded-2xl py-2">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-action text-white transition-colors group-hover:bg-action-deep">{icon}</span>
-                  <span className="leading-tight">
-                    <span className="block text-base text-muted">{label}</span>
-                    <b className="block text-xl underline-offset-4 group-hover:underline">{value}</b>
-                  </span>
+                <a href={href} aria-label={`${label} ${value}`} {...(label === 'WhatsApp' && { target: '_blank', rel: 'noopener' })} className="group inline-flex items-center gap-4 rounded-2xl py-1.5 outline-white">
+                  <span className="grid size-13 shrink-0 place-items-center rounded-full bg-white text-[#154fa6]">{icon}</span>
+                  <b className="text-[22px] underline-offset-4 group-hover:underline">{value}</b>
                 </a>
               </li>
             ))}
           </ul>
         </div>
-        <div className="px-[26px] pt-8 pb-9 lg:p-[clamp(28px,4vw,56px)]">
+        <div data-sheet className="rounded-[28px] bg-ink p-[clamp(24px,3.6vw,52px)] text-text shadow-[0_30px_80px_rgba(8,26,58,.35)]">
           {done ? <Done {...done} onReset={() => setDone(null)} /> : <QuoteForm topic={topic} onDone={setDone} />}
         </div>
       </div>

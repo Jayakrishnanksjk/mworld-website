@@ -1,6 +1,6 @@
 import NotFoundPage from './NotFoundPage.jsx'
 import Button from '../components/Button.jsx'
-import Drawing from '../components/Drawing.jsx'
+import Drawing, { groundOf } from '../components/Drawing.jsx'
 import Questions from '../components/Questions.jsx'
 import Quote from '../components/Quote.jsx'
 import Steps from '../components/Steps.jsx'
@@ -18,27 +18,31 @@ export default function SolutionDetailPage({ slug }) {
 
 function Solution({ s }) {
   const project = s.project && getProjectBySlug(s.project)
+  const { ground, ink } = groundOf(s)
+  const solid = ink.toLowerCase() === '#ffffff' ? 'bg-white border-white! text-[#081a3a] hover:bg-white/85' : 'bg-[#081a3a] border-[#081a3a]! text-white hover:bg-[#0f2a58]'
   usePageMeta(`${s.name} | 1000X`, s.summary)
 
   return (
     <>
-      <section className="wrap grid gap-x-[clamp(32px,5vw,80px)] gap-y-10 pt-[clamp(32px,4vw,56px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,.95fr)] lg:items-center">
+      <section style={{ backgroundColor: ground, color: ink }} className="overflow-clip py-[clamp(44px,5.6vw,88px)]">
+      <div className="wrap grid gap-x-[clamp(32px,6vw,96px)] gap-y-11 lg:min-h-[540px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
         <div>
-          <h1 className="text-[clamp(48px,6vw,88px)]">{s.name}</h1>
+          <h1 className="text-[clamp(52px,7.4vw,112px)] leading-[.94]">{s.name}</h1>
           <p className="mt-6 max-w-[34ch] text-[clamp(21px,2vw,27px)] leading-snug font-bold">{s.tagline}</p>
-          <p className="mt-4 max-w-[48ch] text-[19px] leading-normal text-muted">{s.summary}</p>
+          <p className="mt-4 max-w-[46ch] text-[20px] leading-normal">{s.summary}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button href={`/quote?topic=${encodeURIComponent(s.topic)}`} variant="primary">Get a quote</Button>
+            <Button href={`/quote?topic=${encodeURIComponent(s.topic)}`} className={`min-h-[56px] px-7 ${solid}`}>Get a quote</Button>
             <Button href={whatsappLink(`Hi 1000X, I’d like to know more about this: ${s.name}.`)} target="_blank" rel="noopener"><WhatsAppIcon />Ask on WhatsApp</Button>
           </div>
           {s.slug === 'website-development' && (
-            <p className="mt-6 text-[19px] font-bold">From {price}, ready in {readyIn}. <Link href="/pricing" className="underline decoration-brand decoration-2 underline-offset-6">See what you get</Link></p>
+            <p className="mt-6 text-[19px] font-bold">From {price}, ready in {readyIn}. <Link href="/pricing" className="underline decoration-2 underline-offset-6">See what you get</Link></p>
           )}
         </div>
         <div>
-          <Drawing solution={s} className="lg:min-h-[540px]" />
-          {project && <p className="mt-3 text-base text-muted">{project.name}, one of our projects. <Link href={`/work/${project.slug}`} className="font-bold text-text underline underline-offset-4">See it</Link></p>}
+          <Drawing solution={s} />
+          {project && <p className="mt-5 text-lg">{project.name}, one of our projects. <Link href={`/work/${project.slug}`} className="font-bold underline underline-offset-4">See it</Link></p>}
         </div>
+      </div>
       </section>
 
       <Steps key={s.slug} title="How it works" steps={s.steps} />

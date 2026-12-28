@@ -121,40 +121,48 @@ function Basket() {
   )
 }
 
+const NAVY = '#081a3a'
 const drawings = {
-  ecommerce: { ground: '#f3b7c6', art: <Basket />, label: 'Example of a basket in an online store' },
-  'group-shopping': { ground: '#ffc933', art: <GroupDeal />, label: 'Example of a group deal you can join' },
-  'multi-shop': { ground: '#a9d6ee', art: <Shops />, label: 'Example of a list of shops near a customer' },
-  'delivery-app': { ground: '#d3ead9', art: <Delivery />, label: 'Example of a delivery on a map' },
-  integrations: { ground: '#2f80ed', art: <Bill />, label: 'Example of a bill sent on WhatsApp' },
+  ecommerce: { ground: '#f3b7c6', art: Basket, label: 'Example of a basket in an online store' },
+  'group-shopping': { ground: '#ffc933', art: GroupDeal, label: 'Example of a group deal you can join' },
+  'multi-shop': { ground: '#a9d6ee', art: Shops, label: 'Example of a list of shops near a customer' },
+  'delivery-app': { ground: '#8fd0a6', art: Delivery, label: 'Example of a delivery on a map', fills: true },
+  integrations: { ground: '#cfc6f5', art: Bill, label: 'Example of a bill sent on WhatsApp' },
 }
 
-/** Shows what a solution looks like: a real project where there is one, a drawing where there isn’t. */
+/** The colour a solution sits on, and the text colour that reads well on it. */
+export function groundOf(solution) {
+  const project = solution.project && getProjectBySlug(solution.project)
+  return project ? { ground: project.colour, ink: project.ink } : { ground: drawings[solution.illustration].ground, ink: NAVY }
+}
+
+/**
+ * Shows what a solution looks like: a real project where there is one, a
+ * drawing where there isn’t. It has no background, so put it on groundOf().
+ */
 export default function Drawing({ solution, className = '' }) {
   const project = solution.project && getProjectBySlug(solution.project)
-  const base = `relative grid min-h-[460px] place-items-center overflow-clip rounded-[28px] ${className}`
 
+  if (project?.web) {
+    return (
+      <figure className={`overflow-clip rounded-[18px] bg-[#dde3e8] shadow-[0_24px_60px_rgba(0,0,0,.45)] ${className}`}>
+        <div className="flex h-8 items-center gap-1.5 px-4">{[0, 1, 2].map((i) => <i key={i} className="size-2.5 rounded-full bg-[#9fb0bf]" />)}</div>
+        <img src={project.web.src} alt={project.web.alt} className="block w-full" />
+      </figure>
+    )
+  }
   if (project) {
     return (
-      <figure className={`${base} ${project.web ? '' : 'max-sm:min-h-[370px]'}`} style={{ backgroundColor: project.colour }}>
-        {project.web ? (
-          <div className="absolute top-[14%] left-[9%] w-[120%] overflow-clip rounded-tl-2xl bg-[#dde3e8] shadow-[0_24px_50px_rgba(0,0,0,.4)]">
-            <div className="flex h-8 items-center gap-1.5 px-4">{[0, 1, 2].map((i) => <i key={i} className="size-2.5 rounded-full bg-[#9fb0bf]" />)}</div>
-            <img src={project.web.src} alt={project.web.alt} className="block w-full" />
-          </div>
-        ) : (
-          <div className="absolute inset-x-0 top-[11%] flex items-start justify-center gap-[4%]">
-            {project.phones.slice(1, 3).map((s, i) => (
-              <img key={s.src} {...s} className={`h-auto w-[46%] max-w-[250px] rounded-[26px] border-[6px] border-[#081a3a] shadow-[0_24px_44px_rgba(0,0,0,.4)] ${i ? 'mt-[9%]' : ''}`} />
-            ))}
-          </div>
-        )}
+      <figure className={`flex items-start justify-center gap-[5%] ${className}`}>
+        {project.phones.slice(1, 3).map((s, i) => (
+          <img key={s.src} {...s} className={`h-auto w-[45%] max-w-[250px] rounded-[clamp(22px,2.2vw,32px)] border-[6px] border-[#081a3a] shadow-[0_24px_44px_rgba(0,0,0,.4)] ${i ? 'mt-[9%]' : ''}`} />
+        ))}
       </figure>
     )
   }
 
-  const { ground, art, label } = drawings[solution.illustration]
+  const { art: Art, label, fills } = drawings[solution.illustration]
   return (
-    <figure aria-label={label} className={`${base} p-5 sm:p-10`} style={{ backgroundColor: ground }}>{art}</figure>
+    <figure aria-label={label} className={`relative grid place-items-center ${fills ? 'min-h-[440px] overflow-clip rounded-[28px]' : ''} ${className}`}><Art /></figure>
   )
 }

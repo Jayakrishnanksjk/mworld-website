@@ -46,6 +46,7 @@ function PricingPage() {
     <>
       <h1 className="sr-only">Pricing</h1>
       <Price />
+      <div className="h-[clamp(64px,8vw,120px)]" />
       <Steps />
       <Questions />
       <Quote />

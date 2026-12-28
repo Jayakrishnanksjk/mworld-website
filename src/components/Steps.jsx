@@ -3,7 +3,7 @@ import { steps as toLaunch } from '../data/offer.js'
 /** Steps in order, joined by a line from the first to the last. */
 export default function Steps({ title: heading = 'Four steps to your website', steps = toLaunch }) {
   return (
-    <section className="mt-[clamp(64px,8vw,120px)] bg-surface py-[clamp(56px,7vw,104px)]">
+    <section className="bg-surface py-[clamp(56px,7vw,104px)]">
       <div className="wrap">
         <h2 className="section-title">{heading}</h2>
         <ol className="mt-[clamp(32px,4.4vw,64px)] grid gap-9 lg:grid-cols-4 lg:gap-0">
