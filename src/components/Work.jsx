@@ -107,11 +107,6 @@ export default function Work() {
     shown.current = next
     setActive(next)
 
-    // Keep the chosen button in view when the row is wider than the screen.
-    const row = root.current.querySelector('[role=tablist]')
-    const tab = row.children[next]
-    row.scrollLeft = tab.offsetLeft - row.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2
-
     const panels = root.current.querySelectorAll('[data-panel]')
     const [out, into] = [panels[prev], panels[next]]
     const colour = projects[next].colour
@@ -226,32 +221,70 @@ export default function Work() {
           ))}
         </div>
 
-        <div role="tablist" aria-label="Choose a project" onKeyDown={onKeyDown} style={{ gridTemplateColumns: `repeat(${projects.length}, minmax(max-content, 1fr))` }} className="-mx-1 grid gap-x-[clamp(14px,1.5vw,22px)] overflow-x-auto overscroll-x-contain px-1 pt-1 pb-1.5 [scrollbar-width:none]">
-          {projects.map((p, i) => (
-            <button
-              key={p.name}
-              id={`work-tab-${i}`}
-              type="button"
-              role="tab"
-              aria-selected={active === i}
-              aria-controls={`work-${i}`}
-              tabIndex={active === i ? 0 : -1}
-              onClick={() => show(i)}
-              className="group flex min-h-[60px] flex-col items-start justify-end gap-2 text-left font-bold outline-current"
-            >
-              <span className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
-                <span
-                  data-dot
-                  style={{ backgroundColor: p.colour }}
-                  className={`size-5 rounded-full border-2 border-current transition-transform duration-300 ease-soft sm:size-6 ${active === i ? '' : 'group-hover:scale-130'}`}
-                />
-                <span className={`whitespace-nowrap text-[13px] transition-opacity min-[400px]:text-[14px] sm:text-[clamp(14px,1.1vw,17px)] ${active === i ? '' : 'opacity-75 group-hover:opacity-100'}`}>{p.tab ?? p.name}</span>
-              </span>
-              <span className={`block h-[3px] w-full overflow-clip rounded-full ${active === i ? 'bg-current/30' : 'bg-current/15'}`}>
-                <i data-bar className="block size-full origin-left scale-x-0 rounded-full bg-current" />
-              </span>
-            </button>
-          ))}
+        {/* One dot per project. The current one opens to show its name, the others show theirs on hover. */}
+        <div className="flex items-center justify-between gap-6">
+          <div role="tablist" aria-label="Choose a project" onKeyDown={onKeyDown} className="-ml-1 flex items-center sm:-ml-2">
+            {projects.map((p, i) => {
+              const on = active === i
+              return (
+                <button
+                  key={p.name}
+                  id={`work-tab-${i}`}
+                  type="button"
+                  role="tab"
+                  aria-label={p.name}
+                  aria-selected={on}
+                  aria-controls={`work-${i}`}
+                  tabIndex={on ? 0 : -1}
+                  onClick={() => show(i)}
+                  className="group relative flex min-h-12 items-center rounded-lg px-1 font-bold outline-current sm:px-2"
+                >
+                  <span
+                    data-dot
+                    style={{ backgroundColor: p.colour }}
+                    className={`size-3.5 shrink-0 rounded-full border-2 border-current transition-transform duration-300 ease-soft sm:size-5 ${on ? '' : 'group-hover:scale-125'}`}
+                  />
+                  <span className={`grid transition-[grid-template-columns] duration-500 ease-soft motion-reduce:transition-none ${on ? 'grid-cols-[1fr]' : 'grid-cols-[0fr]'}`}>
+                    <span className="min-w-0 overflow-clip whitespace-nowrap">
+                      <span className="block pl-2 text-[15px] sm:hidden">{p.tab ?? p.name}</span>
+                      <span className="hidden pr-2 pl-3 text-lg sm:block">{p.name}</span>
+                    </span>
+                  </span>
+                  <span className={`absolute inset-x-1 bottom-0 h-[3px] overflow-clip rounded-full transition-colors sm:inset-x-2 ${on ? 'bg-current/25' : ''}`}>
+                    <i data-bar className="block size-full origin-left scale-x-0 rounded-full bg-current" />
+                  </span>
+                  {!on && (
+                    <span
+                      aria-hidden="true"
+                      style={{ backgroundColor: projects[active].ink, color: projects[active].colour }}
+                      className="pointer-events-none absolute bottom-full left-1/2 hidden -translate-x-1/2 rounded-lg px-3 py-1.5 text-[15px] whitespace-nowrap opacity-0 transition-opacity duration-200 group-hover:opacity-100 sm:block"
+                    >
+                      {p.name}
+                    </span>
+                  )}
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="hidden shrink-0 gap-2.5 sm:flex">
+            {[
+              ['Previous project', -1, 'M15 5l-7 7 7 7'],
+              ['Next project', 1, 'M9 5l7 7-7 7'],
+            ].map(([label, step, d]) => (
+              <button
+                key={label}
+                type="button"
+                aria-label={label}
+                onClick={() => show(shown.current + step)}
+                className="grid size-12 cursor-pointer place-items-center rounded-full border-2 border-current/35 outline-current transition-colors hover:border-current"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true">
+                  <path d={d} />
+                </svg>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </section>

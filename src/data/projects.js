@@ -5,6 +5,10 @@ import grabzoCategories from '../assets/work/grabzo-categories.jpg'
 import grabzoProduct from '../assets/work/grabzo-product.jpg'
 import noolWeb from '../assets/work/nool-web.jpg'
 import noolPhone from '../assets/work/nool-phone.jpg'
+import vendEatsWeb from '../assets/work/vendeats-web.jpg'
+import vendEatsHome from '../assets/work/vendeats-home.jpg'
+import vendEatsMachines from '../assets/work/vendeats-machines.jpg'
+import vendEatsCoffee from '../assets/work/vendeats-coffee.jpg'
 import matherWeb from '../assets/work/mather-web.jpg'
 import matherHome from '../assets/work/mather-home.jpg'
 import matherPieces from '../assets/work/mather-pieces.jpg'
@@ -76,6 +80,20 @@ export const projects = [
     phones: [{ src: noolPhone, alt: 'Nool on a phone, with the day’s collection, expense and profit' }],
   },
   {
+    name: 'VendEats',
+    text: 'Vending and coffee machines for offices in Kochi and Trivandrum. Companies compare the models, then book a free visit or start a WhatsApp chat.',
+    made: 'Website',
+    link: { label: 'Visit vendeats.in', href: 'https://vendeats.in/' },
+    colour: '#231F20',
+    ink: '#FFFFFF',
+    web: { src: vendEatsWeb, alt: 'VendEats website home page' },
+    phones: [
+      { src: vendEatsHome, alt: 'VendEats home page on a phone' },
+      { src: vendEatsMachines, alt: 'VendEats vending machines on a phone' },
+      { src: vendEatsCoffee, alt: 'VendEats coffee machines on a phone' },
+    ],
+  },
+  {
     name: 'Mather Jewellers',
     tab: 'Mather',
     text: 'A jewellery house with Kerala’s classic designs. Couples can see their names engraved on a ring before they visit.',
@@ -141,6 +159,7 @@ export const projects = [
   },
   {
     name: 'Supreme Plaza',
+    tab: 'Supreme',
     text: 'A supermarket in Kundara. Shoppers tap groceries on the shelf to make a list, then send it to the shop on WhatsApp.',
     // Change to 'Website' once the client has signed and the site is live.
     made: 'Website design concept',
