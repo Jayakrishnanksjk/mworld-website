@@ -20,7 +20,7 @@ function Built({ p, wide }) {
           {p.web ? (
             <img src={p.web.src} alt={p.web.alt} loading="lazy" className="absolute top-0 left-7 h-full w-full rounded-tl-2xl object-cover object-left-top shadow-[0_18px_44px_rgba(0,0,0,.35)] transition-transform duration-500 ease-soft group-hover:-translate-y-2 lg:left-10" />
           ) : (
-            <div className="absolute inset-x-7 top-0 flex justify-center gap-5 lg:inset-x-10">
+            <div className="absolute inset-x-7 top-0 flex items-start justify-center gap-5 lg:inset-x-10">
               {p.phones.map((s, i) => (
                 <img key={s.src} {...s} loading="lazy" className={`w-[30%] min-w-[130px] max-w-[190px] rounded-[22px] border-[5px] border-[#081a3a] shadow-[0_18px_44px_rgba(0,0,0,.35)] transition-transform duration-500 ease-soft group-hover:-translate-y-2 ${i === 1 ? '' : 'mt-10'} ${i === 2 ? 'max-sm:hidden' : ''}`} />
               ))}

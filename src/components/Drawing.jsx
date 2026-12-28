@@ -136,16 +136,16 @@ export default function Drawing({ solution, className = '' }) {
 
   if (project) {
     return (
-      <figure className={base} style={{ backgroundColor: project.colour }}>
+      <figure className={`${base} ${project.web ? '' : 'max-sm:min-h-[370px]'}`} style={{ backgroundColor: project.colour }}>
         {project.web ? (
           <div className="absolute top-[14%] left-[9%] w-[120%] overflow-clip rounded-tl-2xl bg-[#dde3e8] shadow-[0_24px_50px_rgba(0,0,0,.4)]">
             <div className="flex h-8 items-center gap-1.5 px-4">{[0, 1, 2].map((i) => <i key={i} className="size-2.5 rounded-full bg-[#9fb0bf]" />)}</div>
             <img src={project.web.src} alt={project.web.alt} className="block w-full" />
           </div>
         ) : (
-          <div className="flex w-full justify-center gap-[5%] px-[9%]">
+          <div className="absolute inset-x-0 top-[11%] flex items-start justify-center gap-[4%]">
             {project.phones.slice(1, 3).map((s, i) => (
-              <img key={s.src} {...s} className={`w-[42%] max-w-[240px] rounded-[26px] border-[6px] border-[#081a3a] shadow-[0_24px_44px_rgba(0,0,0,.4)] ${i ? 'mt-20' : '-mb-20'}`} />
+              <img key={s.src} {...s} className={`h-auto w-[46%] max-w-[250px] rounded-[26px] border-[6px] border-[#081a3a] shadow-[0_24px_44px_rgba(0,0,0,.4)] ${i ? 'mt-[9%]' : ''}`} />
             ))}
           </div>
         )}
