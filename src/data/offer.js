@@ -30,16 +30,24 @@ export const steps = [
   { title: 'It goes live', text: 'We put it online and send you the QR code to share.' },
 ]
 
-export const larger = [
+// The three price cards. The first one has a fixed price, the others are quoted.
+export const packages = [
+  {
+    title: 'Business website',
+    text: 'For shops, hotels, restaurants and services.',
+    points: ['A design made for your brand', 'Set up for Google, with a blog', 'Call and WhatsApp buttons', 'Free hosting and your own QR code'],
+  },
   {
     title: 'Online store',
-    text: 'Products, payments, offers and WhatsApp order alerts, linked to your billing software.',
+    text: 'For supermarkets, clothing, jewellery and wholesale.',
+    points: ['Products, offers and loyalty points', 'UPI and card payments', 'Order alerts on WhatsApp', 'Linked to Tally or your billing software'],
     slug: 'ecommerce',
     topic: 'Online store',
   },
   {
     title: 'Mobile app',
-    text: 'For Android and iPhone, with group shopping, several shops or delivery if you need them.',
+    text: 'For brands that want a place on the home screen.',
+    points: ['Android and iPhone', 'Group shopping', 'Several shops in one app', 'An app for your delivery team'],
     slug: 'app-development',
     topic: 'Mobile app',
   },

@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import Button from './Button.jsx'
+import ClientStrip from './ClientStrip.jsx'
 import HeroScreens from './HeroScreens.jsx'
 import { price, readyIn } from '../data/offer.js'
 import { headlines } from '../data/projects.js'
@@ -96,7 +97,7 @@ export default function Hero() {
 
   return (
     <section ref={root} id="home" className="overflow-clip bg-stage text-white">
-      <div className="wrap grid grid-cols-1 items-center gap-y-2 pb-10 lg:min-h-[min(calc(100svh-76px),860px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:gap-x-[clamp(24px,3.5vw,64px)] lg:pb-0">
+      <div className="wrap grid grid-cols-1 items-center gap-y-2 pb-10 lg:min-h-[min(calc(100svh-204px),760px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:gap-x-[clamp(24px,3.5vw,64px)] lg:pb-0">
         <div data-say className="pt-9 pb-6 lg:py-12">
           <h1 className="text-[clamp(44px,13.6vw,92px)] leading-[.98] whitespace-nowrap lg:text-[clamp(64px,6.6vw,92px)]">
             <span className="sr-only">Websites and apps that bring you customers</span>
@@ -116,6 +117,9 @@ export default function Hero() {
           <p data-after className="mt-6 text-[19px] leading-snug font-bold">Business websites from {price}, ready in {readyIn}.</p>
         </div>
         <HeroScreens />
+      </div>
+      <div data-after>
+        <ClientStrip />
       </div>
     </section>
   )

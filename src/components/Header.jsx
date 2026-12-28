@@ -7,6 +7,7 @@ import { site, telLink, whatsappLink } from '../data/site.js'
 import { Link, useRouter } from '../hooks/useRouter.jsx'
 
 export const links = [
+  { label: 'Home', href: '/' },
   { label: 'Work', href: '/work' },
   { label: 'What we build', href: '/solutions' },
   { label: 'Pricing', href: '/pricing' },
@@ -51,6 +52,7 @@ export default function Header() {
 
   const close = () => setOpen(false)
   const current = (href) => {
+    if (href === '/') return pathname === '/' ? 'page' : undefined
     if (href === '/solutions' && (pathname === '/services' || pathname.startsWith('/solutions'))) return 'page'
     return pathname === href || pathname.startsWith(`${href}/`) ? 'page' : undefined
   }
@@ -64,13 +66,13 @@ export default function Header() {
           <Logo className="h-7 w-auto sm:h-8" />
         </Link>
 
-        <nav aria-label="Main" className="hidden gap-0.5 md:flex lg:gap-1">
+        <nav aria-label="Main" className="hidden gap-0.5 md:flex">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
               aria-current={current(l.href)}
-              className="rounded-full px-3 py-2 text-[19px] whitespace-nowrap lg:px-4 font-bold outline-current transition-colors hover:bg-current/10 aria-[current=page]:bg-current/14"
+              className={`rounded-full px-2 py-2 text-[18px] font-bold whitespace-nowrap outline-current transition-colors hover:bg-current/10 lg:px-3 lg:text-[19px] ${over ? 'aria-[current=page]:bg-[#154fa6]' : 'aria-[current=page]:bg-current/14'}`}
             >
               {l.label}
             </Link>

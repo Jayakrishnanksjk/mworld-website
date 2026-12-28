@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import PageTitle from '../components/PageTitle.jsx'
 import Quote from '../components/Quote.jsx'
 import { projects } from '../data/projects.js'
@@ -6,6 +7,14 @@ import { Link, usePageMeta } from '../hooks/useRouter.jsx'
 const isConcept = (p) => p.made.includes('concept')
 const built = projects.filter((p) => !isConcept(p))
 const concepts = projects.filter(isConcept)
+
+const filters = {
+  All: projects,
+  'In use today': built,
+  'Mobile apps': built.filter((p) => p.made.toLowerCase().includes('app')),
+  Websites: built.filter((p) => p.made.toLowerCase().includes('website')),
+  'Design concepts': concepts,
+}
 
 /** A finished project on its own colour, screens and all. */
 function Built({ p, wide }) {
@@ -33,18 +42,35 @@ function Built({ p, wide }) {
 }
 
 export default function WorkPage() {
+  const [filter, setFilter] = useState('All')
+  const live = built.filter((p) => filters[filter].includes(p))
+  const showConcepts = filters[filter].includes(concepts[0])
+
   usePageMeta('Our work | 1000X', 'Apps and websites we have built, and website designs for hotels, shops, jewellers and restaurants.')
 
   return (
     <>
       <PageTitle title="Our work">Apps and websites in use today, and designs we’ve made for businesses across South India.</PageTitle>
-      <section className="wrap">
+      <div role="group" aria-label="Show" className="wrap mb-[clamp(24px,3vw,40px)] flex flex-wrap gap-2.5">
+        {Object.keys(filters).map((name) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={filter === name}
+            onClick={() => setFilter(name)}
+            className="min-h-12 rounded-full border border-field-border px-5 font-bold transition-colors hover:border-text aria-pressed:border-action aria-pressed:bg-action aria-pressed:text-white"
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      {live.length > 0 && <section className="wrap">
         <h2 className="sr-only">Built and in use</h2>
         <ul className="grid gap-4 lg:grid-cols-12 lg:gap-5">
-          {built.map((p, i) => <Built key={p.slug} p={p} wide={i % 4 === 0 || i % 4 === 3} />)}
+          {live.map((p, i) => <Built key={p.slug} p={p} wide={i % 4 === 0 || i % 4 === 3} />)}
         </ul>
-      </section>
-      <section className="wrap pt-[clamp(64px,8vw,120px)]">
+      </section>}
+      {showConcepts && <section className={`wrap ${live.length ? 'pt-[clamp(64px,8vw,120px)]' : 'pt-4'}`}>
         <h2 className="text-[clamp(38px,4.8vw,68px)]">Design concepts</h2>
         <p className="mt-4 max-w-[52ch] text-xl leading-normal text-muted">Full home pages we designed to show what these businesses could have. They aren’t the businesses’ official websites.</p>
         <ul className="mt-[clamp(28px,3.6vw,48px)] grid gap-x-6 gap-y-11 sm:grid-cols-2 lg:gap-x-8">
@@ -59,7 +85,7 @@ export default function WorkPage() {
             </li>
           ))}
         </ul>
-      </section>
+      </section>}
       <Quote />
     </>
   )

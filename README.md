@@ -18,7 +18,7 @@ Open the address it prints (usually http://localhost:5173).
 | To change | Open |
 | --- | --- |
 | Phone, WhatsApp, email, services, quote form options | `src/data/site.js` |
-| Website price, the offer and its last day, what is included, steps, questions | `src/data/offer.js` |
+| Website price, the offer and its last day, the three price cards, what is included, steps, questions | `src/data/offer.js` |
 | Customer reviews (hidden until there is one) | `src/data/reviews.js` |
 | Services and their pages | `src/data/solutions.js` |
 | Blog articles | `src/data/blog.js` |
