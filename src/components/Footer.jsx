@@ -15,8 +15,9 @@ const company = [
 ]
 // Sister products from DMS.
 const family = [
+  { label: 'dms.family', href: 'https://dms.family/' },
   { label: 'Labm', href: 'https://labm.in/' },
-  { label: 'mStream', href: 'https://mstream.in/' },
+  { label: 'mStream CMS', href: 'https://mstream.in/' },
   { label: 'PrimeAds', href: 'https://primeads.ai/' },
 ]
 const policies = [

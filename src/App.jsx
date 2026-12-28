@@ -2,11 +2,11 @@ import { lazy, Suspense } from 'react'
 import OfferBar from './components/OfferBar.jsx'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
+import Builds from './components/Builds.jsx'
 import Extras from './components/Extras.jsx'
 import Work from './components/Work.jsx'
-import Reasons from './components/Reasons.jsx'
+import Reviews from './components/Reviews.jsx'
 import Price from './components/Price.jsx'
-import Services from './components/Services.jsx'
 import Steps from './components/Steps.jsx'
 import Questions from './components/Questions.jsx'
 import Quote from './components/Quote.jsx'
@@ -30,12 +30,10 @@ function HomePage() {
     <>
       <Hero />
       <Work />
-      <Reasons />
-      <Price />
-      <Services />
+      <Builds title="What we build" />
       <Extras />
-      <Steps />
-      <Questions />
+      <Reviews />
+      <Price compact />
       <Quote />
     </>
   )

@@ -11,7 +11,7 @@ import { gsap, MOTION, useGSAP, WIDE } from '../hooks/motion.js'
  * before the stage locks in place and finishes after it lets go, and something
  * is always moving in between, so scrolling never feels stuck.
  */
-export default function Services() {
+export default function Services({ title = 'What we build' }) {
   const root = useRef(null)
 
   useGSAP(
@@ -35,7 +35,7 @@ export default function Services() {
       <div className="overflow-clip motion-safe:sticky motion-safe:top-0 motion-safe:h-svh">
         <div className="wrap grid h-full content-center gap-y-6 pt-20 pb-6 lg:grid-cols-[minmax(0,.62fr)_minmax(0,1fr)] lg:items-center lg:gap-x-[clamp(32px,4vw,72px)]">
           <div>
-            <h2 className="font-sans text-xl font-bold tracking-normal text-muted">What we build</h2>
+            <h2 className="font-sans text-xl font-bold tracking-normal text-muted">{title}</h2>
             <div className="mt-4 grid gap-10 motion-safe:gap-0 lg:mt-6">
               {Object.entries(services).map(([key, s]) => (
                 <div key={key} data-service={key} className="[&_[data-word]]:will-change-transform [&_p]:will-change-[transform,opacity] motion-safe:[grid-area:1/1]">
