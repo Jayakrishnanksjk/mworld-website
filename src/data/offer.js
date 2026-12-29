@@ -66,3 +66,6 @@ export const questions = [
   { q: 'How do customers pay online?', a: 'By UPI, card or net banking, through a payment company such as Razorpay, Cashfree or PhonePe. The money goes to your account.' },
   { q: 'Can you build an app too?', a: 'Yes, for Android and iPhone. Every app is different, so tell us what it should do and we’ll send a price and a plan.' },
 ]
+
+// The ones people ask before they get in touch, for the home page.
+export const homeQuestions = [questions[0], questions[1], questions[2], questions[5], questions[7]]

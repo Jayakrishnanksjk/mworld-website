@@ -5,11 +5,15 @@ const docs = {
   privacy: {
     title: 'Privacy',
     updated: 'December 2026',
-    intro: `This Privacy Policy explains how ${site.company} ("1000X", "we", "our") collects, uses, and protects information you share when visiting our website or requesting a quote.`,
+    intro: `This Privacy Policy explains how ${site.company} ("1000X", "we", "our") collects, uses, and protects information you share when visiting our website or sending us an enquiry.`,
     sections: [
       {
         h: 'Information we collect',
-        p: 'When you submit our quote form or contact us via WhatsApp, phone, or email, we collect the contact details and project requirements you voluntarily provide (such as your name, company name, email address, phone number, and project description).',
+        p: 'When you submit our enquiry form or contact us via WhatsApp, phone, or email, we collect the contact details and project requirements you voluntarily provide (such as your name, company name, email address, phone number, and project description).',
+      },
+      {
+        h: 'Visits to this website',
+        p: `When you send an enquiry through our form, it may include the page you started on and the website or advert that brought you here, so we know which of these are useful.${site.ga4 ? ' We also use Google Analytics to count visits, page views and button clicks. It sets cookies and does not receive the details you type into our forms.' : ''}`,
       },
       {
         h: 'How we use your information',

@@ -1,8 +1,13 @@
+import { useRouter } from '../hooks/useRouter.jsx'
 import { WhatsAppIcon } from './Icons.jsx'
 import { site, whatsappLink } from '../data/site.js'
 
 /** Stays in the corner of every page. On phones only the icon shows. */
 export default function WhatsAppButton() {
+  const { pathname } = useRouter()
+  // The booking page has its own WhatsApp button in the same corner.
+  if (pathname === '/book') return null
+
   return (
     <a
       href={whatsappLink()}

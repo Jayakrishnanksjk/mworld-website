@@ -1,9 +1,10 @@
 import { useRef } from 'react'
-import alSajKitchen from '../assets/logos/al-saj-kitchen.png'
+import alSajKitchen from '../assets/logos/al-saj-kitchen.svg'
 import aryaasPark from '../assets/logos/aryaas-park.svg'
 import aryaasRegent from '../assets/logos/aryaas-regent.png'
 import grabzo from '../assets/logos/grabzo.svg'
 import htl from '../assets/logos/htl.svg'
+import mather from '../assets/logos/mather-jewellers.svg'
 import naxose from '../assets/logos/naxose.png'
 import nool from '../assets/logos/nool.svg'
 import rsBrothers from '../assets/logos/rs-brothers.png'
@@ -19,15 +20,16 @@ const SPEED = 80 // pixels a second
 // White logos, each with the height that makes them look the same size.
 // A project without one shows its name instead.
 const logos = {
-  grabzo: [grabzo, 54],
+  grabzo: [grabzo, 60],
   nool: [nool, 44],
   vendeats: [vendEats, 34],
   'htl-aircon': [htl, 38],
+  'mather-jewellers': [mather, 64],
   'trans-asia-group': [transAsia, 50],
   'aryaas-regent': [aryaasRegent, 50],
   'rs-brothers': [rsBrothers, 54],
   'supreme-plaza': [supremePlaza, 60],
-  'al-saj-kitchen': [alSajKitchen, 58],
+  'al-saj-kitchen': [alSajKitchen, 68],
   'aryaas-park': [aryaasPark, 34],
 }
 
@@ -115,9 +117,9 @@ export default function ClientStrip() {
   )
 
   return (
-    <nav ref={root} aria-label="Projects" className="wrap pb-7 lg:pb-9">
-      <div className="items-center gap-x-10 border-t border-white/25 pt-6 lg:flex lg:pt-7">
-        <p className="shrink-0 text-[19px] leading-snug font-bold lg:max-w-[13ch]">Businesses we’ve designed for</p>
+    <nav ref={root} aria-label="Projects" className="bg-foot py-6 text-white lg:py-8">
+      <div className="wrap items-center gap-x-10 lg:flex">
+        <p className="shrink-0 text-[19px] leading-snug font-bold lg:max-w-[13ch]">From our portfolio</p>
         <div className="mt-2 min-w-0 flex-1 overflow-clip [mask-image:linear-gradient(90deg,transparent,#000_7%,#000_93%,transparent)] motion-reduce:overflow-x-auto lg:mt-0">
           <div data-strip className="flex w-max will-change-transform">
             <Logos copy={false} />

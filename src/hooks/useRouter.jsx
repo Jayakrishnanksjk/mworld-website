@@ -1,3 +1,4 @@
+import { trackPage } from '../lib/track.js'
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 
 const RouterContext = createContext({
@@ -65,6 +66,7 @@ export function usePageMeta(title, description) {
       const meta = document.querySelector('meta[name="description"]')
       if (meta) meta.setAttribute('content', description)
     }
+    if (title) trackPage(title)
   }, [title, description])
 }
 

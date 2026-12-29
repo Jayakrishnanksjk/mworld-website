@@ -11,7 +11,7 @@ const company = [
   { label: 'Work', href: '/work' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Blog', href: '/blog' },
-  { label: 'Get a quote', href: '/quote' },
+  { label: 'Start a project', href: '/quote' },
 ]
 
 const ecosystem = [
@@ -47,12 +47,12 @@ export default function Footer() {
             <Logo className="h-8 w-auto" />
           </Link>
           <p className="mt-4 max-w-[28ch] leading-relaxed text-foot-muted">
-            Websites, mobile apps, and commerce platforms — designed and built with you in Kerala.
+            Websites, online stores, mobile apps and software, planned, designed and built in Kerala.
           </p>
           <a
             href={whatsappLink()}
             {...newTab}
-            className="mt-6 inline-flex items-center gap-3 rounded-2xl border border-white/18 bg-white/[0.04] py-2.5 pr-4.5 pl-3.5 transition-colors hover:border-white/45 hover:bg-white/[0.08]"
+            className="mt-6 inline-flex items-center gap-3 rounded-md border border-white/18 bg-white/[0.04] py-2.5 pr-4.5 pl-3.5 transition-colors hover:border-white/45 hover:bg-white/[0.08]"
           >
             <WhatsAppIcon className="size-6 text-[#25d366]" />
             <span className="leading-tight">
@@ -63,7 +63,7 @@ export default function Footer() {
         </div>
 
         {/* 2. Solutions */}
-        <Column title="Solutions">
+        <Column title="Services">
           {solutions.map((s) => (
             <li key={s.slug}>
               <Link href={`/solutions/${s.slug}`} className={item}>{s.shortName}</Link>
@@ -84,7 +84,7 @@ export default function Footer() {
         <Column title="DMS Ecosystem">
           {ecosystem.map((l) => (
             <li key={l.href}>
-              <a href={l.href} {...newTab} className={item}>{l.label} ↗</a>
+              <a href={l.href} {...newTab} className={item}>{l.label}</a>
             </li>
           ))}
         </Column>

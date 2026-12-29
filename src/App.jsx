@@ -1,11 +1,11 @@
-import { lazy, Suspense } from 'react'
-import OfferBar from './components/OfferBar.jsx'
+import { lazy, Suspense, useDeferredValue } from 'react'
 import Header from './components/Header.jsx'
+import ClientStrip from './components/ClientStrip.jsx'
+import Featured from './components/Featured.jsx'
+import Promises from './components/Promises.jsx'
+import ServiceList from './components/ServiceList.jsx'
+import Situations from './components/Situations.jsx'
 import Hero from './components/Hero.jsx'
-import Builds from './components/Builds.jsx'
-import EcommerceShowcase from './components/EcommerceShowcase.jsx'
-import Extras from './components/Extras.jsx'
-import Work from './components/Work.jsx'
 import Reviews from './components/Reviews.jsx'
 import Price from './components/Price.jsx'
 import Steps from './components/Steps.jsx'
@@ -13,7 +13,8 @@ import Questions from './components/Questions.jsx'
 import Quote from './components/Quote.jsx'
 import Footer from './components/Footer.jsx'
 import WhatsAppButton from './components/WhatsAppButton.jsx'
-import { price, readyIn } from './data/offer.js'
+import { process } from './data/home.js'
+import { homeQuestions, price, readyIn } from './data/offer.js'
 import { useSmoothScroll } from './hooks/useSmoothScroll.js'
 import { RouterProvider, usePageMeta, useRouter } from './hooks/useRouter.jsx'
 
@@ -24,20 +25,33 @@ const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage.jsx'))
 const BlogPage = lazy(() => import('./pages/BlogPage.jsx'))
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage.jsx'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'))
+const TemplatesPage = lazy(() => import('./pages/TemplatesPage.jsx'))
+const BookPage = lazy(() => import('./pages/BookPage.jsx'))
 const LegalPage = lazy(() => import('./pages/LegalPage.jsx'))
 
 function HomePage() {
-  usePageMeta('1000X: websites and apps that bring you customers', '1000X designs and builds websites, online stores and mobile apps in Kerala. See our work, prices and what you get.')
+  usePageMeta('1000X: websites, apps and software for growing businesses', 'A studio in Kerala that plans, designs and builds websites, online stores, mobile apps and business software.')
+  // The first screen is shown before the browser starts on the rest of the page.
+  const rest = useDeferredValue(true, false)
   return (
     <>
       <Hero />
-      <Work />
-      <EcommerceShowcase />
-      <Builds title="What we build" />
-      <Extras />
-      <Reviews />
-      <Price compact />
-      <Quote />
+      {rest ? (
+        <>
+          <div className="h-[clamp(40px,5vw,72px)]" />
+          <ClientStrip />
+          <Situations />
+          <ServiceList title="What we can build for you" />
+          <Featured />
+          <Promises />
+          <Steps title="How a project runs" steps={process} />
+          <Reviews />
+          <Questions questions={homeQuestions} />
+          <Quote />
+        </>
+      ) : (
+        <div className="h-svh" />
+      )}
     </>
   )
 }
@@ -48,7 +62,6 @@ function PricingPage() {
     <>
       <h1 className="sr-only">Pricing</h1>
       <Price />
-      <div className="h-[clamp(64px,8vw,120px)]" />
       <Steps />
       <Questions />
       <Quote />
@@ -57,12 +70,11 @@ function PricingPage() {
 }
 
 function QuotePage() {
-  usePageMeta('Get a quote | 1000X', 'Tell us what you want to build and we’ll reply with a price and a plan.')
+  usePageMeta('Start a project | 1000X', 'Tell us what you want to build and we’ll reply with our questions, then a plan and a price.')
   return (
-    <>
-      <h1 className="sr-only">Get a quote</h1>
-      <Quote />
-    </>
+    <div className="-mt-[clamp(72px,9vw,136px)]">
+      <Quote as="h1" />
+    </div>
   )
 }
 
@@ -93,6 +105,12 @@ function Pages() {
   if (pathname === '/quote') {
     return <QuotePage />
   }
+  if (pathname === '/templates') {
+    return <TemplatesPage />
+  }
+  if (pathname === '/book') {
+    return <BookPage />
+  }
   if (pathname === '/privacy') {
     return <LegalPage type="privacy" />
   }
@@ -115,7 +133,6 @@ export default function App() {
 
   return (
     <RouterProvider>
-      <OfferBar />
       <Header />
       <main>
         <Suspense fallback={<div className="min-h-svh" />}>

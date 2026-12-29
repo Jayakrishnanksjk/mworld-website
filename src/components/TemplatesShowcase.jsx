@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Button from './Button.jsx'
 import { Icon } from './Icons.jsx'
 import { designTemplates } from '../data/templates.js'
-import { price, readyIn } from '../data/offer.js'
+import { nextOpenDays, showDate } from '../data/booking.js'
+import { readyIn } from '../data/offer.js'
 import { Link } from '../hooks/useRouter.jsx'
 
 const CATEGORIES = [
@@ -13,11 +14,197 @@ const CATEGORIES = [
   { id: 'Retail & F&B', label: 'Retail & F&B', icon: 'card' },
 ]
 
-const INCLUDED_PILLS = [
-  'Customized with your logo & photos',
-  'SEO & 98+ speed built in',
-  'WhatsApp & UPI ready',
-]
+const more = 'inline-flex min-h-11 items-center text-[18px] font-bold underline decoration-2 underline-offset-6 outline-white hover:decoration-4'
+const INCLUDED = ['Your logo, photos and colours', 'Set up for Google', 'WhatsApp and UPI ready']
+
+/** The second way to work with us: a ready template, finished live with a developer. */
+export function LiveBuild() {
+  // This page loads on demand, so a link to #live-build has to be followed once it's here.
+  const root = useRef(null)
+  useEffect(() => {
+    if (window.location.hash === '#live-build') root.current.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
+  const days = nextOpenDays(4)
+  const steps = [
+    {
+      title: 'Pick a template',
+      text: 'Choose the one closest to your business. You can change the colours, photos and words.',
+      extra: <Link href="/templates" className={more}>See the templates</Link>,
+    },
+    {
+      title: 'Choose a free slot',
+      text: 'Check the calendar and take a day that suits you.',
+      extra: (
+        <ul aria-label="Next open days" className="flex flex-wrap gap-2">
+          {days.map((d) => (
+            <li key={d}>
+              <Link
+                href={`/book?date=${d}`}
+                aria-label={`Book ${showDate(d)}`}
+                className="block w-15 rounded-[12px] bg-white py-2 text-center leading-none text-[#0b2a5c] outline-white transition-transform hover:-translate-y-1"
+              >
+                <span className="block text-[14px] font-semibold">{showDate(d, { weekday: 'short' })}</span>
+                <span className="mt-1 block font-display text-[26px] font-extrabold">{Number(d.slice(8))}</span>
+                <span className="mt-1 block text-[14px] font-semibold">{showDate(d, { month: 'short' })}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ),
+    },
+    {
+      title: 'Build it live with us',
+      text: 'Our developer works on your website while you watch. Say what you’d like changed and see it happen.',
+      extra: <Link href="/book" className={more}>Book your slot</Link>,
+    },
+  ]
+  const pictures = ['kerala-houseboats', 'supermarket-ecom', 'luxury-villas'].map((s) => designTemplates.find((t) => t.slug === s))
+
+  return (
+    <section ref={root} id="live-build" className="wrap mt-[clamp(72px,9vw,132px)] scroll-mt-28">
+    <div className="overflow-hidden rounded-lg bg-action text-white">
+      <div className="grid items-center gap-x-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)]">
+        <div className="p-7 sm:p-10 lg:py-14 lg:pr-0 lg:pl-14">
+          <p className="text-[18px] font-bold">Don’t need a design from scratch?</p>
+          <h2 className="mt-3 text-[clamp(46px,5.6vw,82px)]">Build your website live with a developer</h2>
+          <p className="mt-5 max-w-[46ch] text-[20px] leading-normal">
+            Besides custom websites, we also build from ready templates. Pick one, book a slot and we finish it together, live. Ready in {readyIn}.
+          </p>
+          <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[17px] font-bold">
+            {INCLUDED.map((item) => (
+              <li key={item} className="flex items-center gap-2"><Icon name="check" className="size-4.5" />{item}</li>
+            ))}
+          </ul>
+          <Button href="/book" variant="invert" className="mt-8 min-h-[58px] border-white! bg-white! px-8 text-[#154fa6]! outline-white hover:bg-[#dbe9fd]!">
+            Book your slot
+          </Button>
+        </div>
+        <div aria-hidden="true" className="relative hidden h-full min-h-[420px] lg:block">
+          {pictures.map((t, i) => (
+            <img
+              key={t.slug}
+              src={t.previewImg}
+              alt=""
+              width="1280"
+              height="800"
+              className={`absolute h-auto w-[86%] rounded-[14px] shadow-[0_24px_60px_rgba(4,12,30,.45)] ${['top-[6%] left-[34%]', 'top-[32%] left-[18%]', 'top-[58%] left-[2%]'][i]}`}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className="relative bg-[#0b2a5c] p-7 sm:p-10 lg:px-14 lg:py-12">
+        <h3 className="text-[32px]">How it works</h3>
+        <ol className="mt-7 grid gap-x-12 gap-y-10 md:grid-cols-3">
+          {steps.map((s, i) => (
+            <li key={s.title} className="flex flex-col">
+              <span aria-hidden="true" className="font-display text-[56px] leading-none font-extrabold text-[#ffc933]">{i + 1}</span>
+              <h4 className="mt-3 font-display text-[28px] leading-tight font-extrabold">{s.title}</h4>
+              <p className="mt-2 mb-5 text-[18px] leading-normal">{s.text}</p>
+              <div className="mt-auto">{s.extra}</div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+    </section>
+  )
+}
+
+/**
+ * One template: its site in a browser window, on a panel tinted with the
+ * template's own colour. The preview controls sit under the window, so nothing
+ * covers the screenshot.
+ */
+function TemplateCard({ template: t, onPreview }) {
+  return (
+    <li className="group flex flex-col overflow-hidden rounded-[22px] border border-line bg-ink transition-[border-color,box-shadow] duration-300 hover:border-brand/60 hover:shadow-[0_24px_56px_rgba(4,12,30,.18)]">
+      <div className="px-4 pt-4" style={{ background: `color-mix(in srgb, ${t.accent} 26%, var(--color-surface))` }}>
+        <button
+          type="button"
+          onClick={() => onPreview(t, 'desktop')}
+          aria-label={`Open live interactive preview of ${t.name}`}
+          className="block w-full overflow-hidden rounded-[10px] bg-ink text-left shadow-[0_14px_30px_-8px_rgba(4,12,30,.45)] transition-transform duration-500 ease-soft group-hover:-translate-y-1"
+        >
+          <span className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-2">
+            <span className="flex gap-1.5">
+              <i className="size-2.5 rounded-full bg-[#F87171]" />
+              <i className="size-2.5 rounded-full bg-[#FBBF24]" />
+              <i className="size-2.5 rounded-full bg-[#34D399]" />
+            </span>
+            <span className="text-[13px] leading-none font-semibold text-muted">{t.domain}</span>
+            <span className="flex items-center justify-end gap-1.5 text-[13px] leading-none font-bold">
+              <i className="size-2 rounded-full bg-[#22A06B]" />
+              Live
+            </span>
+          </span>
+          <img
+            src={t.previewImg}
+            alt=""
+            width="1280"
+            height="800"
+            loading="lazy"
+            className="block aspect-[16/10] h-auto w-full object-cover object-top"
+            style={{ backgroundColor: t.bg }}
+          />
+        </button>
+
+        <div className="flex items-center justify-between gap-3 py-3">
+          <button
+            type="button"
+            onClick={() => onPreview(t, 'desktop')}
+            aria-label={`Interactive preview of ${t.name}`}
+            className="flex min-h-9 items-center gap-2 text-left text-[15px] leading-tight font-bold underline-offset-4 hover:underline"
+          >
+            <svg viewBox="0 0 12 14" aria-hidden="true" className="h-3 w-2.5 shrink-0 fill-current">
+              <path d="M1 1.6v10.8a1 1 0 0 0 1.5.86l9-5.4a1 1 0 0 0 0-1.72l-9-5.4A1 1 0 0 0 1 1.6Z" />
+            </svg>
+            Interactive preview
+          </button>
+          <span className="flex shrink-0 rounded-[10px] bg-ink p-1">
+            {['Desktop', 'Mobile'].map((size) => (
+              <button
+                key={size}
+                type="button"
+                onClick={() => onPreview(t, size.toLowerCase())}
+                aria-label={`${size} preview of ${t.name}`}
+                className="min-h-9 rounded-[7px] px-2.5 text-[14px] leading-none font-bold transition-colors hover:bg-action hover:text-white"
+              >
+                {size}
+              </button>
+            ))}
+          </span>
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col px-5 pt-5 pb-5">
+        <h2 className="text-[28px] leading-[1.05]">{t.name}</h2>
+        <p className="mt-2 text-[16px] leading-snug font-bold">{t.industry}</p>
+        <p className="text-[15px] leading-snug text-muted">{t.category}</p>
+        <p className="mt-3 text-[16px] leading-normal text-muted">{t.tagline}</p>
+
+        <ul className="mt-4 mb-5 grid gap-1.5 text-[16px] leading-snug font-semibold">
+          {t.features.map((f) => (
+            <li key={f} className="flex items-start gap-2">
+              <Icon name="check" className="mt-0.5 size-4.5 shrink-0 text-brand" />
+              {f}
+            </li>
+          ))}
+        </ul>
+
+        <Link
+          href={`/book?template=${t.slug}`}
+          aria-label={`Book with this template: ${t.name}`}
+          className="mt-auto flex min-h-12 items-center justify-center gap-2 rounded-[12px] bg-action px-5 text-[17px] font-bold text-white transition-colors hover:bg-action-deep"
+        >
+          Book with this template
+          <Icon name="arrowRight" className="size-4" />
+        </Link>
+      </div>
+    </li>
+  )
+}
 
 /**
  * Elevated Website Templates gallery featuring real rendered 1280x800 screenshots
@@ -41,6 +228,11 @@ export default function TemplatesShowcase() {
     }
   }, [preview])
 
+  const openPreview = (template, size) => {
+    setViewport(size)
+    setPreview(template)
+  }
+
   const q = query.trim().toLowerCase()
   const filtered = designTemplates.filter((t) => {
     if (category !== 'All' && t.category !== category) return false
@@ -49,30 +241,10 @@ export default function TemplatesShowcase() {
   })
 
   return (
-    <section id="templates" className="mt-[clamp(72px,9vw,132px)] border-y border-line bg-surface/55 py-[clamp(64px,8vw,112px)]">
+    <section id="templates" className="pt-[clamp(48px,6vw,88px)]">
       <div className="wrap">
-        {/* Section header */}
-        <div className="max-w-[780px]">
-          <span className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3.5 py-1 text-xs font-extrabold tracking-widest text-brand uppercase">
-            <span className="size-1.5 rounded-full bg-brand" />
-            Website Templates · Ready in {readyIn} · From {price}
-          </span>
-          <h2 className="section-title mt-3.5 max-w-[16ch]">
-            Pick a starting style.{' '}
-            <span className="text-brand">Make it yours.</span>
-          </h2>
-          <p className="mt-3.5 max-w-[56ch] text-lg leading-relaxed text-muted">
-            Standard business sites and cinematic brand layouts — every tile below is a real, working website. Click any card to scroll and test it live on desktop or mobile.
-          </p>
-          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold text-text/90">
-            {INCLUDED_PILLS.map((item) => (
-              <li key={item} className="inline-flex items-center gap-1.5">
-                <Icon name="check" className="size-4 text-brand" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <h1 className="text-[clamp(46px,6.4vw,92px)]">Choose your template</h1>
+        <p className="mt-5 max-w-[56ch] text-[20px] text-muted">For a live build with our developer. Every one is a working website, so open it, scroll it and try it on a phone before you book.</p>
 
         {/* Dedicated full-width Filter & Search Toolbar (wraps cleanly, zero cropping) */}
         <div className="mt-9 flex flex-wrap items-center justify-between gap-3 rounded-[22px] border border-line bg-ink/85 p-3 sm:p-3.5">
@@ -99,7 +271,7 @@ export default function TemplatesShowcase() {
                 >
                   <Icon name={cat.icon} className="size-4 shrink-0" />
                   <span>{cat.label}</span>
-                  <span className={`rounded-full px-2 py-0.5 text-[11px] font-extrabold ${on ? 'bg-white/20 text-white' : 'bg-ink text-muted'}`}>
+                  <span className={`rounded-full px-2 py-0.5 text-[11px] font-extrabold ${on ? 'bg-white text-[#154fa6]' : 'bg-ink text-muted'}`}>
                     {count}
                   </span>
                 </button>
@@ -109,7 +281,7 @@ export default function TemplatesShowcase() {
 
           {/* Search input + live result count */}
           <div className="flex w-full items-center gap-3 sm:w-auto">
-            <label className="relative flex-1 sm:w-[240px]">
+            <label className="relative flex-1 sm:w-[270px]">
               <span className="sr-only">Search templates by industry or feature</span>
               <Icon name="search" className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted" />
               <input
@@ -151,106 +323,9 @@ export default function TemplatesShowcase() {
             </div>
           </div>
         ) : (
-        /* Elevated Studio Browser Tiles */
-        <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid gap-x-7 gap-y-9 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((t) => (
-            <li
-              key={t.slug}
-              className="group flex flex-col overflow-hidden rounded-[28px] border border-line bg-ink shadow-[0_18px_46px_rgba(4,12,30,.12)] transition duration-300 hover:-translate-y-1.5 hover:border-brand/70 hover:shadow-[0_28px_64px_rgba(4,12,30,.24)]"
-            >
-              {/* Browser top bar */}
-              <div className="flex items-center gap-2 border-b border-line bg-surface/80 px-4 py-2.5">
-                <div className="flex gap-1.5">
-                  <i className="size-2.5 rounded-full bg-[#F87171]/85" />
-                  <i className="size-2.5 rounded-full bg-[#FBBF24]/85" />
-                  <i className="size-2.5 rounded-full bg-[#34D399]/85" />
-                </div>
-                <span className="mx-auto flex items-center gap-1.5 rounded-full border border-line bg-ink px-3 py-0.5 text-[11px] font-bold text-muted">
-                  <span className="size-1.5 rounded-full" style={{ backgroundColor: t.accent }} />
-                  {t.domain}
-                </span>
-                <span className="rounded-full bg-brand/12 px-2 py-0.5 text-[10px] font-extrabold text-brand uppercase">
-                  Live
-                </span>
-              </div>
-
-              {/* Real rendered 1280x800 live screenshot */}
-              <button
-                type="button"
-                onClick={() => {
-                  setViewport('desktop')
-                  setPreview(t)
-                }}
-                className="relative block aspect-[16/10] w-full overflow-hidden text-left"
-                style={{ backgroundColor: t.bg }}
-                aria-label={`Open live interactive preview of ${t.name}`}
-              >
-                <img
-                  src={t.previewImg}
-                  alt={`${t.name} live website preview`}
-                  loading="lazy"
-                  className="size-full object-cover object-top transition duration-700 ease-soft group-hover:scale-104"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050C1B]/75 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-90" />
-
-                <span className="absolute right-3.5 bottom-3.5 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-extrabold text-[#071226] shadow-xl transition duration-300 group-hover:bg-brand group-hover:text-white">
-                  ▶ Interactive preview
-                </span>
-              </button>
-
-              {/* Tile details */}
-              <div className="flex flex-1 flex-col justify-between p-6">
-                <div>
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-extrabold tracking-wider uppercase">
-                    <span className="text-brand">{t.industry}</span>
-                    <span className="text-muted">{t.category}</span>
-                  </div>
-                  <h3 className="mt-2 text-2xl leading-tight">{t.name}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-muted">{t.tagline}</p>
-
-                  <ul className="mt-4 flex flex-wrap gap-1.5">
-                    {t.features.map((f) => (
-                      <li key={f} className="rounded-full border border-line bg-surface px-2.5 py-1 text-xs font-bold text-text/90">
-                        ✓ {f}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-5 flex items-center justify-between gap-3 border-t border-line pt-4">
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setViewport('desktop')
-                        setPreview(t)
-                      }}
-                      className="rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-extrabold text-text transition hover:border-brand hover:text-brand"
-                    >
-                      Desktop
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setViewport('mobile')
-                        setPreview(t)
-                      }}
-                      className="rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-extrabold text-text transition hover:border-brand hover:text-brand"
-                    >
-                      Mobile
-                    </button>
-                  </div>
-
-                  <Link
-                    href={`/quote?topic=${encodeURIComponent(`Template: ${t.name}`)}`}
-                    className="inline-flex items-center gap-1 text-sm font-extrabold text-brand hover:underline"
-                  >
-                    Start with this
-                    <Icon name="arrowRight" className="size-3.5" />
-                  </Link>
-                </div>
-              </div>
-            </li>
+            <TemplateCard key={t.slug} template={t} onPreview={openPreview} />
           ))}
         </ul>
         )}
@@ -318,11 +393,11 @@ export default function TemplatesShowcase() {
                 Full screen ↗
               </a>
               <Link
-                href={`/quote?topic=${encodeURIComponent(`Template: ${preview.name}`)}`}
+                href={`/book?template=${preview.slug}`}
                 onClick={() => setPreview(null)}
                 className="rounded-full bg-brand px-4 py-1.5 text-xs font-extrabold text-white transition hover:bg-action"
               >
-                Start with this design →
+                Book with this template
               </Link>
               <button
                 type="button"

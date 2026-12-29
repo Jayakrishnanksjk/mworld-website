@@ -5,9 +5,15 @@ export const site = {
   whatsapp: '919526151000',
   whatsappShown: '+91 95261 51000',
   email: 'care@dms.family',
-  // Where the quote form sends requests: a URL that accepts a JSON POST.
-  // While this is empty, the form opens the visitor's email app instead.
+  // Where the enquiry form sends requests: a URL that accepts a JSON POST.
+  // With Web3Forms, use 'https://api.web3forms.com/submit' and put your access
+  // key below; every enquiry is then emailed to you. While this is empty, the
+  // form opens WhatsApp or the visitor's email app instead.
   quoteEndpoint: '',
+  quoteKey: '',
+  // Google Analytics 4 measurement ID, such as 'G-XXXXXXXXXX'. Nothing is
+  // loaded or tracked while this is empty.
+  ga4: '',
   company: 'DMSG Private Limited',
   parent: { text: 'A DMS company', href: 'https://dms.family/' },
   address: '3/773-E Door A-1, Pipeline Junction, Thrikkakara, Ernakulam, Kerala 682021, India',
@@ -36,19 +42,17 @@ export const projectTypes = [
   'Business website',
   'Online store',
   'Mobile app',
+  'Custom software',
+  'UI/UX design',
   'Group shopping',
   'Several shops, one app',
   'Delivery app',
   'Billing and payments',
 ]
 
-// Offered in the quote form for anything bigger than a business website.
-export const featureAddons = [
-  'Online payments',
-  'WhatsApp messages',
-  'Tally or billing software',
-  'Group shopping',
-  'Several shops or branches',
-  'Delivery app',
-  'Blog',
-]
+// Change these to match the projects you want. They only sort enquiries; nobody is turned away.
+export const budgets = ['Under ₹25,000', '₹25,000 to ₹1 lakh', '₹1 lakh to ₹5 lakh', 'Over ₹5 lakh', 'Not decided yet']
+export const timelines = ['As soon as possible', 'Within a month', 'Within 3 months', 'Just exploring']
+
+/** A project with a real budget and a start date. Counted separately in analytics. */
+export const isQualified = (q) => budgets.slice(1, 4).includes(q.budget) && timelines.slice(0, 3).includes(q.timeline)

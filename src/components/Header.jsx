@@ -7,35 +7,15 @@ import { site, telLink, whatsappLink } from '../data/site.js'
 import { Link, useRouter } from '../hooks/useRouter.jsx'
 
 export const links = [
-  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/solutions' },
   { label: 'Work', href: '/work' },
-  { label: 'What we build', href: '/solutions' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'Blog', href: '/blog' },
 ]
 
-/** True while the opening screen is behind the header. */
-function useOverHero(pathname) {
-  const [over, setOver] = useState(pathname === '/')
-
-  useEffect(() => {
-    const hero = document.getElementById('home')
-    if (!hero) {
-      setOver(false)
-      return
-    }
-    const observer = new IntersectionObserver(([entry]) => setOver(entry.isIntersecting), { rootMargin: '-76px 0px 0px 0px' })
-    observer.observe(hero)
-    return () => observer.disconnect()
-  }, [pathname])
-
-  return over
-}
-
 export default function Header() {
   const { pathname } = useRouter()
   const [open, setOpen] = useState(false)
-  const over = useOverHero(pathname) && !open
 
   useEffect(() => {
     if (!open) return
@@ -52,17 +32,16 @@ export default function Header() {
 
   const close = () => setOpen(false)
   const current = (href) => {
-    if (href === '/') return pathname === '/' ? 'page' : undefined
     if (href === '/solutions' && (pathname === '/services' || pathname.startsWith('/solutions'))) return 'page'
     return pathname === href || pathname.startsWith(`${href}/`) ? 'page' : undefined
   }
 
   return (
     <header
-      className={`sticky top-0 z-20 border-b transition-colors duration-300 ${over ? 'border-white/20 bg-stage/90 text-white' : 'border-line bg-ink/90 text-text'} ${open ? 'bg-ink' : 'backdrop-blur-lg'}`}
+      className="sticky top-0 z-20 border-b border-line bg-ink text-text"
     >
       <div className="wrap grid h-17 grid-cols-[1fr_auto] items-center gap-4 md:h-19 md:grid-cols-[1fr_auto_1fr]">
-        <Link href="/" onClick={close} className={`justify-self-start rounded-md outline-current transition-colors duration-300 ${over ? '' : 'text-brand'}`}>
+        <Link href="/" onClick={close} aria-label="1000X home" className="justify-self-start rounded-md text-brand outline-current">
           <Logo className="h-7 w-auto sm:h-8" />
         </Link>
 
@@ -72,7 +51,7 @@ export default function Header() {
               key={l.href}
               href={l.href}
               aria-current={current(l.href)}
-              className={`rounded-full px-2 py-2 text-[18px] font-bold whitespace-nowrap outline-current transition-colors hover:bg-current/10 lg:px-3 lg:text-[19px] ${over ? 'aria-[current=page]:bg-[#154fa6]' : 'aria-[current=page]:bg-current/14'}`}
+              className="px-3 py-2 text-[18px] font-bold whitespace-nowrap decoration-brand decoration-3 underline-offset-8 outline-current hover:underline aria-[current=page]:underline lg:px-4 lg:text-[19px]"
             >
               {l.label}
             </Link>
@@ -84,8 +63,8 @@ export default function Header() {
             {site.phone}
           </a>
           <ThemeToggle />
-          <Button href="/quote" variant={over ? 'invert' : 'primary'} className="min-h-[46px] px-5.5 text-[17px] whitespace-nowrap max-md:hidden">
-            Get a quote
+          <Button href="/quote" variant="primary" className="min-h-[46px] px-5.5 text-[17px] whitespace-nowrap max-md:hidden">
+            Start a project
           </Button>
           <button
             type="button"
@@ -93,7 +72,7 @@ export default function Header() {
             aria-controls="menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
             onClick={() => setOpen(!open)}
-            className="grid size-[46px] place-items-center rounded-full border-2 border-current/45 outline-current transition-colors hover:border-current md:hidden"
+            className="grid size-[46px] place-items-center rounded-md border-2 border-current/45 outline-current transition-colors hover:border-current md:hidden"
           >
             <span className="grid w-[18px] gap-[5px]">
               <i className={`h-0.5 rounded-full bg-current transition-transform duration-250 ${open ? 'translate-y-[3.5px] rotate-45' : ''}`} />
@@ -114,7 +93,7 @@ export default function Header() {
           </nav>
           <div className="wrap mt-5 grid gap-3">
             <Button href={whatsappLink()} target="_blank" rel="noopener" onClick={close}><WhatsAppIcon />Chat on WhatsApp</Button>
-            <Button href="/quote" variant="primary" onClick={close}>Get a quote</Button>
+            <Button href="/quote" variant="primary" onClick={close}>Start a project</Button>
           </div>
         </div>
       )}

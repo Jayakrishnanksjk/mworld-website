@@ -9,7 +9,7 @@ const [website, ...larger] = packages
 
 function Card({ title, text, points, tone, tick, cost, children }) {
   return (
-    <li className={`flex flex-col rounded-[28px] p-[clamp(26px,2.4vw,36px)] ${tone}`}>
+    <li className={`flex flex-col rounded-lg p-[clamp(26px,2.4vw,36px)] ${tone}`}>
       <h3 className="text-[clamp(30px,2.6vw,38px)]">{title}</h3>
       <div className="mt-5 lg:min-h-[132px]">{cost}</div>
       <p className="mt-5 text-[19px] leading-snug font-bold">{text}</p>

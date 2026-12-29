@@ -1,14 +1,14 @@
 // Projects that are ready but not on the site. Nothing here is published.
 // To show one, move its entry and its imports into projects.js.
-import labmWeb from '../assets/work/labm-web.jpg'
-import labmDeals from '../assets/work/labm-deals.jpg'
-import labmProduct from '../assets/work/labm-product.jpg'
-import labmMyDeals from '../assets/work/labm-my-deals.jpg'
-import labmCategories from '../assets/work/labm-categories.jpg'
-import primeadsWeb from '../assets/work/primeads-web.jpg'
-import primeadsPhone from '../assets/work/primeads-phone.jpg'
-import mstreamWeb from '../assets/work/mstream-web.jpg'
-import mstreamPhone from '../assets/work/mstream-phone.jpg'
+import labmWeb from '../assets/work/labm-web.webp'
+import labmDeals from '../assets/work/labm-deals.webp'
+import labmProduct from '../assets/work/labm-product.webp'
+import labmMyDeals from '../assets/work/labm-my-deals.webp'
+import labmCategories from '../assets/work/labm-categories.webp'
+import primeadsWeb from '../assets/work/primeads-web.webp'
+import primeadsPhone from '../assets/work/primeads-phone.webp'
+import mstreamWeb from '../assets/work/mstream-web.webp'
+import mstreamPhone from '../assets/work/mstream-phone.webp'
 
 export const hiddenProjects = [
   {

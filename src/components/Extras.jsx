@@ -15,7 +15,7 @@ export default function Extras() {
       className="mt-[clamp(64px,8vw,120px)] py-[clamp(56px,7vw,112px)] text-[#081a3a] transition-colors duration-500"
     >
       <div className="wrap">
-        <h2 className="section-title max-w-[15ch]">Tools for shops that sell every day</h2>
+        <h2 className="section-title max-w-[15ch]">Add-ons for shops that sell every day</h2>
         <div className="mt-[clamp(28px,4vw,56px)] grid gap-x-[clamp(32px,6vw,96px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
           <ul className="border-t-2 border-current/20">
             {extras.map((s, i) => {

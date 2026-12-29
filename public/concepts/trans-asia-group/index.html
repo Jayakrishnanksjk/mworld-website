@@ -21,9 +21,9 @@ h2{font-size:clamp(34px,4.4vw,66px)}
 .btn:hover{background:#FFE36B}
 
 /* Hero */
-.hero{position:relative;background:#06667A;color:#fff;overflow:clip}
+.hero{position:relative;background:#042C42;color:#fff;overflow:clip}
 .hero picture{position:absolute;inset:0}.hero picture img{height:100%;object-fit:cover}
-.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(2,38,56,.66),rgba(2,38,56,.3) 38%,transparent 58%),linear-gradient(rgba(2,38,56,.45),transparent 22%)}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(2,34,52,.93),rgba(2,34,52,.8) 34%,rgba(2,34,52,.25) 56%,transparent 68%),linear-gradient(rgba(2,38,56,.45),transparent 22%)}
 .hero>.wrap{position:relative;z-index:2;min-height:min(100svh,960px);display:flex;flex-direction:column}
 header{display:flex;align-items:center;gap:38px;padding-block:22px;font-weight:600}
 header img{height:62px;width:auto}header nav{display:flex;gap:32px;margin-left:auto}
@@ -88,7 +88,7 @@ footer img{height:58px;width:auto}footer a{border-bottom:1px solid}
 @keyframes settle{from{transform:scale(1.13)}}
 @media(max-width:899px){
  header nav{display:none}header{padding-block:16px;gap:12px;justify-content:space-between}header img{height:50px}header .tel{padding:11px 13px;font-size:16px}
- .hero:before{background:linear-gradient(rgba(2,38,56,.72),rgba(2,38,56,.35) 42%,transparent 58%)}
+ .hero:before{background:linear-gradient(rgba(2,34,52,.9),rgba(2,34,52,.68) 34%,transparent 58%)}
  .hero picture{bottom:auto;height:min(178vw,860px)}.hero>.wrap{min-height:0}.say{max-width:none;padding-block:18px 0;min-height:min(134vw,650px)}h1{font-size:clamp(42px,12.6vw,76px)}
  .book{margin-bottom:26px;padding-inline:18px}.row,.row.t{grid-template-columns:1fr 1fr;gap:14px}.row>.btn,.row>:nth-child(3),.row.t>*{grid-column:1/-1}
  .tile,.tile:nth-child(-n+2){grid-column:1/-1}.pic,.tile:nth-child(-n+2) .pic{height:auto;aspect-ratio:1.12}
@@ -102,7 +102,7 @@ footer img{height:58px;width:auto}footer a{border-bottom:1px solid}
 </head>
 <body id="top">
 <div class="hero">
-<picture class="settle"><source media="(max-width:899px)" srcset="img/hero-phone.jpg"><img src="img/hero.jpg" alt="A loaded container ship crossing a blue-green sea, seen from the air" width="2000" height="1250"></picture>
+<picture class="settle"><source media="(max-width:899px)" srcset="img/hero-phone.jpg"><img src="img/hero.jpg" alt="Tugboats guiding a loaded container ship into port, seen from the air" width="2000" height="1365"></picture>
 <div class="wrap">
 <header><a href="#top"><img src="logo/trans-asia-logo-light.svg" alt="Trans Asia Group" width="228" height="62"></a>
 <nav aria-label="Main"><a href="#services">Services</a><a href="#route">Route finder</a><a href="#contact">Contact</a></nav><a class="tel" href="tel:+914844096000">+91 484 4096000</a></header>
@@ -118,11 +118,11 @@ footer img{height:58px;width:auto}footer a{border-bottom:1px solid}
 
 <section class="serv" id="services"><div class="wrap"><h2>By sea, by air, to the door</h2>
 <div class="tiles">
-<article class="tile"><div class="pic"><img loading="lazy" src="img/liner.jpg" alt="Cranes loading a container ship at the quay, from above" width="1400" height="1000"></div><h3>Liner service</h3><p>Our own container line, running since 2003 between the Gulf, the Indian subcontinent and Southeast Asia.</p></article>
-<article class="tile"><div class="pic"><img loading="lazy" src="img/coastal.jpg" alt="A small container ship passing a palm-lined beach, from above" width="1000" height="1000"></div><h3>India coastal service</h3><p>Door-to-door containers around the coast, from Kerala to Gujarat, West Bengal and Assam.</p></article>
-<article class="tile"><div class="pic"><img loading="lazy" src="img/road.jpg" alt="Container trucks driving between stacks in a yard, from above" width="1000" height="1050"></div><h3>Logistics and forwarding</h3><p>Warehousing, customs clearance and delivery, planned as one job.</p></article>
-<article class="tile"><div class="pic"><img loading="lazy" src="img/lcl.jpg" alt="An open container packed with many customers’ pallets, from above" width="1000" height="1050"></div><h3>LCL consolidation</h3><p>Not enough to fill a container? Share the space with other cargo.</p></article>
-<article class="tile"><div class="pic"><img loading="lazy" src="img/air.jpg" alt="A cargo plane being loaded, from above" width="1000" height="1050"></div><h3>Air cargo</h3><p>For goods that can’t wait for a ship.</p></article>
+<article class="tile"><div class="pic"><img loading="lazy" src="img/liner.jpg" alt="A container ship on bright blue water, from directly above" width="1200" height="880"></div><h3>Liner service</h3><p>Our own container line, running since 2003 between the Gulf, the Indian subcontinent and Southeast Asia.</p></article>
+<article class="tile"><div class="pic"><img loading="lazy" src="img/coastal.jpg" alt="Yellow cranes loading a container ship at the quay" width="1200" height="860"></div><h3>India coastal service</h3><p>Door-to-door containers around the coast, from Kerala to Gujarat, West Bengal and Assam.</p></article>
+<article class="tile"><div class="pic"><img loading="lazy" src="img/road.jpg" alt="An Indian goods truck on a road beside the water" width="880" height="880"></div><h3>Logistics and forwarding</h3><p>Warehousing, customs clearance and delivery, planned as one job.</p></article>
+<article class="tile"><div class="pic"><img loading="lazy" src="img/lcl.jpg" alt="Wrapped pallets of boxes on tall warehouse racks" width="880" height="880"></div><h3>LCL consolidation</h3><p>Not enough to fill a container? Share the space with other cargo.</p></article>
+<article class="tile"><div class="pic"><img loading="lazy" src="img/air.jpg" alt="Ground crew with a plane on the tarmac at sunset" width="760" height="760"></div><h3>Air cargo</h3><p>For goods that can’t wait for a ship.</p></article>
 </div>
 <div class="also"><span>Also in the group:</span><b>Container leasing</b><b>Ship owning</b><b>Agency</b><b>Real estate</b><b>Plantation</b></div>
 </div></section>
@@ -135,7 +135,7 @@ footer img{height:58px;width:auto}footer a{border-bottom:1px solid}
 <section class="contact" id="contact"><div class="wrap"><div><h2>Talk to our Cochin office</h2>
 <dl><dt>Phone</dt><dd><a href="tel:+914844096000">+91 484 4096000</a></dd><dt>Email</dt><dd><a href="mailto:info@tassgroup.com">info@tassgroup.com</a></dd><dt>Address</dt><dd>Trans Asia Corporate Park, Seaport Airport Road, Chittethukara, Kakkanad, Cochin&nbsp;682&nbsp;037</dd></dl></div>
 <form id="f3"><label>Your name<input required autocomplete="name"></label><label>Phone or email<input required></label><label>What are you shipping?<textarea id="what" required></textarea></label><button class="btn">Ask for a rate</button><p class="note" id="cn" role="status"></p></form></div></section>
-<footer><div class="wrap"><img src="logo/trans-asia-logo-light.svg" alt="Trans Asia Group" width="213" height="58"><span>Design concept for Trans Asia Group. Pictures are illustrations.</span><span>Designed by <a href="../../index.html">1000X</a></span></div></footer>
+<footer><div class="wrap"><img src="logo/trans-asia-logo-light.svg" alt="Trans Asia Group" width="213" height="58"><span>Design concept for Trans Asia Group. Photos are for illustration and don’t show the company’s own ships or offices.</span><span>Designed by <a href="../../index.html">1000X</a></span></div></footer>
 
 <script>
 {

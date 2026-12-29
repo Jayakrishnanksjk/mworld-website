@@ -11,7 +11,7 @@ export default function Button({ as, variant = 'outline', className = 'min-h-[56
   const Tag = as ?? (props.href?.startsWith('/') ? Link : 'a')
   return (
     <Tag
-      className={`inline-flex items-center justify-center gap-2.5 disabled:opacity-60 rounded-full border-2 text-[19px] font-bold transition duration-250 ease-soft active:scale-97 ${styles[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2.5 disabled:opacity-60 rounded-md border-2 text-[19px] font-bold transition duration-250 ease-soft active:scale-97 ${styles[variant]} ${className}`}
       {...props}
     />
   )

@@ -1,8 +1,8 @@
-import regentWeb from '../assets/work/regent-web.jpg'
+import regentWeb from '../assets/work/regent-web.webp'
 
 function Tile({ title, text, className, muted = '', children }) {
   return (
-    <li className={`flex min-h-[380px] flex-col overflow-clip rounded-[28px] ${className}`}>
+    <li className={`flex min-h-[380px] flex-col overflow-clip rounded-lg ${className}`}>
       <div className="px-7 pt-7 lg:px-9 lg:pt-9">
         <h3 className="text-[clamp(28px,2.6vw,38px)]">{title}</h3>
         <p className={`mt-3 max-w-[38ch] leading-normal ${muted || 'text-lg'}`}>{text}</p>

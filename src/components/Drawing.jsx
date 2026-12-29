@@ -147,7 +147,7 @@ export default function Drawing({ solution, className = '' }) {
     return (
       <figure className={`overflow-clip rounded-[18px] bg-[#dde3e8] shadow-[0_24px_60px_rgba(0,0,0,.45)] ${className}`}>
         <div className="flex h-8 items-center gap-1.5 px-4">{[0, 1, 2].map((i) => <i key={i} className="size-2.5 rounded-full bg-[#9fb0bf]" />)}</div>
-        <img src={project.web.src} alt={project.web.alt} className="block w-full" />
+        <img {...project.web} sizes="(min-width: 1024px) 580px, 92vw" width="1280" height="800" className="block h-auto w-full" />
       </figure>
     )
   }
