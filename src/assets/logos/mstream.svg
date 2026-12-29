@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 144" width="640" height="144" role="img" aria-label="mStream">
+  <g transform="translate(8, 16) scale(0.5)">
+    <polygon points="0,102 102,0 134,32 56,110 56,168 0,224" fill="#FFFFFF" />
+    <polygon points="104,102 206,0 238,32 160,110 160,168 104,224" fill="#FFFFFF" fill-opacity="0.82" />
+    <polygon points="208,102 310,0 342,32 264,110 264,168 208,224" fill="#FFFFFF" fill-opacity="0.64" />
+  </g>
+  <text
+    x="206"
+    y="102"
+    fill="#FFFFFF"
+    font-family="'Space Grotesk', 'Sora', 'Geist', -apple-system, BlinkMacSystemFont, sans-serif"
+    font-size="94"
+    font-weight="700"
+    letter-spacing="-3.2"
+  >mStream</text>
+</svg>

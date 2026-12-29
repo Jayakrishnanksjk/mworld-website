@@ -13,6 +13,9 @@ import noolPhone from '../assets/work/nool-phone.webp'
 import mstreamWeb from '../assets/work/mstream-web.webp'
 import mstreamWebSmall from '../assets/work/small/mstream-web.webp'
 import mstreamHome from '../assets/work/mstream-home.webp'
+import matherStoreWeb from '../assets/work/mather-store-web.webp'
+import matherStoreWebSmall from '../assets/work/small/mather-store-web.webp'
+import matherStoreHome from '../assets/work/mather-store-home.webp'
 import vendEatsWeb from '../assets/work/vendeats-web.webp'
 import vendEatsWebSmall from '../assets/work/small/vendeats-web.webp'
 import vendEatsHome from '../assets/work/vendeats-home.webp'
@@ -139,6 +142,31 @@ export const projects = [
     ink: '#FFFFFF',
     web: { src: mstreamWeb, srcSet: `${mstreamWebSmall} 720w, ${mstreamWeb} 1280w`, alt: 'mStream custom software platform home page' },
     phones: [{ src: mstreamHome, alt: 'mStream platform on mobile' }],
+  },
+  {
+    slug: 'mather-store',
+    name: 'MATHER Online Store',
+    text: 'A fast heritage supermarket web store themed around MATHER (Est. 1967), connecting every customer basket to WhatsApp with a unique Order ID tracked live in the store Admin Portal.',
+    made: 'Online store & admin portal',
+    challenge: 'Shoppers wanted to pick daily essentials in seconds and confirm on WhatsApp, while store staff needed a structured way to track every WhatsApp order without losing messages.',
+    solution: 'A lightweight online store with live search, category filters, 1-tap basket checkout that generates a unique Order ID in WhatsApp, and a built-in Admin Portal to track statuses and update prices live.',
+    industry: 'Supermarket & online grocery',
+    status: 'Interactive store reference',
+    did: ['Brand-themed storefront', 'WhatsApp Order ID checkout', 'Admin order tracking portal'],
+    approach: 'Built for everyday grocery speed: customers tap items straight into the basket, send one structured WhatsApp message carrying a unique Order ID (e.g. MTH-2612-8419), and staff manage packing, delivery status and daily prices in the Admin Portal.',
+    decisions: [
+      { title: 'Unique Order ID on every WhatsApp order', text: 'Every checkout generates a unique Order ID inside the WhatsApp message and logs the order automatically.' },
+      { title: 'Admin Portal tracking', text: 'Staff search orders by Order ID, update status from New to Delivered, and edit store prices live.' },
+      { title: 'Themed to MATHER (Est. 1967)', text: 'Heritage emerald green, serif wordmark, and clean product cards make everyday ordering effortless on phone and desktop.' },
+    ],
+    now: 'Try the live interactive storefront, place a test WhatsApp order to generate an Order ID, and track it inside the built-in Admin Portal.',
+    features: ['WhatsApp unique Order ID', 'Admin Portal tracking', 'Live price updates', 'UPI & Cash on Delivery'],
+    link: { label: 'Try live MATHER store', href: '/templates/mather-store/index.html' },
+    headline: { phrase: 'online supermarket', colour: '#1C6E5A' },
+    colour: '#1C6E5A',
+    ink: '#FFFFFF',
+    web: { src: matherStoreWeb, srcSet: `${matherStoreWebSmall} 720w, ${matherStoreWeb} 1280w`, alt: 'MATHER Online Store desktop storefront' },
+    phones: [{ src: matherStoreHome, alt: 'MATHER Online Store on mobile' }],
   },
   {
     slug: 'vendeats',

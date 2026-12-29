@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATHER Online Store — Est. 1967 | Fast Grocery &amp; Supermarket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald: #1c6e5a;
+      --emerald-deep: #0e4739;
+      --emerald-dark: #092c23;
+      --emerald-soft: #e6f2ee;
+      --emerald-tint: #f3f8f6;
+      --gold: #c9a24b;
+      --ink: #0f241e;
+      --muted: #4b655d;
+      --line: #d4e4de;
+      --card: #ffffff;
+      --wa: #1fa855;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow-x: hidden; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--emerald-tint);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* Sticky Emerald Brand Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 4px 20px rgba(14, 71, 57, 0.06);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .brand-logo {
+      height: 56px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .search-wrap {
+      flex: 1;
+      min-width: 220px;
+      position: relative;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      height: 44px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: var(--emerald-tint);
+      padding: 0 16px 0 42px;
+      font: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color .2s, background .2s;
+    }
+    .search-input:focus {
+      border-color: var(--emerald);
+      background: #fff;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .18s ease;
+      white-space: nowrap;
+    }
+    .btn-admin {
+      background: var(--emerald-soft);
+      color: var(--emerald-deep);
+      border-color: var(--line);
+    }
+    .btn-admin:hover {
+      border-color: var(--emerald);
+      background: #d7ebe4;
+    }
+    .btn-basket {
+      background: var(--emerald);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(28, 110, 90, 0.25);
+    }
+    .btn-basket:hover {
+      background: var(--emerald-deep);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .btn-basket .badge { background: var(--gold); color: var(--emerald-dark); }
+    .btn-admin .badge { background: var(--emerald); color: #fff; }
+
+    /* Hero Banner */
+    .hero-strip {
+      max-width: 1240px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 65%, #23836b 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: 0 14px 32px rgba(14, 71, 57, 0.16);
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #f3dc9b;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(28px, 3.2vw, 40px);
+      font-weight: 700;
+      line-height: 1.08;
+      margin-top: 6px;
+    }
+    .hero-desc {
+      margin-top: 6px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.88);
+      max-width: 56ch;
+      line-height: 1.5;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero-pill {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .hero-pill strong {
+      display: block;
+      font-size: 14px;
+      color: #f7e4ad;
+    }
+
+    /* Category Pills Bar */
+    .cats-bar {
+      max-width: 1240px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .cats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cat-btn {
+      height: 36px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .cat-btn:hover { border-color: var(--emerald); color: var(--emerald); }
+    .cat-btn.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+    .updated-note {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Product Grid */
+    .main {
+      max-width: 1240px;
+      margin: 16px auto 64px;
+      padding: 0 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 14px;
+    }
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      transition: transform .18s, border-color .18s, box-shadow .18s;
+    }
+    .product-card:hover {
+      border-color: var(--emerald);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(14, 71, 57, 0.08);
+    }
+    .prod-thumb {
+      height: 92px;
+      border-radius: 12px;
+      background: var(--emerald-tint);
+      display: grid;
+      place-items: center;
+      font-size: 44px;
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .prod-cat {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px 7px;
+    }
+    .prod-name {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .prod-pack {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .prod-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .price-tag {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--emerald-deep);
+    }
+    .add-btn {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--emerald);
+      background: var(--emerald-soft);
+      color: var(--emerald-deep);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .add-btn:hover {
+      background: var(--emerald);
+      color: #fff;
+    }
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 10px;
+      background: var(--emerald);
+      color: #fff;
+      overflow: hidden;
+      height: 34px;
+    }
+    .qty-ctrl button {
+      width: 28px;
+      height: 34px;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .qty-ctrl button:hover { background: var(--emerald-deep); }
+    .qty-ctrl span {
+      min-width: 22px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* Slide-over Drawer (Basket & Admin Portal) */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 44, 35, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+    .backdrop.open { display: flex; }
+    .drawer {
+      width: 100%;
+      max-width: 480px;
+      background: #fff;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 40px rgba(0,0,0,0.2);
+    }
+    .drawer.wide { max-width: 680px; }
+    .drawer-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--emerald-dark);
+      color: #fff;
+    }
+    .drawer-head h2 {
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: transparent;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px;
+    }
+    .drawer-foot {
+      padding: 16px 22px;
+      border-top: 1px solid var(--line);
+      background: var(--emerald-tint);
+    }
+
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .form-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input, .field select {
+      width: 100%;
+      height: 40px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      padding: 0 12px;
+      font: inherit;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--emerald);
+    }
+    .btn-wa {
+      width: 100%;
+      height: 48px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--wa);
+      color: #fff;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(31, 168, 85, 0.28);
+    }
+    .btn-wa:hover { background: #178e46; }
+
+    /* Confirmation Box */
+    .order-confirm {
+      background: var(--emerald-soft);
+      border: 1.5px solid var(--emerald);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .order-id-pill {
+      display: inline-block;
+      margin: 6px 0;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--emerald-dark);
+      color: #f7e4ad;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    /* Admin Portal Tabs & Orders */
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .admin-tab {
+      flex: 1;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .admin-tab.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+    .order-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .order-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .order-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--emerald-deep);
+      background: var(--emerald-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .status-select {
+      height: 32px;
+      border-radius: 8px;
+      border: 1.5px solid var(--line);
+      padding: 0 10px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      background: var(--emerald-tint);
+    }
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .price-row input {
+      width: 96px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1.5px solid var(--line);
+      padding: 0 10px;
+      font: inherit;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 10px 14px; gap: 10px; }
+      .search-wrap { order: 3; flex-basis: 100%; min-width: 0; }
+      .top-actions { margin-left: auto; gap: 6px; }
+      .btn { height: 38px; padding: 0 12px; font-size: 13px; }
+      .hero-strip, .cats-bar, .main { padding: 0 14px; }
+      .hero-card { padding: 18px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <img src="./logo.jpg" alt="MATHER Est. 1967" class="brand-logo" />
+      </a>
+
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+        </svg>
+        <input id="searchInput" type="search" class="search-input" placeholder="Search rice, spices, oils, bakery, home care..." />
+      </div>
+
+      <div class="top-actions">
+        <button id="openAdminBtn" type="button" class="btn btn-admin">
+          Admin Portal <span id="adminCount" class="badge">3</span>
+        </button>
+        <button id="openCartBtn" type="button" class="btn btn-basket">
+          Basket <span id="cartCount" class="badge">2</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-strip">
+    <div class="hero-card">
+      <div>
+        <span class="hero-kicker">● MATHER Heritage Supermarket · Live WhatsApp Ordering</span>
+        <h1 class="hero-title">Order online. Confirm on WhatsApp with a unique Order ID.</h1>
+        <p class="hero-desc">
+          Pick your essentials, check out straight to WhatsApp with an auto-generated Order ID, and track every order live in the store Admin Portal.
+        </p>
+      </div>
+      <div class="hero-pills">
+        <div class="hero-pill"><strong>Unique Order ID</strong>Auto-generated per basket</div>
+        <div class="hero-pill"><strong>WhatsApp Checkout</strong>1-tap itemized message</div>
+        <div class="hero-pill"><strong>Admin Portal</strong>Live tracking &amp; price sync</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cats-bar">
+    <div id="catList" class="cats"></div>
+    <span class="updated-note">Prices updated today · UPI &amp; Cash on Delivery</span>
+  </div>
+
+  <main class="main">
+    <div id="productGrid" class="grid"></div>
+  </main>
+
+  <!-- Basket & WhatsApp Checkout Drawer -->
+  <div id="cartBackdrop" class="backdrop" role="dialog" aria-modal="true" aria-label="Shopping basket">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h2>Your Basket</h2>
+        <button type="button" class="close-btn" data-close="cartBackdrop" aria-label="Close">×</button>
+      </div>
+      <div id="cartBody" class="drawer-body"></div>
+      <div class="drawer-foot">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;">
+          <span style="font-size:14px;font-weight:700;color:var(--muted);">Total payable</span>
+          <strong id="cartTotal" style="font-size:24px;font-weight:800;color:var(--emerald-deep);">₹0</strong>
+        </div>
+        <button id="placeWaOrderBtn" type="button" class="btn-wa">
+          Send Order on WhatsApp &amp; Generate Order ID →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Portal Drawer (Order Tracking + Price Updater) -->
+  <div id="adminBackdrop" class="backdrop" role="dialog" aria-modal="true" aria-label="Store Admin Portal">
+    <div class="drawer wide">
+      <div class="drawer-head">
+        <h2>MATHER Admin Portal</h2>
+        <button type="button" class="close-btn" data-close="adminBackdrop" aria-label="Close">×</button>
+      </div>
+      <div class="drawer-body">
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab active" data-tab="orders">Track Orders by ID</button>
+          <button type="button" class="admin-tab" data-tab="prices">Update Store Prices</button>
+        </div>
+        <div id="adminContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_PRODUCTS = [
+      { id: 'p1', name: 'Palakkadan Matta Rice', pack: '5 kg bag', cat: 'Rice & Staples', price: 345, emoji: '🌾' },
+      { id: 'p2', name: 'Basmati Royal Gold', pack: '1 kg pack', cat: 'Rice & Staples', price: 165, emoji: '🍚' },
+      { id: 'p3', name: 'Cold-Pressed Coconut Oil', pack: '1 L bottle', cat: 'Spices & Oils', price: 245, emoji: '🥥' },
+      { id: 'p4', name: 'Malabar Chilli Powder', pack: '250 g pack', cat: 'Spices & Oils', price: 115, emoji: '🌶️' },
+      { id: 'p5', name: 'Organic Turmeric Powder', pack: '200 g pack', cat: 'Spices & Oils', price: 92, emoji: '🟡' },
+      { id: 'p6', name: 'Farm Fresh Nendran Banana', pack: '1 kg bunch', cat: 'Fresh Produce', price: 68, emoji: '🍌' },
+      { id: 'p7', name: 'Country Tomatoes', pack: '1 kg', cat: 'Fresh Produce', price: 54, emoji: '🍅' },
+      { id: 'p8', name: 'Red Onions (Small)', pack: '1 kg', cat: 'Fresh Produce', price: 78, emoji: '🧅' },
+      { id: 'p9', name: 'Butter Cream Biscuits', pack: '200 g pack', cat: 'Biscuits & Bakery', price: 65, emoji: '🍪' },
+      { id: 'p10', name: 'Whole Wheat Sliced Bread', pack: '450 g loaf', cat: 'Biscuits & Bakery', price: 52, emoji: '🍞' },
+      { id: 'p11', name: 'Citrus Dish Wash Liquid', pack: '500 ml', cat: 'Home Care', price: 129, emoji: '🧴' },
+      { id: 'p12', name: 'Pine Floor Disinfectant', pack: '1 L bottle', cat: 'Home Care', price: 149, emoji: '🧽' },
+      { id: 'p13', name: 'Herbal Bath Soap (Pack of 4)', pack: '4 × 100 g', cat: 'Personal Care', price: 160, emoji: '🧼' },
+      { id: 'p14', name: 'Baby Care Diapers (M)', pack: '30 pack', cat: 'Personal Care', price: 499, emoji: '👶' },
+      { id: 'p15', name: 'Assam CTC Tea Leaves', pack: '250 g pack', cat: 'Rice & Staples', price: 138, emoji: '🍵' },
+    ];
+
+    const SEED_ORDERS = [
+      {
+        id: 'MTH-2612-8419',
+        customer: 'Ananya Menon',
+        phone: '+91 98470 22190',
+        address: 'Panampilly Nagar, Kochi',
+        payment: 'UPI / GPay',
+        status: 'Packed',
+        time: '12 mins ago',
+        total: 835,
+        items: [
+          { name: 'Palakkadan Matta Rice', qty: 1, price: 345 },
+          { name: 'Cold-Pressed Coconut Oil', qty: 2, price: 245 },
+        ],
+      },
+      {
+        id: 'MTH-2612-8402',
+        customer: 'Rohan Varghese',
+        phone: '+91 97451 88321',
+        address: 'Kakkanad, Ernakulam',
+        payment: 'Cash on Delivery',
+        status: 'Out for Delivery',
+        time: '38 mins ago',
+        total: 418,
+        items: [
+          { name: 'Basmati Royal Gold', qty: 1, price: 165 },
+          { name: 'Malabar Chilli Powder', qty: 1, price: 115 },
+          { name: 'Assam CTC Tea Leaves', qty: 1, price: 138 },
+        ],
+      },
+      {
+        id: 'MTH-2612-8376',
+        customer: 'Fathima Nizar',
+        phone: '+91 95261 44019',
+        address: 'Edappally, Kochi',
+        payment: 'UPI / GPay',
+        status: 'Delivered',
+        time: '2 hours ago',
+        total: 648,
+        items: [
+          { name: 'Baby Care Diapers (M)', qty: 1, price: 499 },
+          { name: 'Pine Floor Disinfectant', qty: 1, price: 149 },
+        ],
+      },
+    ];
+
+    let products = JSON.parse(localStorage.getItem('mather_products') || 'null') || DEFAULT_PRODUCTS;
+    let orders = JSON.parse(localStorage.getItem('mather_orders') || 'null') || SEED_ORDERS;
+    let cart = { p1: 1, p3: 1 };
+    let activeCat = 'All';
+    let searchTerm = '';
+    let adminTab = 'orders';
+    let orderSearch = '';
+    let lastConfirmedOrder = null;
+
+    const categories = ['All', ...new Set(products.map(p => p.cat))];
+
+    function saveState() {
+      localStorage.setItem('mather_products', JSON.stringify(products));
+      localStorage.setItem('mather_orders', JSON.stringify(orders));
+    }
+
+    function genOrderId() {
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      return `MTH-2612-${rand}`;
+    }
+
+    function renderCats() {
+      const el = document.getElementById('catList');
+      el.innerHTML = categories.map(c => `
+        <button type="button" class="cat-btn ${c === activeCat ? 'active' : ''}" data-cat="${c}">${c}</button>
+      `).join('');
+      el.querySelectorAll('button').forEach(b => {
+        b.onclick = () => { activeCat = b.dataset.cat; renderCats(); renderProducts(); };
+      });
+    }
+
+    function renderProducts() {
+      const filtered = products.filter(p =>
+        (activeCat === 'All' || p.cat === activeCat) &&
+        (p.name.toLowerCase().includes(searchTerm) || p.cat.toLowerCase().includes(searchTerm))
+      );
+      const grid = document.getElementById('productGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);font-weight:600;">No products match your search.</p>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(p => {
+        const qty = cart[p.id] || 0;
+        return `
+          <article class="product-card">
+            <div class="prod-thumb">
+              <span class="prod-cat">${p.cat}</span>
+              <span>${p.emoji}</span>
+            </div>
+            <h3 class="prod-name">${p.name}</h3>
+            <p class="prod-pack">${p.pack}</p>
+            <div class="prod-foot">
+              <span class="price-tag">₹${p.price}</span>
+              ${qty ? `
+                <div class="qty-ctrl">
+                  <button type="button" data-dec="${p.id}">−</button>
+                  <span>${qty}</span>
+                  <button type="button" data-inc="${p.id}">+</button>
+                </div>
+              ` : `<button type="button" class="add-btn" data-inc="${p.id}">+ Add</button>`}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-inc]').forEach(b => b.onclick = () => {
+        cart[b.dataset.inc] = (cart[b.dataset.inc] || 0) + 1;
+        updateBadges(); renderProducts();
+      });
+      grid.querySelectorAll('[data-dec]').forEach(b => b.onclick = () => {
+        if ((cart[b.dataset.dec] || 0) <= 1) delete cart[b.dataset.dec];
+        else cart[b.dataset.dec]--;
+        updateBadges(); renderProducts();
+      });
+    }
+
+    function cartEntries() {
+      return Object.entries(cart).map(([id, qty]) => {
+        const prod = products.find(p => p.id === id);
+        return prod ? { ...prod, qty } : null;
+      }).filter(Boolean);
+    }
+
+    function updateBadges() {
+      const count = Object.values(cart).reduce((a, b) => a + b, 0);
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('adminCount').textContent = orders.length;
+    }
+
+    function renderCart() {
+      const items = cartEntries();
+      const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cartTotal').textContent = `₹${total.toLocaleString('en-IN')}`;
+      const body = document.getElementById('cartBody');
+
+      const confirmHtml = lastConfirmedOrder ? `
+        <div class="order-confirm">
+          <div style="font-size:13px;font-weight:800;color:var(--emerald-deep);">✓ Order logged &amp; ready for WhatsApp</div>
+          <div class="order-id-pill">${lastConfirmedOrder.id}</div>
+          <p style="font-size:13px;color:var(--muted);line-height:1.45;">
+            This unique Order ID is now live in the Admin Portal for real-time tracking.
+          </p>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+            <a href="${lastConfirmedOrder.waUrl}" target="_blank" rel="noopener" class="btn btn-basket" style="height:36px;font-size:13px;text-decoration:none;">Open WhatsApp Message</a>
+            <button type="button" id="trackNewOrderBtn" class="btn btn-admin" style="height:36px;font-size:13px;">Track in Admin Portal</button>
+          </div>
+        </div>
+      ` : '';
+
+      if (!items.length) {
+        body.innerHTML = confirmHtml + `<p style="padding:28px 0;text-align:center;color:var(--muted);font-weight:600;">Your basket is empty. Add products to place a WhatsApp order.</p>`;
+      } else {
+        body.innerHTML = confirmHtml + `
+          <div>
+            ${items.map(i => `
+              <div class="cart-row">
+                <div>
+                  <div style="font-weight:700;font-size:14px;">${i.emoji} ${i.name}</div>
+                  <div style="font-size:12px;color:var(--muted);">₹${i.price} × ${i.qty} = ₹${i.price * i.qty}</div>
+                </div>
+                <div class="qty-ctrl">
+                  <button type="button" data-cdec="${i.id}">−</button>
+                  <span>${i.qty}</span>
+                  <button type="button" data-cinc="${i.id}">+</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="custName">Your Name</label>
+              <input id="custName" type="text" placeholder="e.g. Rahul Nair" value="Rahul Nair" />
+            </div>
+            <div class="field">
+              <label for="custPhone">WhatsApp Number</label>
+              <input id="custPhone" type="tel" placeholder="+91 98470 00000" value="+91 98470 11223" />
+            </div>
+            <div class="field">
+              <label for="custAddr">Delivery Address</label>
+              <input id="custAddr" type="text" placeholder="House / Flat, Area, Kochi" value="MG Road, Ernakulam, Kochi" />
+            </div>
+            <div class="field">
+              <label for="custPay">Payment Mode</label>
+              <select id="custPay">
+                <option>UPI / GPay</option>
+                <option>Cash on Delivery</option>
+                <option>Card on Delivery</option>
+              </select>
+            </div>
+          </div>
+        `;
+      }
+
+      body.querySelectorAll('[data-cinc]').forEach(b => b.onclick = () => {
+        cart[b.dataset.cinc] = (cart[b.dataset.cinc] || 0) + 1;
+        updateBadges(); renderProducts(); renderCart();
+      });
+      body.querySelectorAll('[data-cdec]').forEach(b => b.onclick = () => {
+        if ((cart[b.dataset.cdec] || 0) <= 1) delete cart[b.dataset.cdec];
+        else cart[b.dataset.cdec]--;
+        updateBadges(); renderProducts(); renderCart();
+      });
+      const trackBtn = document.getElementById('trackNewOrderBtn');
+      if (trackBtn) {
+        trackBtn.onclick = () => {
+          orderSearch = lastConfirmedOrder.id;
+          adminTab = 'orders';
+          document.getElementById('cartBackdrop').classList.remove('open');
+          document.getElementById('adminBackdrop').classList.add('open');
+          renderAdmin();
+        };
+      }
+    }
+
+    function renderAdmin() {
+      document.querySelectorAll('.admin-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.tab === adminTab);
+      });
+      const box = document.getElementById('adminContent');
+      if (adminTab === 'orders') {
+        const list = orders.filter(o =>
+          !orderSearch ||
+          o.id.toLowerCase().includes(orderSearch.toLowerCase()) ||
+          o.customer.toLowerCase().includes(orderSearch.toLowerCase())
+        );
+        box.innerHTML = `
+          <div style="margin-bottom:14px;">
+            <input id="orderSearchInput" type="search" class="search-input" style="padding-left:14px;height:40px;" placeholder="Search by Unique Order ID (e.g. MTH-2612-8419) or customer..." value="${orderSearch}" />
+          </div>
+          ${list.map(o => `
+            <div class="order-card">
+              <div class="order-top">
+                <span class="order-code">${o.id}</span>
+                <span style="font-size:12px;color:var(--muted);font-weight:600;">${o.time} · ${o.payment}</span>
+                <select class="status-select" data-order-status="${o.id}">
+                  ${['New', 'Packed', 'Out for Delivery', 'Delivered'].map(st => `<option ${st === o.status ? 'selected' : ''}>${st}</option>`).join('')}
+                </select>
+              </div>
+              <div style="margin-top:8px;font-size:14px;font-weight:700;">${o.customer} <span style="font-weight:500;color:var(--muted);">· ${o.phone}</span></div>
+              <div style="font-size:13px;color:var(--muted);margin-top:2px;">${o.address}</div>
+              <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:13px;display:flex;justify-content:space-between;align-items:center;">
+                <span>${o.items.map(i => `${i.name} ×${i.qty}`).join(', ')}</span>
+                <strong style="color:var(--emerald-deep);font-size:15px;">₹${o.total.toLocaleString('en-IN')}</strong>
+              </div>
+            </div>
+          `).join('')}
+        `;
+        document.getElementById('orderSearchInput').oninput = (e) => {
+          orderSearch = e.target.value;
+          renderAdmin();
+        };
+        box.querySelectorAll('[data-order-status]').forEach(sel => {
+          sel.onchange = () => {
+            const ord = orders.find(o => o.id === sel.dataset.orderStatus);
+            if (ord) { ord.status = sel.value; saveState(); }
+          };
+        });
+      } else {
+        box.innerHTML = `
+          <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Edit any product price below — updates the live storefront instantly.</p>
+          ${products.map(p => `
+            <div class="price-row">
+              <span><strong>${p.emoji} ${p.name}</strong> <span style="color:var(--muted);font-size:12px;">(${p.pack})</span></span>
+              <input type="number" min="1" value="${p.price}" data-price-id="${p.id}" />
+            </div>
+          `).join('')}
+        `;
+        box.querySelectorAll('[data-price-id]').forEach(inp => {
+          inp.onchange = () => {
+            const prod = products.find(p => p.id === inp.dataset.priceId);
+            const val = Math.max(1, parseInt(inp.value, 10) || prod.price);
+            prod.price = val;
+            saveState();
+            renderProducts();
+          };
+        });
+      }
+    }
+
+    document.getElementById('searchInput').oninput = (e) => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      renderProducts();
+    };
+    document.getElementById('openCartBtn').onclick = () => {
+      document.getElementById('cartBackdrop').classList.add('open');
+      renderCart();
+    };
+    document.getElementById('openAdminBtn').onclick = () => {
+      document.getElementById('adminBackdrop').classList.add('open');
+      renderAdmin();
+    };
+    document.querySelectorAll('[data-close]').forEach(b => {
+      b.onclick = () => document.getElementById(b.dataset.close).classList.remove('open');
+    });
+    document.querySelectorAll('.backdrop').forEach(bd => {
+      bd.onclick = (e) => { if (e.target === bd) bd.classList.remove('open'); };
+    });
+    document.querySelectorAll('.admin-tab').forEach(t => {
+      t.onclick = () => { adminTab = t.dataset.tab; renderAdmin(); };
+    });
+
+    document.getElementById('placeWaOrderBtn').onclick = () => {
+      const items = cartEntries();
+      if (!items.length) return;
+      const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+      const id = genOrderId();
+      const customer = document.getElementById('custName')?.value.trim() || 'Store Customer';
+      const phone = document.getElementById('custPhone')?.value.trim() || '+91 98470 00000';
+      const address = document.getElementById('custAddr')?.value.trim() || 'Kochi';
+      const payment = document.getElementById('custPay')?.value || 'UPI / GPay';
+
+      const msgLines = [
+        `*MATHER Online Store — New Order*`,
+        `*Order ID:* ${id}`,
+        `--------------------------`,
+        ...items.map(i => `• ${i.name} (${i.pack}) × ${i.qty} = ₹${i.price * i.qty}`),
+        `--------------------------`,
+        `*Total:* ₹${total.toLocaleString('en-IN')}`,
+        `*Payment:* ${payment}`,
+        `*Customer:* ${customer} (${phone})`,
+        `*Address:* ${address}`,
+      ].join('\n');
+
+      const waUrl = `https://wa.me/919526151000?text=${encodeURIComponent(msgLines)}`;
+      const newOrder = {
+        id,
+        customer,
+        phone,
+        address,
+        payment,
+        status: 'New',
+        time: 'Just now',
+        total,
+        items: items.map(i => ({ name: i.name, qty: i.qty, price: i.price })),
+        waUrl,
+      };
+      orders = [newOrder, ...orders];
+      lastConfirmedOrder = newOrder;
+      cart = {};
+      saveState();
+      updateBadges();
+      renderProducts();
+      renderCart();
+      window.open(waUrl, '_blank', 'noopener');
+    };
+
+    renderCats();
+    renderProducts();
+    updateBadges();
+  </script>
+</body>
+</html>

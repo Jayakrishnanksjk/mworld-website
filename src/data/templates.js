@@ -2,6 +2,19 @@
 
 export const designTemplates = [
   {
+    slug: 'mather-store',
+    name: 'MATHER Online Store',
+    domain: 'matherstore.in',
+    category: 'Supermarkets & E-Commerce',
+    industry: 'Heritage Supermarket & WhatsApp Store',
+    tagline: 'Emerald-themed online supermarket with live search, category pills, WhatsApp checkout with unique Order ID, and a built-in Admin Portal for order tracking & price updates.',
+    href: '/templates/mather-store/index.html',
+    previewImg: '/templates/mather-store/preview.jpg',
+    accent: '#1C6E5A',
+    bg: '#F3F8F6',
+    features: ['WhatsApp Unique Order ID', 'Live Admin Portal', 'Instant Price Sync'],
+  },
+  {
     slug: 'supermarket-ecom',
     name: 'GreenBasket Hypermarket',
     domain: 'greenbasket.in',

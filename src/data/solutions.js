@@ -45,7 +45,7 @@ export const solutions = [
       'What’s on your website doesn’t match what’s on the shelf.',
       'Marketplaces take a share of every sale and keep the customer.',
     ],
-    related: ['grabzo', 'supreme-plaza', 'rs-brothers'],
+    related: ['mather-store', 'grabzo', 'supreme-plaza', 'rs-brothers'],
     shortName: 'Online stores',
     name: 'Online stores',
     topic: 'Online store',
@@ -60,7 +60,7 @@ export const solutions = [
     ],
     capabilities: [
       { title: 'Payments', text: 'Razorpay, Cashfree, PhonePe, PayU or Stripe.' },
-      { title: 'WhatsApp orders', text: 'Order updates and bills sent straight to the customer.' },
+      { title: 'WhatsApp orders & Order IDs', text: 'Every order sends a structured WhatsApp message with a unique Order ID tracked in your Admin Portal.' },
       { title: 'Offers and points', text: 'Coupons, festival prices and loyalty points.' },
       { title: 'Stock and billing', text: 'Works with Tally, Zoho Books, Marg, Busy or your own system.' },
     ],

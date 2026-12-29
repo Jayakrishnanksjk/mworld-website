@@ -5,6 +5,7 @@ import aryaasRegent from '../assets/logos/aryaas-regent.png'
 import grabzo from '../assets/logos/grabzo.svg'
 import htl from '../assets/logos/htl.svg'
 import mather from '../assets/logos/mather-jewellers.svg'
+import matherStore from '../assets/logos/mather-store.png'
 import naxose from '../assets/logos/naxose.png'
 import nool from '../assets/logos/nool.svg'
 import rsBrothers from '../assets/logos/rs-brothers.png'
@@ -22,6 +23,7 @@ const SPEED = 80 // pixels a second
 const logos = {
   grabzo: [grabzo, 60],
   nool: [nool, 44],
+  'mather-store': [matherStore, 64],
   vendeats: [vendEats, 34],
   'htl-aircon': [htl, 38],
   'mather-jewellers': [mather, 64],
@@ -40,7 +42,7 @@ const extraBrands = [
 function Logos({ copy }) {
   return (
     <ul aria-hidden={copy} inert={copy} className={`flex shrink-0 items-center ${copy ? 'motion-reduce:hidden' : ''}`}>
-      {projects.map((p) => {
+      {projects.filter((p) => p.slug !== 'mstream').map((p) => {
         const [src, height] = logos[p.slug] ?? []
         return (
           <li key={p.slug} className="mr-[clamp(40px,4.6vw,72px)] shrink-0">
