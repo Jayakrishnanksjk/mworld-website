@@ -1,10 +1,12 @@
 import { useRef } from 'react'
+import alSajKitchen from '../assets/logos/al-saj-kitchen.png'
 import aryaasPark from '../assets/logos/aryaas-park.svg'
 import aryaasRegent from '../assets/logos/aryaas-regent.png'
 import grabzo from '../assets/logos/grabzo.svg'
 import htl from '../assets/logos/htl.svg'
+import naxose from '../assets/logos/naxose.png'
 import nool from '../assets/logos/nool.svg'
-import rsBrothers from '../assets/logos/rs-brothers.svg'
+import rsBrothers from '../assets/logos/rs-brothers.png'
 import supremePlaza from '../assets/logos/supreme-plaza.svg'
 import transAsia from '../assets/logos/trans-asia.svg'
 import vendEats from '../assets/logos/vendeats.svg'
@@ -23,10 +25,15 @@ const logos = {
   'htl-aircon': [htl, 38],
   'trans-asia-group': [transAsia, 50],
   'aryaas-regent': [aryaasRegent, 50],
-  'rs-brothers': [rsBrothers, 40],
+  'rs-brothers': [rsBrothers, 54],
   'supreme-plaza': [supremePlaza, 60],
+  'al-saj-kitchen': [alSajKitchen, 58],
   'aryaas-park': [aryaasPark, 34],
 }
+
+const extraBrands = [
+  { slug: 'naxose', name: 'Naxose', src: naxose, height: 56, href: '/work' },
+]
 
 function Logos({ copy }) {
   return (
@@ -49,6 +56,17 @@ function Logos({ copy }) {
           </li>
         )
       })}
+      {extraBrands.map((b) => (
+        <li key={b.slug} className="mr-[clamp(40px,4.6vw,72px)] shrink-0">
+          <Link
+            href={b.href}
+            aria-label={b.name}
+            className="flex h-18 items-center rounded-lg outline-offset-[-3px] outline-white transition-opacity hover:opacity-75"
+          >
+            <img src={b.src} alt="" style={{ height: b.height }} className="w-auto max-w-none max-sm:scale-90" />
+          </Link>
+        </li>
+      ))}
     </ul>
   )
 }

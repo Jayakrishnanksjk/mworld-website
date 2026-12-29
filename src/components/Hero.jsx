@@ -2,24 +2,31 @@ import { useRef } from 'react'
 import Button from './Button.jsx'
 import ClientStrip from './ClientStrip.jsx'
 import HeroScreens from './HeroScreens.jsx'
-import { price, readyIn } from '../data/offer.js'
+import { Icon, WhatsAppIcon } from './Icons.jsx'
+import { offer, price, readyIn } from '../data/offer.js'
 import { headlines } from '../data/projects.js'
+import { whatsappLink } from '../data/site.js'
 import { gsap, MOTION, ScrollTrigger, useGSAP } from '../hooks/motion.js'
+import { Link } from '../hooks/useRouter.jsx'
 
 const HOLD = 2.9 // seconds each project stays
 const ROUNDS = 3 // times through the list before it rests on the first project
 
-const LINES = ['Websites and', 'apps that bring', 'you customers.']
+const TRUST_POINTS = [
+  `Websites from ${price} in ${readyIn}`,
+  '0% sales commission',
+  '98+ Speed & SEO',
+]
 
 function Line({ children }) {
   return (
-    <span className="-mb-[.16em] block overflow-y-clip pb-[.16em]">
+    <span className="-mb-[.18em] block overflow-y-clip pb-[.18em]">
       <span data-line className="block">{children}</span>
     </span>
   )
 }
 
-/** The headline, beside one real project at a time. */
+/** The opening hero banner beside the live rotating 3D project showcase. */
 export default function Hero() {
   const root = useRef(null)
 
@@ -60,8 +67,8 @@ export default function Hero() {
         // Arriving
         gsap
           .timeline({ onComplete: queue })
-          .fromTo('[data-line]', { yPercent: 115 }, { yPercent: 0, duration: 1.1, stagger: 0.09, ease: 'power4.out' }, 0.1)
-          .fromTo('[data-after]', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, stagger: 0.1 }, 0.7)
+          .fromTo('[data-line]', { yPercent: 115 }, { yPercent: 0, duration: 1.05, stagger: 0.1, ease: 'power4.out' }, 0.1)
+          .fromTo('[data-after]', { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, stagger: 0.08 }, 0.55)
           .fromTo(disc, { scale: 0 }, { scale: 1, duration: 1.1, ease: 'power3.out' }, 0.15)
           .fromTo('[data-hero=web]', { xPercent: 45, rotationY: -48, autoAlpha: 0 }, { xPercent: 0, rotationY: 0, autoAlpha: 1, duration: 1.4, ease: 'power3.out' }, 0.3)
           .fromTo('[data-hero=phone]', { yPercent: 70, rotationZ: 10, autoAlpha: 0 }, { yPercent: 0, rotationZ: 0, autoAlpha: 1, duration: 1.2, ease: 'power3.out' }, 0.6)
@@ -96,29 +103,104 @@ export default function Hero() {
   )
 
   return (
-    <section ref={root} id="home" className="overflow-clip bg-stage text-white">
-      <div className="wrap grid grid-cols-1 items-center gap-y-2 pb-10 lg:min-h-[min(calc(100svh-258px),760px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:gap-x-[clamp(24px,3.5vw,64px)] lg:pb-0">
+    <section ref={root} id="home" className="relative overflow-clip bg-stage text-white">
+      {/* Subtle atmospheric glow & grid texture */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 -left-32 size-[560px] rounded-full bg-white/10 blur-[130px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.07]"
+        style={{
+          backgroundImage: 'radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)',
+          backgroundSize: '28px 28px',
+        }}
+      />
+
+      <div className="wrap relative grid grid-cols-1 items-center gap-y-2 pb-10 lg:min-h-[min(calc(100svh-248px),760px)] lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] lg:gap-x-[clamp(24px,3.5vw,64px)] lg:pb-0">
         <div data-say className="pt-9 pb-6 lg:py-12">
-          <h1 className="text-[clamp(44px,13.6vw,92px)] leading-[.98] whitespace-nowrap lg:text-[clamp(64px,6.6vw,92px)]">
-            <span className="sr-only">Websites and apps that bring you customers</span>
+          {/* Top badge row */}
+          <div data-after className="mb-6 flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm font-bold tracking-wide backdrop-blur-sm">
+              <span className="size-2 rounded-full bg-[#25d366]" />
+              Web · Mobile Apps · E-Commerce
+            </span>
+            {offer && (
+              <Link
+                href="/pricing"
+                className="rounded-full bg-[#ffc933] px-3.5 py-1.5 text-xs font-extrabold text-[#081a3a] transition hover:brightness-105"
+              >
+                {offer.name}: From {price} →
+              </Link>
+            )}
+          </div>
+
+          {/* Crisp 2-line display title with bespoke accent underline on "sell." */}
+          <h1 className="text-[clamp(50px,13vw,98px)] leading-[.95] tracking-[-0.03em] whitespace-nowrap lg:text-[clamp(66px,6.8vw,98px)]">
+            <span className="sr-only">Websites and apps built to sell.</span>
             <span aria-hidden="true">
-              {LINES.map((line) => (
-                <Line key={line}>{line}</Line>
-              ))}
+              <Line>Websites &amp; apps</Line>
+              <Line>
+                built to{' '}
+                <span className="relative inline-block text-[#ffc933]">
+                  sell.
+                  <svg
+                    viewBox="0 0 180 18"
+                    fill="none"
+                    className="pointer-events-none absolute -bottom-1.5 left-0 w-full"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 13 C 52 3, 128 3, 177 12"
+                      stroke="#ffc933"
+                      strokeWidth="5"
+                      strokeLinecap="round"
+                      opacity="0.85"
+                    />
+                  </svg>
+                </span>
+              </Line>
             </span>
           </h1>
-          <p data-after className="mt-8 mb-8 max-w-[34ch] text-[19px] leading-normal font-bold lg:mt-10 lg:text-[24px] lg:font-medium">
-            We design and build them with you, from the first sketch to launch day.
+
+          {/* Focused marketing sub-copy */}
+          <p data-after className="mt-7 mb-8 max-w-[40ch] text-[18px] leading-relaxed font-semibold text-white/90 lg:mt-8 lg:text-[21px] lg:font-medium">
+            Fast, SEO-ready websites, online stores, and Android &amp; iOS apps — wired with{' '}
+            <strong className="font-extrabold text-white">UPI payments, WhatsApp automation &amp; billing sync</strong>.
           </p>
-          <div data-after className="flex flex-wrap gap-3">
-            <Button variant="invert" href="/quote">Get a quote</Button>
-            <Button href="/work">See our work</Button>
+
+          {/* Primary conversion CTAs */}
+          <div data-after className="flex flex-wrap items-center gap-3">
+            <Button variant="invert" href="/quote" className="min-h-[58px] px-7 shadow-[0_14px_34px_rgba(4,12,30,.28)]">
+              Get a free quote
+              <Icon name="arrowRight" className="size-5" />
+            </Button>
+            <Button
+              href={whatsappLink('Hi 1000X, I’d like a free quote for a website or app.')}
+              target="_blank"
+              rel="noopener"
+              className="min-h-[58px] border-white/40 bg-white/10 px-6 text-white backdrop-blur-sm hover:border-white hover:bg-white/20"
+            >
+              <WhatsAppIcon className="size-5 text-[#25d366]" />
+              Chat on WhatsApp
+            </Button>
           </div>
-          <p data-after className="mt-6 text-[19px] leading-snug font-bold">Business websites from {price}, ready in {readyIn}.</p>
+
+          {/* Crisp trust guarantees */}
+          <ul data-after className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-bold text-white/90">
+            {TRUST_POINTS.map((item) => (
+              <li key={item} className="inline-flex items-center gap-1.5">
+                <Icon name="check" className="size-4 text-[#ffc933]" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
         <HeroScreens />
       </div>
-      <div data-after>
+
+      <div data-after className="relative">
         <ClientStrip />
       </div>
     </section>

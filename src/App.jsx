@@ -3,6 +3,7 @@ import OfferBar from './components/OfferBar.jsx'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
 import Builds from './components/Builds.jsx'
+import EcommerceShowcase from './components/EcommerceShowcase.jsx'
 import Extras from './components/Extras.jsx'
 import Work from './components/Work.jsx'
 import Reviews from './components/Reviews.jsx'
@@ -31,6 +32,7 @@ function HomePage() {
     <>
       <Hero />
       <Work />
+      <EcommerceShowcase />
       <Builds title="What we build" />
       <Extras />
       <Reviews />

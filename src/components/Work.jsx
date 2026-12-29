@@ -1,304 +1,310 @@
-import { useRef, useState } from 'react'
-import Devices, { SCREEN_TIME } from './Devices.jsx'
-import Words from './Words.jsx'
+import { useState } from 'react'
+import Button from './Button.jsx'
+import Devices from './Devices.jsx'
+import { Icon } from './Icons.jsx'
 import { projects } from '../data/projects.js'
 import { Link } from '../hooks/useRouter.jsx'
-import { gsap, MOTION, ScrollTrigger, useGSAP } from '../hooks/motion.js'
 
-// Seconds per project until the visitor takes over: long enough to see every phone screen.
-const showFor = ({ phones }) => Math.max(6, phones.length * (SCREEN_TIME / 1000) + 1)
-const wrapIndex = gsap.utils.wrap(0, projects.length)
+const isLiveProject = (p) => Boolean(p.link?.href.startsWith('https://')) || p.slug === 'grabzo'
+
+const filterProjects = (f) =>
+  projects.filter((p) => {
+    if (f === 'Live') return isLiveProject(p)
+    if (f === 'Apps') return p.made.toLowerCase().includes('app')
+    if (f === 'Concepts') return p.made.toLowerCase().includes('concept')
+    return true
+  })
+
+const FILTERS = ['All', 'Live', 'Apps', 'Concepts'].map((label) => ({
+  label,
+  count: filterProjects(label).length,
+}))
 
 /**
- * One full-screen showcase. Each project has a dot;
- * choosing a project grows its dot until the colour fills the section, and
- * its website and phone swing in. It moves on by itself until someone picks,
- * and waits while the pointer or keyboard is inside.
+ * Modern editorial bento portfolio: an interactive studio spotlight paired with
+ * an asymmetric full-bleed bento grid and instant category filtering.
  */
-export default function Work() {
-  const root = useRef(null)
-  const flood = useRef(null)
-  const change = useRef(null) // the running transition
-  const timer = useRef(null) // the countdown to the next project
-  const shown = useRef(0)
-  const swipe = useRef(null)
-  const [active, setActive] = useState(0)
-  const [inView, setInView] = useState(false)
-  const [held, setHeld] = useState(false)
+export default function Work({ showAll = false }) {
+  const [filter, setFilter] = useState('All')
+  const [selectedSlug, setSelectedSlug] = useState(projects[2]?.slug ?? projects[0].slug)
 
-  useGSAP(
-    () => {
-      const all = (sel) => gsap.utils.toArray(sel, root.current)
-      all('[data-panel]').forEach((p, i) => gsap.set(p, { autoAlpha: i === shown.current ? 1 : 0 }))
-      gsap.set(root.current, { backgroundColor: projects[shown.current].colour })
+  const filtered = filterProjects(filter)
+  const activeIndex = Math.max(0, filtered.findIndex((p) => p.slug === selectedSlug))
+  const current = filtered[activeIndex] ?? filtered[0] ?? projects[0]
 
-      const mm = gsap.matchMedia()
-      mm.add(MOTION, () => {
-        // Arriving: the first colour rises out of the blue as one wide curve.
-        gsap.fromTo(
-          '[data-field]',
-          { clipPath: 'ellipse(120% 25% at 50% 100%)' },
-          { clipPath: 'ellipse(120% 114% at 50% 100%)', ease: 'none', scrollTrigger: { trigger: root.current, start: 'top 85%', end: 'top 25%', scrub: 0.2 } },
-        )
-        gsap.fromTo(
-          '[data-tilt]',
-          { y: 140, rotationX: 24 },
-          { y: 0, rotationX: 0, ease: 'power1.out', scrollTrigger: { trigger: root.current, start: 'top 75%', end: 'top 10%', scrub: 0.2 } },
-        )
-
-        // The devices turn slightly towards the pointer.
-        const turn = gsap.quickTo('[data-tilt]', 'rotationY', { duration: 0.9 })
-        const follow = (e) => turn((e.clientX / window.innerWidth - 0.5) * 9)
-        root.current.addEventListener('pointermove', follow, { passive: true })
-
-        const section = root.current
-        const visible = ScrollTrigger.create({
-          trigger: section,
-          start: 'top 45%',
-          end: 'bottom 55%',
-          onToggle: ({ isActive }) => {
-            timer.current?.paused(!isActive)
-            setInView(isActive)
-          },
-        })
-        countdown(!visible.isActive)
-        return () => {
-          section.removeEventListener('pointermove', follow)
-          timer.current?.kill()
-          timer.current = null
-        }
-      })
-      return () => change.current?.kill()
-    },
-    { scope: root },
-  )
-
-  function bar(i) {
-    return root.current.querySelectorAll('[data-bar]')[i]
+  const step = (dir) => {
+    const nextIdx = (activeIndex + dir + filtered.length) % filtered.length
+    setSelectedSlug(filtered[nextIdx].slug)
   }
 
-  // Plain function on purpose: it also runs during set-up, and its tween is
-  // killed by hand in the clean-up above.
-  function countdown(paused = false) {
-    timer.current?.kill()
-    timer.current = gsap.fromTo(
-      bar(shown.current),
-      { scaleX: 0 },
-      { scaleX: 1, duration: showFor(projects[shown.current]), ease: 'none', paused, onComplete: () => show(shown.current + 1, true) },
-    )
-  }
-
-  const stopTimer = () => {
-    timer.current?.kill()
-    timer.current = null
-    gsap.set(root.current.querySelectorAll('[data-bar]'), { scaleX: 0 })
-  }
-
-  // The visitor has picked something, so stop moving on by itself.
-  const takeOver = (index = shown.current) => {
-    stopTimer()
-    gsap.set(bar(index), { scaleX: 1 })
-  }
-
-  // Not wrapped in contextSafe: the countdown calls this from inside its own
-  // GSAP context, and nesting the two makes a loop that breaks leaving the page.
-  function show(to, auto = false) {
-    if (!root.current) return
-    const next = wrapIndex(to)
-    const prev = shown.current
-    if (!auto) takeOver(next)
-    if (next === prev) return
-    change.current?.progress(1)
-    shown.current = next
-    setActive(next)
-
-    const panels = root.current.querySelectorAll('[data-panel]')
-    const [out, into] = [panels[prev], panels[next]]
-    const colour = projects[next].colour
-
-    if (!window.matchMedia(MOTION).matches) {
-      gsap.set(out, { autoAlpha: 0 })
-      gsap.set(into, { autoAlpha: 1 })
-      gsap.set([root.current, root.current.querySelector('[data-field]')], { backgroundColor: colour })
-      return
-    }
-
-    // Start the flood at the chosen dot.
-    const box = flood.current.getBoundingClientRect()
-    const dot = root.current.querySelectorAll('[data-dot]')[next].getBoundingClientRect()
-    const x = dot.left + dot.width / 2 - box.left
-    const y = dot.top + dot.height / 2 - box.top
-    const reach = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y)) + 10
-    const way = next === wrapIndex(prev + 1) ? 1 : -1
-    const part = (panel, sel) => panel.querySelectorAll(sel)
-
-    if (auto) gsap.set(bar(prev), { scaleX: 0 })
-    change.current = gsap
-      .timeline({
-        onComplete: () => {
-          // The visitor may have left the page while the colour was changing.
-          if (auto && root.current) countdown(!ScrollTrigger.isInViewport(root.current, 0.3))
-        },
-      })
-      .set(flood.current, { backgroundColor: colour, autoAlpha: 1 }, 0)
-      .fromTo(flood.current, { clipPath: `circle(${dot.width / 2}px at ${x}px ${y}px)` }, { clipPath: `circle(${reach}px at ${x}px ${y}px)`, duration: 0.95, ease: 'power2.inOut' }, 0)
-      .to(part(out, '[data-device=web]'), { xPercent: -18 * way, rotationY: 34 * way, autoAlpha: 0, duration: 0.42, ease: 'power2.in' }, 0)
-      .to(part(out, '[data-device=phone]'), { yPercent: 40, autoAlpha: 0, duration: 0.36, ease: 'power2.in' }, 0.05)
-      .to(part(out, '[data-copy]'), { autoAlpha: 0, y: -14, duration: 0.3, ease: 'power2.in' }, 0)
-      .to(part(out, '[data-word]'), { yPercent: -115, duration: 0.4, ease: 'power2.in' }, 0)
-      .set(out, { autoAlpha: 0 }, 0.47)
-      .set(into, { autoAlpha: 1 }, 0.47)
-      .fromTo(part(into, '[data-word]'), { yPercent: 115 }, { yPercent: 0, duration: 0.8, ease: 'power4.out' }, 0.5)
-      .fromTo(part(into, '[data-copy]'), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.07 }, 0.62)
-      .fromTo(part(into, '[data-device=web]'), { xPercent: 26 * way, rotationY: -38 * way, autoAlpha: 0 }, { xPercent: 0, rotationY: 0, autoAlpha: 1, duration: 0.95, ease: 'power3.out' }, 0.47)
-      .fromTo(part(into, '[data-device=phone]'), { yPercent: 55, rotationZ: 9 * way, autoAlpha: 0 }, { yPercent: 0, rotationZ: 0, autoAlpha: 1, duration: 0.95, ease: 'power3.out' }, 0.62)
-      .set(root.current, { backgroundColor: colour }, 0.96)
-      .set('[data-field]', { backgroundColor: colour }, 0.96)
-      .set(flood.current, { autoAlpha: 0 }, 0.98)
-  }
-
-  const onKeyDown = (e) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
-    if (!step) return
-    e.preventDefault()
-    const next = wrapIndex(shown.current + step)
-    show(next)
-    e.currentTarget.querySelectorAll('[role=tab]')[next].focus()
-  }
-
-  const hold = (paused) => () => {
-    setHeld(paused)
-    if (timer.current && !change.current?.isActive()) timer.current.paused(paused)
-  }
+  // On Home Page show 5 cards in an asymmetric 2 + 3 bento grid; on /work show all.
+  const gridProjects = showAll ? filtered : filtered.slice(0, 5)
 
   return (
-    <section
-      ref={root}
-      id="work"
-      style={{ color: projects[active].ink }}
-      className="relative z-1 scroll-mt-[-12px] overflow-clip transition-colors duration-300 delay-200"
-      onPointerEnter={hold(true)}
-      onPointerLeave={hold(false)}
-      onFocus={hold(true)}
-      onBlur={hold(false)}
-    >
-      <div className="absolute inset-0 bg-stage" />
-      <div data-field style={{ backgroundColor: projects[0].colour }} className="absolute inset-0" />
-      <div ref={flood} className="invisible absolute inset-0" />
-
-      <div className="wrap relative flex min-h-[calc(100svh-68px)] flex-col gap-6 pt-9 pb-7 md:min-h-[calc(100svh-76px)] lg:pb-9">
-        <div className="flex items-center justify-between gap-6 text-[clamp(20px,1.7vw,26px)]">
-          <h2 className="tracking-[-0.02em]">Our work</h2>
-          <Link href="/work" className="text-lg font-bold underline decoration-current/40 decoration-2 underline-offset-6 outline-current hover:decoration-current">See all {projects.length}</Link>
+    <section id="work" className="wrap pt-[clamp(72px,9vw,132px)]">
+      {/* Modern editorial header */}
+      <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3.5 py-1 text-xs font-extrabold tracking-widest text-brand uppercase">
+            <span className="size-1.5 rounded-full bg-brand" />
+            Our work · Selected portfolio
+          </span>
+          <h2 className="section-title mt-3.5 max-w-[14ch]">
+            Crafted for brands that{' '}
+            <span className="text-brand">stand out.</span>
+          </h2>
         </div>
 
+        {/* Sleek segmented filter pills with counts */}
         <div
-          className="grid flex-1 touch-pan-y"
-          onTouchStart={(e) => (swipe.current = e.touches[0])}
-          onTouchEnd={(e) => {
-            const start = swipe.current
-            const end = e.changedTouches[0]
-            const dx = end.clientX - start.clientX
-            if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(end.clientY - start.clientY)) show(shown.current + (dx < 0 ? 1 : -1))
-          }}
+          role="tablist"
+          aria-label="Filter projects"
+          className="inline-flex w-fit flex-wrap items-center gap-1 rounded-full border border-line bg-surface p-1.5"
         >
-          {projects.map((p, i) => (
-            <article
-              key={p.name}
-              id={`work-${i}`}
-              data-panel
-              role="tabpanel"
-              aria-labelledby={`work-tab-${i}`}
-              className="flex flex-col justify-center gap-7 [grid-area:1/1] lg:grid lg:grid-cols-[minmax(0,.62fr)_minmax(0,1.38fr)] lg:items-center lg:gap-[clamp(32px,4vw,72px)]"
-            >
-              <div className="order-2 lg:order-1">
-                <h3 className={p.name.length > 9 ? 'text-[clamp(50px,6.2vw,96px)]' : 'text-[clamp(56px,7.4vw,116px)]'}><Words>{p.name}</Words></h3>
-                <p data-copy className="mt-3 max-w-[34ch] text-[clamp(17px,1.4vw,20px)] leading-normal lg:mt-6">{p.text}</p>
-                <p data-copy className="mt-2.5 text-base opacity-80 lg:mt-4">{p.made}</p>
-                <p data-copy className="mt-3 flex flex-wrap gap-x-7 lg:mt-6">
-                  <Link href={`/work/${p.slug}`} className="inline-flex min-h-11 items-center border-b-2 font-bold outline-current">About this project</Link>
-                  {p.link && (
-                    <a href={p.link.href} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center border-b-2 border-current/35 font-bold outline-current transition-colors hover:border-current">
-                      {p.link.label}
-                    </a>
-                  )}
-                </p>
-              </div>
-              <div className="order-1 [perspective:1500px] lg:order-2">
-                <div data-tilt className="[transform-style:preserve-3d]">
-                  <Devices project={p} playing={active === i && inView && !held} active={active === i} onTake={takeOver} />
-                </div>
-              </div>
-            </article>
-          ))}
+          {FILTERS.map(({ label, count }) => {
+            const on = filter === label
+            return (
+              <button
+                key={label}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                onClick={() => {
+                  setFilter(label)
+                  const nextList = filterProjects(label)
+                  if (nextList[0]) setSelectedSlug(nextList[0].slug)
+                }}
+                className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 text-sm font-bold transition ${
+                  on
+                    ? 'bg-action text-white shadow-[0_6px_18px_rgba(29,102,207,.35)]'
+                    : 'text-muted hover:text-text'
+                }`}
+              >
+                <span>{label}</span>
+                <span className={`text-xs ${on ? 'text-white/80' : 'text-muted/70'}`}>{count}</span>
+              </button>
+            )
+          })}
         </div>
+      </div>
 
-        {/* One dot per project. The current one opens to show its name, the others show theirs on hover. */}
-        <div className="flex items-center gap-8">
-          <div role="tablist" aria-label="Choose a project" onKeyDown={onKeyDown} className="-ml-1 flex items-center sm:-ml-2">
-            {projects.map((p, i) => {
-              const on = active === i
+      {/* Featured Interactive Studio Stage */}
+      <div className="relative mt-9 overflow-hidden rounded-[32px] border border-line bg-surface shadow-[0_32px_80px_rgba(4,12,30,.22)]">
+        {/* Top quick-switch strip */}
+        <div className="flex items-center justify-between gap-4 border-b border-line bg-ink/50 px-5 py-3.5 backdrop-blur-md sm:px-8">
+          <div className="flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {filtered.slice(0, 6).map((p) => {
+              const on = p.slug === current.slug
               return (
                 <button
-                  key={p.name}
-                  id={`work-tab-${i}`}
+                  key={p.slug}
                   type="button"
-                  role="tab"
-                  aria-label={p.name}
-                  aria-selected={on}
-                  aria-controls={`work-${i}`}
-                  tabIndex={on ? 0 : -1}
-                  onClick={() => show(i)}
-                  className="group relative flex min-h-12 items-center rounded-lg px-1 font-bold outline-current sm:px-2"
+                  onClick={() => setSelectedSlug(p.slug)}
+                  className={`inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-extrabold transition ${
+                    on
+                      ? 'bg-text text-ink'
+                      : 'text-muted hover:bg-surface hover:text-text'
+                  }`}
                 >
-                  <span
-                    data-dot
-                    style={{ backgroundColor: p.colour }}
-                    className={`size-3.5 shrink-0 rounded-full border-2 border-current transition-transform duration-300 ease-soft sm:size-5 ${on ? '' : 'group-hover:scale-125'}`}
-                  />
-                  <span className={`grid transition-[grid-template-columns] duration-500 ease-soft motion-reduce:transition-none ${on ? 'grid-cols-[1fr]' : 'grid-cols-[0fr]'}`}>
-                    <span className="min-w-0 overflow-clip whitespace-nowrap">
-                      <span className="block pl-2 text-[15px] sm:hidden">{p.tab ?? p.name}</span>
-                      <span className="hidden pr-2 pl-3 text-lg sm:block">{p.name}</span>
-                    </span>
-                  </span>
-                  <span className={`absolute inset-x-1 bottom-0 h-[3px] overflow-clip rounded-full transition-colors sm:inset-x-2 ${on ? 'bg-current/25' : ''}`}>
-                    <i data-bar className="block size-full origin-left scale-x-0 rounded-full bg-current" />
-                  </span>
-                  {!on && (
-                    <span
-                      aria-hidden="true"
-                      style={{ backgroundColor: projects[active].ink, color: projects[active].colour }}
-                      className="pointer-events-none absolute bottom-full left-1/2 hidden -translate-x-1/2 rounded-lg px-3 py-1.5 text-[15px] whitespace-nowrap opacity-0 transition-opacity duration-200 group-hover:opacity-100 sm:block"
-                    >
-                      {p.name}
-                    </span>
-                  )}
+                  <span className="size-2 rounded-full" style={{ backgroundColor: p.colour }} />
+                  {p.tab ?? p.name}
                 </button>
               )
             })}
           </div>
 
-          <div className="hidden shrink-0 gap-2.5 sm:flex">
-            {[
-              ['Previous project', -1, 'M15 5l-7 7 7 7'],
-              ['Next project', 1, 'M9 5l7 7-7 7'],
-            ].map(([label, step, d]) => (
-              <button
-                key={label}
-                type="button"
-                aria-label={label}
-                onClick={() => show(shown.current + step)}
-                className="grid size-12 cursor-pointer place-items-center rounded-full border-2 border-current/35 outline-current transition-colors hover:border-current"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true">
-                  <path d={d} />
-                </svg>
-              </button>
-            ))}
+          <div className="flex shrink-0 items-center gap-1.5">
+            <span className="mr-1.5 hidden font-display text-sm font-extrabold tabular-nums text-muted sm:inline">
+              {String(activeIndex + 1).padStart(2, '0')} / {String(filtered.length).padStart(2, '0')}
+            </span>
+            <button
+              type="button"
+              aria-label="Previous project"
+              onClick={() => step(-1)}
+              className="grid size-8 place-items-center rounded-full border border-line bg-ink text-text transition hover:border-brand hover:text-brand"
+            >
+              <Icon name="arrowLeft" className="size-3.5" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next project"
+              onClick={() => step(1)}
+              className="grid size-8 place-items-center rounded-full border border-line bg-ink text-text transition hover:border-brand hover:text-brand"
+            >
+              <Icon name="arrowRight" className="size-3.5" />
+            </button>
+          </div>
+        </div>
+
+        <div className="grid lg:grid-cols-[minmax(0,.88fr)_minmax(0,1.12fr)]">
+          {/* Left: Editorial story */}
+          <div className="flex flex-col justify-between p-6 sm:p-9 lg:p-11">
+            <div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                {isLiveProject(current) ? (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#10b981]/18 px-3 py-1 text-xs font-extrabold text-[#10b981] uppercase">
+                    <i className="size-1.5 rounded-full bg-[#10b981]" />
+                    Live Project
+                  </span>
+                ) : (
+                  <span className="rounded-full bg-brand/15 px-3 py-1 text-xs font-extrabold text-brand uppercase">
+                    Concept Showcase
+                  </span>
+                )}
+                <span className="text-xs font-bold tracking-wide text-muted uppercase">{current.industry}</span>
+              </div>
+
+              <h3 className="mt-5 text-[clamp(36px,4.2vw,58px)] leading-[.95] tracking-[-0.025em]">
+                {current.name}
+              </h3>
+              <p className="mt-4 text-lg leading-relaxed text-muted">{current.text}</p>
+
+              {current.features?.length > 0 && (
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {current.features.map((feat) => (
+                    <li
+                      key={feat}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-line bg-ink/80 px-3 py-1 text-xs font-bold text-text"
+                    >
+                      <Icon name="check" className="size-3.5 text-brand" />
+                      {feat}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3 pt-6 border-t border-line">
+              <Button href={`/work/${current.slug}`} variant="primary" className="min-h-12 px-5 text-base">
+                Explore case study
+                <Icon name="arrowRight" className="size-4" />
+              </Button>
+              {current.link && (
+                <Button href={current.link.href} target="_blank" rel="noopener" className="min-h-12 px-5 text-base">
+                  Visit live ↗
+                </Button>
+              )}
+            </div>
+          </div>
+
+          {/* Right: Ambient studio device showcase */}
+          <div
+            className="relative flex min-h-[300px] items-center justify-center overflow-hidden p-6 transition-colors duration-500 sm:min-h-[400px] sm:p-10"
+            style={{ backgroundColor: current.colour }}
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,.22),transparent_60%),radial-gradient(circle_at_80%_90%,rgba(0,0,0,.32),transparent_55%)]"
+            />
+            <div className="relative w-full max-w-[600px]">
+              <Devices key={current.slug} project={current} playing active onTake={() => {}} />
+            </div>
           </div>
         </div>
       </div>
+
+      {/* Modern Asymmetric Bento Grid (2 wide cinematic cards + 3 crisp editorial cards on Home; all on /work) */}
+      <ul className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-6 lg:grid-cols-12">
+        {gridProjects.map((p, idx) => {
+          const thumb = p.web?.src ?? p.phones[1]?.src ?? p.phones[0]?.src
+          const isWide = !showAll ? idx < 2 : idx % 5 < 2
+          const isActive = p.slug === current.slug
+          const live = isLiveProject(p)
+
+          return (
+            <li
+              key={p.slug}
+              className={`group relative overflow-hidden rounded-[26px] border transition duration-300 hover:-translate-y-1 ${
+                isWide ? 'md:col-span-3 lg:col-span-6' : 'md:col-span-2 lg:col-span-4'
+              } ${
+                isActive ? 'border-brand shadow-[0_18px_46px_rgba(47,128,237,.22)]' : 'border-line hover:border-brand/60'
+              }`}
+              style={{ backgroundColor: p.colour }}
+            >
+              {/* Full-bleed visual canvas */}
+              <div className={`relative w-full overflow-hidden ${isWide ? 'aspect-[16/10]' : 'aspect-[4/3]'}`}>
+                <img
+                  src={thumb}
+                  alt={p.name}
+                  loading="lazy"
+                  className="size-full object-cover object-top transition duration-700 ease-soft group-hover:scale-106"
+                />
+                {/* Rich dark bottom gradient scrim for effortless legibility */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050C1B]/95 via-[#050C1B]/35 to-transparent" />
+
+                {/* Top frosted glass pills */}
+                <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#050C1B]/65 px-3 py-1 text-[11px] font-extrabold text-white backdrop-blur-md">
+                    {live && <i className="size-1.5 rounded-full bg-[#10b981]" />}
+                    {live ? 'Live' : p.made}
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedSlug(p.slug)}
+                    className={`rounded-full border px-3 py-1 text-[11px] font-extrabold backdrop-blur-md transition ${
+                      isActive
+                        ? 'border-brand bg-brand text-white'
+                        : 'border-white/20 bg-[#050C1B]/65 text-white/90 hover:border-white hover:bg-white hover:text-[#050C1B]'
+                    }`}
+                  >
+                    {isActive ? 'In spotlight' : 'Preview'}
+                  </button>
+                </div>
+
+                {/* Bottom overlay content */}
+                <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 text-white">
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-extrabold tracking-widest text-white/75 uppercase">
+                      {p.industry}
+                    </p>
+                    <h3 className={`mt-1 leading-tight text-white ${isWide ? 'text-3xl' : 'text-2xl'}`}>
+                      <Link href={`/work/${p.slug}`} className="after:absolute after:inset-0">
+                        {p.name}
+                      </Link>
+                    </h3>
+                    {isWide && (
+                      <p className="mt-1.5 line-clamp-1 max-w-[44ch] text-sm font-medium text-white/80">
+                        {p.text}
+                      </p>
+                    )}
+                  </div>
+
+                  <span
+                    aria-hidden="true"
+                    className="grid size-11 shrink-0 place-items-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition duration-300 group-hover:border-brand group-hover:bg-brand"
+                  >
+                    <Icon name="arrowRight" className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+
+      {/* Modern bottom portfolio CTA strip (Home Page) */}
+      {!showAll && (
+        <div className="mt-7 flex flex-col items-start justify-between gap-4 rounded-[26px] border border-line bg-surface px-6 py-5 sm:flex-row sm:items-center sm:px-8">
+          <div>
+            <p className="text-lg font-extrabold text-text">
+              Explore all {projects.length} live projects &amp; design concepts
+            </p>
+            <p className="text-sm font-semibold text-muted">
+              Every project includes desktop &amp; mobile screens, architecture highlights, and live links.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Button href="/work" variant="primary" className="min-h-12 px-6 text-base">
+              View full portfolio
+              <Icon name="arrowRight" className="size-4" />
+            </Button>
+            <Button href="/quote" className="min-h-12 px-5 text-base">
+              Start your project
+            </Button>
+          </div>
+        </div>
+      )}
     </section>
   )
 }
