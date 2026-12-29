@@ -8,6 +8,77 @@ const PERIODS = [[0, 'Monthly'], [1, '1 year'], [2, '2 years'], [3, '3 years']]
 const rupees = (n) => (n ? `₹${n.toLocaleString('en-IN')}` : 'Free')
 const sum = (years, n) => years.slice(0, n).reduce((a, b) => a + b, 0)
 
+function ProviderLogo({ name }) {
+  if (name === 'Host.co.in') {
+    return (
+      <span className="inline-flex items-center" aria-label="host.co.in">
+        <svg viewBox="0 0 184 44" className="h-9 w-auto" role="img" aria-hidden="true" fill="none">
+          <text
+            x="0"
+            y="29"
+            fill="#ffffff"
+            fontFamily="var(--font-sans)"
+            fontWeight="800"
+            fontSize="31"
+            letterSpacing="-0.03em"
+          >
+            host.co.in
+          </text>
+          <path
+            d="M72 34.5 C86 43, 108 43, 121 34.5"
+            stroke="#ffc933"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+        </svg>
+      </span>
+    )
+  }
+
+  if (name === 'Hostinger') {
+    return (
+      <span className="inline-flex items-center gap-2.5" aria-label="Hostinger">
+        <svg viewBox="0 0 26 32" className="h-8 w-auto shrink-0" role="img" aria-hidden="true" fill="none">
+          <path d="M18 2L24 5V14.5L18 12.5V2Z" fill="#7c5cff" />
+          <path d="M2 18L8 20V30L2 27V18Z" fill="#7c5cff" />
+          <path d="M2 2L8 5V12.5L24 17.5V30L18 27V20L2 15V2Z" fill="#7c5cff" />
+        </svg>
+        <span className="font-display text-[clamp(26px,2.2vw,32px)] leading-none font-extrabold tracking-[-.02em] text-text">
+          Hostinger<sup className="ml-0.5 text-[11px] font-bold opacity-70">®</sup>
+        </span>
+      </span>
+    )
+  }
+
+  if (name === 'AWS Lightsail') {
+    return (
+      <span className="inline-flex items-center gap-2.5" aria-label="AWS Lightsail">
+        <svg viewBox="0 0 78 40" className="h-9 w-auto shrink-0" role="img" aria-hidden="true" fill="none">
+          <text
+            x="2"
+            y="24"
+            fill="currentColor"
+            fontFamily="var(--font-sans)"
+            fontWeight="800"
+            fontSize="30"
+            letterSpacing="-0.04em"
+          >
+            aws
+          </text>
+          <path d="M4 29.5 C22 38.5, 50 38.5, 68 29.5" stroke="#FF9900" strokeWidth="3.2" strokeLinecap="round" />
+          <path d="M63 26.8 L70.5 28.2 L67.2 34.5" stroke="#FF9900" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <span className="h-6 w-px bg-line" aria-hidden="true" />
+        <span className="font-display text-[clamp(22px,1.9vw,26px)] leading-none font-bold text-text">
+          Lightsail
+        </span>
+      </span>
+    )
+  }
+
+  return <span>{name}</span>
+}
+
 // Host.co.in plans. `years` is what each of the first three years costs.
 const PLANS = [
   { id: 'SM-V1', monthly: 449, years: [0, 5388, 5388], specs: ['2 vCPU, 4th Gen AMD EPYC', '4 GB DDR5', '75 GB NVMe', '1 TB a month, 1 Gbps'] },
@@ -40,9 +111,23 @@ function Host({ name, plan, period, monthly, years, note, specs, ours, children 
   const line = ours ? 'border-white/30' : 'border-line'
   const quiet = ours ? '' : 'text-muted'
 
+  const hasFreeYear = years[0] === 0
+
   return (
     <li className={`flex flex-col px-[clamp(20px,2.4vw,36px)] py-[clamp(26px,2.6vw,40px)] ${ours ? 'rounded-lg bg-action text-white' : 'max-lg:border-b max-lg:border-line lg:border-y lg:border-r lg:border-line lg:last:rounded-r-lg'}`}>
-      <h3 className="text-[clamp(28px,2.4vw,35px)]">{name}</h3>
+      <div className="flex min-h-10 flex-wrap items-center justify-between gap-2">
+        <h3 className="flex items-center">
+          <ProviderLogo name={name} />
+        </h3>
+        {ours && (
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#ffe066] to-[#ffc21a] px-3.5 py-1 text-[13px] font-extrabold tracking-[.01em] text-[#081a3a] shadow-[0_4px_14px_rgba(255,201,51,0.38)] ring-1 ring-white/40">
+            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 fill-current" aria-hidden="true">
+              <path d="M8 1.2l1.95 4.08 4.5.62-3.27 3.15.8 4.48L8 11.38l-3.98 2.15.8-4.48L1.55 5.9l4.5-.62L8 1.2z" />
+            </svg>
+            {hasFreeYear ? 'Year 1 FREE' : 'Recommended'}
+          </span>
+        )}
+      </div>
       <p className={`mt-1.5 text-[17px] ${quiet}`}>{plan}</p>
       <p className="mt-4 flex flex-wrap items-end gap-x-3 font-display leading-[.86] font-extrabold tracking-[-.03em] lg:h-[118px] lg:flex-nowrap">
         {freeStart ? (
@@ -61,9 +146,25 @@ function Host({ name, plan, period, monthly, years, note, specs, ours, children 
 
       <dl className="mt-5 grid grid-cols-3 gap-1.5">
         {years.map((cost, i) => (
-          <div key={i} className={`rounded-md border px-2.5 py-2 leading-tight ${cost ? line : 'border-[#ffc933] bg-[#ffc933] text-[#081a3a]'}`}>
-            <dt className={`text-[15px] ${cost ? quiet : 'font-semibold'}`}>Year {i + 1}</dt>
-            <dd className="text-[19px] font-bold">{rupees(cost)}</dd>
+          <div
+            key={i}
+            className={`rounded-md border px-2.5 py-2 leading-tight ${
+              cost
+                ? line
+                : 'border-[#ffe57f] bg-gradient-to-br from-[#ffe066] to-[#ffb800] text-[#081a3a] shadow-[0_6px_18px_rgba(255,201,51,0.32)]'
+            }`}
+          >
+            <dt className={`text-[14px] ${cost ? quiet : 'font-bold uppercase tracking-[.03em] text-[#081a3a]/80'}`}>Year {i + 1}</dt>
+            <dd className={`text-[19px] font-extrabold ${cost ? '' : 'flex items-baseline gap-1'}`}>
+              {cost ? (
+                rupees(cost)
+              ) : (
+                <>
+                  <span>Free</span>
+                  <span className="text-[12px] font-bold opacity-75">₹0</span>
+                </>
+              )}
+            </dd>
           </div>
         ))}
       </dl>
@@ -93,7 +194,9 @@ export default function HostingComparison() {
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
         <div>
           <h2 className="section-title max-w-[14ch]">What store hosting costs</h2>
-          <p className="mt-5 max-w-[46ch] text-[19px] leading-normal text-muted">For an online store with up to 10,000 products. We recommend Host.co.in.</p>
+          <p className="mt-5 max-w-[54ch] text-[19px] leading-normal text-muted">
+            Every online store needs a fast server to stay online. Compare what you’ll actually pay over 1 to 3 years — with your first year free on our recommended plan.
+          </p>
         </div>
         <div role="group" aria-label="Show the price" className="flex flex-wrap gap-2">
           {PERIODS.map(([y, label]) => (
@@ -163,8 +266,9 @@ export default function HostingComparison() {
         {OTHERS.map((o) => <Host key={o.name} period={period} {...o} />)}
       </ul>
 
-      <p className="mt-6 max-w-[78ch] text-[16px] leading-relaxed text-muted">
-        We’re an official partner of Host.co.in. Other companies’ prices are approximate and may change, and taxes may be added. Setup and support may cost extra. How fast your store runs also depends on your visitors and picture sizes.
+      <p className="mt-6 max-w-[82ch] border-t border-line pt-4 text-[14px] leading-relaxed text-muted">
+        <strong className="font-semibold text-text/85">Notice:</strong>{' '}
+        DMS (DMSG Private Limited) is an official partner of Host.co.in. Prices are indicative, exclude applicable taxes (GST), and may change with provider updates or exchange rates. Store speed depends on traffic and media sizes; setup and support may be billed separately.
       </p>
     </section>
   )
