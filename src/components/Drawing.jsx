@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { WhatsAppIcon } from './Icons.jsx'
 import { getProjectBySlug } from '../data/projects.js'
+import ecomWeb from '../assets/work/ecom-web.webp'
+import labmProduct from '../assets/work/labm-product.webp'
 
 // Drawn screens stay light on a coloured ground in both themes, like a photo of the real thing.
 const card = 'rounded-[22px] bg-white text-[#081a3a] shadow-[0_22px_44px_rgba(8,26,58,.28)]'
@@ -103,27 +105,42 @@ function Bill() {
   )
 }
 
-function Basket() {
+function StorePreview() {
   return (
-    <div className={`${card} w-full max-w-[400px] p-6 sm:p-7`}>
-      <p className="text-xl font-bold">Your basket</p>
-      <ul className="mt-3 text-[18px]">
-        {[['Cotton saree', '₹1,850', '#b3264a'], ['Kasavu mundu', '₹990', '#e9d9a6']].map(([name, cost, colour]) => (
-          <li key={name} className="flex items-center gap-4 border-t border-[#081a3a]/12 py-3.5 first:border-0">
-            <svg viewBox="0 0 56 56" aria-hidden="true" className="size-14 shrink-0 rounded-xl" style={{ backgroundColor: colour }}><path d="M0 40h56v5H0zM0 48h56v2H0z" fill="#d9a321" /><path d="M14 0v56M28 0v56M42 0v56" stroke="#fff" strokeOpacity=".18" strokeWidth="6" /></svg>
-            <span className="flex-1 font-bold">{name}</span><span>{cost}</span>
-          </li>
-        ))}
-      </ul>
-      <p className="flex items-baseline justify-between border-t border-[#081a3a]/12 pt-4 text-lg"><span>Total</span><b className="font-display text-[40px] leading-none font-extrabold">₹2,840</b></p>
-      <p className="mt-5 rounded-full bg-[#1d66cf] py-3.5 text-center text-lg font-bold text-white">Pay with UPI</p>
+    <div className="relative mx-auto w-full max-w-[540px] pr-6 pb-2 sm:pr-10">
+      {/* Desktop online store window */}
+      <div className="overflow-hidden rounded-[14px] border border-[#081a3a]/15 bg-[#e6ecf2] shadow-[0_22px_48px_rgba(8,26,58,.32)]">
+        <div className="flex h-6 items-center gap-1.5 px-3">
+          <i className="size-2 rounded-full bg-[#9fb0bf]" />
+          <i className="size-2 rounded-full bg-[#9fb0bf]" />
+          <i className="size-2 rounded-full bg-[#9fb0bf]" />
+        </div>
+        <img
+          src={ecomWeb}
+          alt="Online store desktop storefront"
+          width="1280"
+          height="700"
+          loading="lazy"
+          className="block aspect-[16/10] w-full object-cover object-left-top"
+        />
+      </div>
+
+      {/* Overlapping mobile store product screen (from labm.in, logo-free) */}
+      <img
+        src={labmProduct}
+        alt="Mobile online store product and cart screen"
+        width="540"
+        height="1120"
+        loading="lazy"
+        className="absolute right-0 -bottom-2 w-[31%] max-w-[148px] rounded-[18px] border-[4px] border-[#081a3a] bg-[#081a3a] shadow-[0_20px_40px_rgba(8,26,58,.48)]"
+      />
     </div>
   )
 }
 
 const NAVY = '#081a3a'
 const drawings = {
-  ecommerce: { ground: '#f3b7c6', art: Basket, label: 'Example of a basket in an online store' },
+  ecommerce: { ground: '#c4dcff', art: StorePreview, label: 'Online store on desktop and mobile' },
   'group-shopping': { ground: '#ffc933', art: GroupDeal, label: 'Example of a group deal you can join' },
   'multi-shop': { ground: '#a9d6ee', art: Shops, label: 'Example of a list of shops near a customer' },
   'delivery-app': { ground: '#8fd0a6', art: Delivery, label: 'Example of a delivery on a map', fills: true },

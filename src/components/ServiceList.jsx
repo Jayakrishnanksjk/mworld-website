@@ -122,7 +122,7 @@ export default function ServiceList({ title }) {
           >
             <div
               style={{ backgroundColor: groundOf(active).ground }}
-              className="relative grid h-[250px] items-center justify-items-center overflow-clip p-6 transition-colors duration-500 sm:h-[320px] sm:p-8"
+              className="relative grid h-[270px] items-center justify-items-center overflow-clip p-5 transition-colors duration-500 sm:h-[350px] sm:p-7"
             >
               <Preview key={active.slug} solution={active} />
             </div>
