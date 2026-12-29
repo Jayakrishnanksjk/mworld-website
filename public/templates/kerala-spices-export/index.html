@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cardamom Hills — Idukki Spices D2C &amp; Export | 1000X Template</title>
+  <style>
+    :root { --bg: #0c2217; --surface: #133122; --ochre: #e59024; --cream: #f4f1ea; --muted: #a4bfb0; --line: rgba(255,255,255,.12); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--cream); font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif; line-height: 1.55; }
+    .wrap { width: min(1140px, 100% - 40px); margin: 0 auto; }
+    header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .brand { font-size: 20px; font-weight: 900; letter-spacing: .06em; color: #fff; text-decoration: none; }
+    .brand span { color: var(--ochre); }
+    .toggle { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px; gap: 4px; }
+    .toggle button { padding: 8px 16px; border-radius: 999px; border: none; background: transparent; color: var(--muted); font-weight: 800; font-size: 13px; cursor: pointer; }
+    .toggle button.active { background: var(--ochre); color: #1d1002; }
+    .hero { padding: 60px 0 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+    h1 { font-size: clamp(38px, 5.2vw, 66px); line-height: .96; letter-spacing: -.03em; font-weight: 800; max-width: 14ch; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 18px; padding-bottom: 72px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .btn { margin-top: 16px; display: inline-flex; justify-content: center; width: 100%; padding: 11px; border-radius: 12px; background: var(--ochre); color: #1d1002; font-weight: 800; font-size: 13px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap nav"><a href="#" class="brand">CARDAMOM<span>HILLS</span></a><div class="toggle" id="mode"><button class="active" data-m="d2c">Retail Packs (D2C)</button><button data-m="b2b">Bulk Export (B2B)</button></div></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <span style="font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ochre);">● GI-Tagged Idukki &amp; Wayanad Spices · Spices Board Certified</span>
+        <h1 style="margin-top:12px;">Single-estate Kerala spices, farm to port.</h1>
+      </div>
+      <p style="max-width:40ch;color:var(--muted);font-size:16px;">Switch between retail packs and wholesale export container pricing with lab-tested oil percentages and global shipping.</p>
+    </section>
+    <div class="grid" id="spiceGrid"></div>
+  </main>
+  <script>
+    const spices = [
+      { n: 'Alleppey Green Cardamom (8mm+)', origin: 'Idukki · Bold Grade', d2c: '₹690 / 250g', b2b: '₹2,180 / kg (Min 50kg)' },
+      { n: 'Tellicherry Garbled Black Pepper', origin: 'Wayanad · TGSEB', d2c: '₹340 / 250g', b2b: '₹690 / kg (Min 100kg)' },
+      { n: 'Whole Mace & Nutmeg', origin: 'Kalady · Sun-Dried', d2c: '₹420 / 200g', b2b: '₹1,450 / kg (Min 50kg)' },
+      { n: 'High-Curcumin Alleppey Turmeric', origin: '5.5%+ Curcumin', d2c: '₹195 / 500g', b2b: '₹245 / kg (Min 100kg)' },
+    ]
+    let mode = 'd2c'
+    const render = () => {
+      const g = document.getElementById('spiceGrid')
+      g.innerHTML = ''
+      spices.forEach(s => {
+        const wa = 'https://wa.me/919526151000?text=' + encodeURIComponent(`Hi 1000X, I like the Cardamom Hills spice template (${mode.toUpperCase()}: ${s.n}).`)
+        g.innerHTML += `<div class="card"><div><small style="color:var(--ochre);font-weight:800;font-size:11px;text-transform:uppercase;">${s.origin}</small><h3 style="margin-top:6px;font-size:20px;">${s.n}</h3></div><div><div style="margin-top:18px;font-size:22px;font-weight:900;color:#fff;">${s[mode]}</div><a href="${wa}" target="_blank" rel="noopener" class="btn">${mode==='d2c'?'Order Pack →':'Request Export Quote →'}</a></div></div>`
+      })
+    }
+    document.querySelectorAll('#mode button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#mode button').forEach(x => x.classList.remove('active'))
+      b.classList.add('active'); mode = b.dataset.m; render()
+    }))
+    render()
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thari Looms — Kerala Kasavu &amp; Handloom Boutique | 1000X Template</title>
+  <style>
+    :root { --bg: #faf6ee; --surface: #ffffff; --ink: #2c1e16; --zari: #b8861e; --red: #991b1b; --muted: #6c5a4e; --line: #e9decb; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif; line-height: 1.5; padding-bottom: 84px; }
+    .wrap { width: min(1140px, 100% - 40px); margin: 0 auto; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(250,246,238,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .brand { font-size: 21px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+    .brand span { color: var(--zari); }
+    .hero { padding: 56px 0 42px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+    h1 { font-size: clamp(38px, 5.2vw, 66px); line-height: .96; letter-spacing: -.03em; font-weight: 800; max-width: 14ch; }
+    .grid { margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+    .swatch { height: 130px; display: flex; align-items: flex-end; padding: 14px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .body { padding: 18px; }
+    .btn { padding: 9px 16px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; font-size: 13px; border: none; cursor: pointer; text-decoration: none; }
+    .btn:hover { background: var(--red); }
+    .bar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--ink); color: #fff; border-radius: 999px; padding: 10px 14px 10px 22px; display: flex; align-items: center; gap: 18px; box-shadow: 0 18px 44px rgba(44,30,22,.35); font-weight: 700; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap nav"><a href="#" class="brand">THARI<span>.</span>LOOMS</a><span style="font-size:13px;font-weight:700;color:var(--zari);">Balaramapuram · Kuthampully · Worldwide Shipping</span></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <span style="font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red);">● Handwoven Kerala Kasavu &amp; Bridal Silks</span>
+        <h1 style="margin-top:12px;">Woven by master artisans in gold zari.</h1>
+      </div>
+      <p style="max-width:40ch;color:var(--muted);font-size:16px;">Direct-from-weaver Balaramapuram Kasavu sarees, Kanchipuram bridal silks, and custom-dyed Onam family sets.</p>
+    </section>
+    <div class="grid" id="grid"></div>
+  </main>
+  <div class="bar"><span id="bTxt">Tap + Add to test boutique bag</span><a id="bCta" href="/quote?topic=E-commerce%20store" target="_top" class="btn" style="background:var(--zari);color:#1f1303;">Launch Boutique →</a></div>
+  <script>
+    const items = [
+      { n: 'Pure Tissue Kasavu Saree', t: 'Balaramapuram · 2" Zari', p: 4850, bg: 'linear-gradient(135deg,#f6ebd4,#d9b45a)', c: '#3a2605' },
+      { n: 'Temple Border Bridal Silk', t: 'Kanchipuram · Pure Mulberry', p: 16900, bg: 'linear-gradient(135deg,#7f1d1d,#d4a338)', c: '#fff' },
+      { n: 'Hand-Painted Mural Set Mundu', t: 'Kerala Cotton · Custom Art', p: 3290, bg: 'linear-gradient(135deg,#f3ecdc,#b8861e)', c: '#2c1e16' },
+      { n: 'Emerald Zari Wedding Mundu', t: 'Double Dhoti · Pure Cotton', p: 2450, bg: 'linear-gradient(135deg,#14532d,#ca8a04)', c: '#fff' },
+    ]
+    let count = 0, total = 0
+    const g = document.getElementById('grid')
+    items.forEach(i => {
+      const el = document.createElement('div')
+      el.className = 'card'
+      el.innerHTML = `<div class="swatch" style="background:${i.bg};color:${i.c}">${i.t}</div><div class="body"><h3 style="font-size:18px;">${i.n}</h3><div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:20px;color:var(--red)">₹${i.p.toLocaleString('en-IN')}</strong><button class="btn">+ Add</button></div></div>`
+      el.querySelector('button').addEventListener('click', () => {
+        count++; total += i.p
+        document.getElementById('bTxt').textContent = `${count} piece${count>1?'s':''} · ₹${total.toLocaleString('en-IN')}`
+        const l = document.getElementById('bCta')
+        l.textContent = 'Order on WhatsApp →'; l.target = '_blank'
+        l.href = 'https://wa.me/919526151000?text=' + encodeURIComponent(`Hi 1000X, I tested the Thari Looms boutique e-commerce template (${count} items · ₹${total}).`)
+      })
+      g.appendChild(el)
+    })
+  </script>
+</body>
+</html>

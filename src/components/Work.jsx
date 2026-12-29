@@ -299,8 +299,8 @@ export default function Work({ showAll = false }) {
               View full portfolio
               <Icon name="arrowRight" className="size-4" />
             </Button>
-            <Button href="/quote" className="min-h-12 px-5 text-base">
-              Start your project
+            <Button href="/work#templates" className="min-h-12 px-5 text-base">
+              Try live templates
             </Button>
           </div>
         </div>

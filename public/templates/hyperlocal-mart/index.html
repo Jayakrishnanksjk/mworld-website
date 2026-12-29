@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FreshMart Express — Quick-Commerce &amp; Family Deals | 1000X Template</title>
+  <style>
+    :root { --bg: #0b1117; --surface: #131c26; --ink: #f1f6fb; --lime: #84cc16; --cyan: #22d3ee; --muted: #93a7be; --line: rgba(255,255,255,.11); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif; line-height: 1.5; padding-bottom: 90px; }
+    .wrap { width: min(1180px, 100% - 40px); margin: 0 auto; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(11,17,23,.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 16px; }
+    .brand { font-size: 21px; font-weight: 900; letter-spacing: -.02em; color: #fff; text-decoration: none; }
+    .brand span { color: var(--lime); }
+    .eta { font-size: 12px; font-weight: 800; color: var(--lime); background: rgba(132,204,22,.14); border: 1px solid rgba(132,204,22,.3); padding: 6px 12px; border-radius: 999px; }
+    .hero { margin-top: 24px; border-radius: 26px; background: radial-gradient(circle at 85% 20%, rgba(132,204,22,.26), transparent 55%), linear-gradient(135deg, #132233, #0e1620); border: 1px solid var(--line); padding: 38px 40px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 28px; align-items: center; }
+    h1 { font-size: clamp(32px, 4.4vw, 54px); line-height: 1; letter-spacing: -.03em; font-weight: 900; margin-top: 12px; }
+    .deal-card { background: rgba(255,255,255,.05); border: 1px solid rgba(132,204,22,.35); border-radius: 20px; padding: 22px; }
+    .progress { height: 8px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; margin-top: 10px; }
+    .progress i { display: block; height: 100%; width: 82%; background: linear-gradient(90deg, var(--cyan), var(--lime)); }
+    .grid { margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; }
+    .badge { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: rgba(34,211,238,.16); color: var(--cyan); }
+    .btn { padding: 9px 16px; border-radius: 10px; background: var(--lime); color: #0f1b05; font-weight: 900; font-size: 13px; border: none; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    .bar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(760px, 100% - 32px); background: #172330; border: 1px solid rgba(132,204,22,.4); border-radius: 18px; padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 20px 50px rgba(0,0,0,.55); }
+    @media (max-width: 780px) { .hero { grid-template-columns: 1fr; padding: 24px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="brand">Fresh<span>Mart</span> Express</a>
+      <span class="eta">⚡ 20-Min Delivery · Multi-Branch Live</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <span style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);">● Web E-Commerce + Group Combo Deals</span>
+        <h1>Supermarket speed. Wholesale combo prices.</h1>
+        <p style="margin-top:12px;color:var(--muted);font-size:16px;">Built for modern supermarkets &amp; multi-branch chains — instant delivery, flash group packs, and automated UPI &amp; billing sync.</p>
+      </div>
+      <div class="deal-card">
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">
+          <span style="color:var(--lime);">FLASH FAMILY COMBO</span>
+          <span style="color:var(--cyan);">Ends 01:42:10</span>
+        </div>
+        <h2 style="margin-top:8px;font-size:22px;">Monthly Essential Pack (12 kg)</h2>
+        <div style="margin-top:6px;display:flex;align-items:baseline;gap:10px;">
+          <strong style="font-size:30px;color:var(--lime);">₹899</strong>
+          <s style="color:var(--muted);font-size:14px;">₹1,420</s>
+          <span class="badge">37% OFF</span>
+        </div>
+        <div class="progress"><i></i></div>
+        <p style="margin-top:8px;font-size:12px;color:var(--muted);">41 of 50 families joined · Delivering tomorrow morning</p>
+      </div>
+    </section>
+
+    <h2 style="margin-top:34px;font-size:24px;">Popular Supermarket Combos</h2>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <div class="bar">
+    <div>
+      <strong id="bTitle" style="font-size:15px;">Add combos to test Quick-Commerce checkout</strong>
+      <div style="font-size:12px;color:var(--muted);">Includes Multi-Branch routing, Delivery Partner App &amp; Tally sync</div>
+    </div>
+    <a id="bLink" href="/quote?topic=E-commerce%20store" target="_top" class="btn">Launch this store →</a>
+  </div>
+
+  <script>
+    const items = [
+      { id: 1, tag: 'Best Seller', name: 'Breakfast Family Combo', desc: 'Puttu podi 1kg + Kadala 1kg + Coconut oil 1L', price: 349, mrp: 440 },
+      { id: 2, tag: '20-Min Express', name: 'Fresh Veggie Basket (5 kg)', desc: 'Tomato, Onion, Potato, Carrot, Beans & Curry leaves', price: 245, mrp: 310 },
+      { id: 3, tag: 'Bulk Save', name: 'Basmati & Spice Celebration Pack', desc: 'Premium Basmati 5kg + Cardamom + Cashews 250g', price: 799, mrp: 1090 },
+      { id: 4, tag: 'Daily Need', name: 'Home Care Value Bundle', desc: 'Floor cleaner + Dishwash gel + Liquid detergent 2L', price: 429, mrp: 580 },
+    ]
+    const bag = {}
+    const render = () => {
+      const g = document.getElementById('grid')
+      g.innerHTML = ''
+      items.forEach(it => {
+        const q = bag[it.id] || 0
+        const el = document.createElement('div')
+        el.className = 'card'
+        el.innerHTML = `
+          <div>
+            <div class="card-top"><span class="badge">${it.tag}</span><s style="color:var(--muted);font-size:13px;">₹${it.mrp}</s></div>
+            <h3 style="margin-top:10px;font-size:18px;">${it.name}</h3>
+            <p style="margin-top:6px;font-size:13px;color:var(--muted);">${it.desc}</p>
+          </div>
+          <div style="margin-top:18px;display:flex;align-items:center;justify-content:space-between;">
+            <strong style="font-size:22px;color:var(--lime);">₹${it.price}</strong>
+            <button class="btn">${q ? `Added (${q}) +` : '+ Add'}</button>
+          </div>`
+        el.querySelector('button').addEventListener('click', () => {
+          bag[it.id] = (bag[it.id] || 0) + 1
+          const total = Object.entries(bag).reduce((s, [id, n]) => s + items.find(x => x.id === Number(id)).price * n, 0)
+          const count = Object.values(bag).reduce((a, b) => a + b, 0)
+          document.getElementById('bTitle').textContent = `${count} combo${count > 1 ? 's' : ''} in bag · ₹${total}`
+          const l = document.getElementById('bLink')
+          l.textContent = 'Order on WhatsApp →'
+          l.target = '_blank'
+          l.href = 'https://wa.me/919526151000?text=' + encodeURIComponent(`Hi 1000X, I tested the FreshMart Express Supermarket template (${count} combos · ₹${total}).`)
+          render()
+        })
+        g.appendChild(el)
+      })
+    }
+    render()
+  </script>
+</body>
+</html>

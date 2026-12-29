@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sadhya Royal Events — Kerala Wedding Catering &amp; Decor | 1000X Template</title>
+  <style>
+    :root { --bg: #0f331d; --surface: #164428; --gold: #f5b935; --cream: #fcf8ef; --muted: #b8d3c1; --line: rgba(245,185,53,.24); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--cream); font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif; line-height: 1.55; }
+    .wrap { width: min(1140px, 100% - 40px); margin: 0 auto; }
+    header { border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .brand { font-size: 20px; font-weight: 900; letter-spacing: .08em; color: var(--gold); text-decoration: none; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; background: var(--gold); color: #1f1402; font-weight: 900; font-size: 14px; text-decoration: none; border: none; cursor: pointer; }
+    .hero { padding: 64px 0; display: grid; grid-template-columns: 1.05fr .95fr; gap: 38px; align-items: center; }
+    h1 { font-size: clamp(38px, 5.2vw, 64px); line-height: .96; letter-spacing: -.03em; font-weight: 900; margin-top: 12px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 28px; }
+    .menus { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
+    .m-btn { padding: 10px 8px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--cream); font-weight: 700; font-size: 12px; cursor: pointer; }
+    .m-btn.active { background: var(--gold); color: #1f1402; border-color: var(--gold); }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header><div class="wrap nav"><a href="#" class="brand">SADHYA ROYAL</a><a href="#plan" class="btn">Check Wedding Date</a></div></header>
+  <section class="wrap hero">
+    <div>
+      <span style="font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);">● Authentic 28-Item Sadhya · Malabar Biriyani · Stage Decor</span>
+      <h1>Unforgettable Kerala weddings, served with grace.</h1>
+      <p style="margin-top:16px;color:var(--muted);font-size:17px;max-width:46ch;">From grand 28-item banana-leaf Sadhya and live appam counters to floral mandapam decor across Kochi, Thrissur, and Trivandrum.</p>
+    </div>
+    <div id="plan" class="panel">
+      <strong style="font-size:19px;">Instant Wedding Catering Estimator</strong>
+      <div class="menus" id="menuBtns">
+        <button class="m-btn active" data-rate="380" data-name="28-Item Royal Sadhya">Royal Sadhya<br>₹380</button>
+        <button class="m-btn" data-rate="520" data-name="Malabar Non-Veg Feast">Malabar Feast<br>₹520</button>
+        <button class="m-btn" data-rate="690" data-name="Grand Live Buffet">Grand Buffet<br>₹690</button>
+      </div>
+      <label style="display:block;margin-top:14px;font-size:14px;font-weight:700;color:var(--muted);">Expected Guests: <strong id="gOut" style="color:var(--gold);">500 Guests</strong></label>
+      <input id="gSlide" type="range" min="100" max="2000" step="50" value="500" style="width:100%;margin-top:8px;accent-color:var(--gold);" />
+      <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
+        <div><small style="color:var(--muted);display:block;font-size:12px;">Estimated Package</small><strong id="totOut" style="font-size:30px;color:var(--gold);">₹1.90 Lakhs</strong></div>
+        <a id="waCat" href="#" target="_blank" rel="noopener" class="btn">Get Menu PDF →</a>
+      </div>
+    </div>
+  </section>
+  <script>
+    let rate = 380, mName = '28-Item Royal Sadhya', guests = 500
+    const sync = () => {
+      const lakhs = ((rate * guests) / 100000).toFixed(2)
+      document.getElementById('gOut').textContent = `${guests} Guests`
+      document.getElementById('totOut').textContent = `₹${lakhs} Lakhs`
+      document.getElementById('waCat').href = 'https://wa.me/919526151000?text=' + encodeURIComponent(`Hi 1000X, I like the Sadhya Royal Events template (${mName} for ${guests} guests).`)
+    }
+    document.querySelectorAll('#menuBtns .m-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#menuBtns .m-btn').forEach(x => x.classList.remove('active'))
+      b.classList.add('active'); rate = Number(b.dataset.rate); mName = b.dataset.name; sync()
+    }))
+    document.getElementById('gSlide').addEventListener('input', e => { guests = Number(e.target.value); sync() })
+    sync()
+  </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MedCare Kochi — Multi-Specialty Hospital | 1000X Template</title>
+  <style>
+    :root { --bg: #f4f8f9; --surface: #ffffff; --navy: #0b2239; --teal: #0e7c7b; --muted: #52677a; --line: #dce7ec; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--navy); font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif; line-height: 1.55; }
+    .wrap { width: min(1140px, 100% - 40px); margin: 0 auto; }
+    .emg { background: var(--navy); color: #fff; font-size: 13px; font-weight: 700; padding: 8px 0; text-align: center; }
+    header { background: #fff; border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .brand { font-size: 21px; font-weight: 900; color: var(--navy); text-decoration: none; }
+    .brand span { color: var(--teal); }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 10px; background: var(--teal); color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; border: none; cursor: pointer; }
+    .hero { padding: 56px 0; display: grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items: center; }
+    h1 { font-size: clamp(36px, 4.8vw, 58px); line-height: 1.02; letter-spacing: -.03em; font-weight: 900; margin-top: 12px; }
+    .box { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 26px; box-shadow: 0 18px 40px rgba(11,34,57,.06); }
+    .depts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 14px 0; }
+    .d-btn { padding: 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); font-weight: 700; font-size: 13px; cursor: pointer; text-align: left; }
+    .d-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="emg">24×7 Emergency &amp; Trauma Care: +91 484 200 1000 · NABH Accredited · International Patient Desk (GCC &amp; Maldives)</div>
+  <header><div class="wrap nav"><a href="#" class="brand">Med<span>Care</span> Kochi</a><a href="#opd" class="btn">Book OPD Token</a></div></header>
+  <section class="wrap hero">
+    <div>
+      <span style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);">● 350-Bed Quaternary Care · Ernakulam</span>
+      <h1>World-class specialists. Compassionate Kerala care.</h1>
+      <p style="margin-top:14px;color:var(--muted);font-size:17px;max-width:46ch;">Cardiology, Robotic Orthopaedics, Mother &amp; Child Care, and dedicated international medical tourism concierge — book OPD slots online in 30 seconds.</p>
+      <div style="margin-top:22px;display:flex;gap:20px;font-size:14px;font-weight:700;"><span>✓ 120+ Senior Doctors</span><span>✓ Cashless Insurance &amp; Medisep</span></div>
+    </div>
+    <div id="opd" class="box">
+      <strong style="font-size:18px;">Quick OPD Appointment Finder</strong>
+      <div class="depts" id="deptList">
+        <button class="d-btn active" data-doc="Dr. Arun Menon · Senior Cardiologist" data-time="Mon–Sat · 9:30 AM – 1:30 PM">Cardiology</button>
+        <button class="d-btn" data-doc="Dr. Meera Nair · Joint Replacement" data-time="Mon–Sat · 10:00 AM – 4:00 PM">Orthopaedics</button>
+        <button class="d-btn" data-doc="Dr. Joseph Kurian · Paediatrics" data-time="Daily · 9:00 AM – 6:00 PM">Paediatrics</button>
+        <button class="d-btn" data-doc="International Desk · Visa &amp; Care" data-time="24×7 Arabic &amp; English Support">Medical Tourism</button>
+      </div>
+      <div style="background:var(--bg);border-radius:14px;padding:14px;margin-bottom:16px;">
+        <strong id="docName" style="display:block;font-size:15px;">Dr. Arun Menon · Senior Cardiologist</strong>
+        <small id="docTime" style="color:var(--muted);font-weight:600;">Mon–Sat · 9:30 AM – 1:30 PM</small>
+      </div>
+      <a id="waOpd" href="#" target="_blank" rel="noopener" class="btn" style="width:100%;justify-content:center;padding:14px;">Book Token on WhatsApp →</a>
+    </div>
+  </section>
+  <script>
+    const set = (doc, time) => {
+      document.getElementById('docName').textContent = doc
+      document.getElementById('docTime').textContent = time
+      document.getElementById('waOpd').href = 'https://wa.me/919526151000?text=' + encodeURIComponent(`Hi 1000X, I like the MedCare Kochi hospital template (${doc}).`)
+    }
+    document.querySelectorAll('#deptList .d-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#deptList .d-btn').forEach(x => x.classList.remove('active'))
+      b.classList.add('active'); set(b.dataset.doc, b.dataset.time)
+    }))
+    set('Dr. Arun Menon · Senior Cardiologist', 'Mon–Sat · 9:30 AM – 1:30 PM')
+  </script>
+</body>
+</html>
