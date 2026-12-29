@@ -28,6 +28,7 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'))
 const TemplatesPage = lazy(() => import('./pages/TemplatesPage.jsx'))
 const BookPage = lazy(() => import('./pages/BookPage.jsx'))
 const LegalPage = lazy(() => import('./pages/LegalPage.jsx'))
+const HostingComparison = lazy(() => import('./components/HostingComparison.jsx'))
 
 function HomePage() {
   usePageMeta('1000X: websites, apps and software for growing businesses', 'A studio in Kerala that plans, designs and builds websites, online stores, mobile apps and business software.')
@@ -57,11 +58,12 @@ function HomePage() {
 }
 
 function PricingPage() {
-  usePageMeta(`Websites from ${price} | 1000X`, `A business website from ${price} plus GST, ready in ${readyIn}, with hosting, a blog and support.`)
+  usePageMeta(`Websites from ${price} & E-Commerce Hosting Comparison | 1000X`, `A business website from ${price} plus GST, ready in ${readyIn}, plus transparent e-commerce server and storage pricing comparison.`)
   return (
     <>
       <h1 className="sr-only">Pricing</h1>
       <Price />
+      <HostingComparison />
       <Steps />
       <Questions />
       <Quote />

@@ -2,6 +2,7 @@ import NotFoundPage from './NotFoundPage.jsx'
 import Button from '../components/Button.jsx'
 import Drawing, { groundOf } from '../components/Drawing.jsx'
 import EcommerceShowcase from '../components/EcommerceShowcase.jsx'
+import HostingComparison from '../components/HostingComparison.jsx'
 import Found from '../components/Found.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
 import Questions from '../components/Questions.jsx'
@@ -28,7 +29,7 @@ const usualAsk = ['Ask about this', 'Ask us about this']
 // Sections that only make sense for one service.
 const more = {
   'website-development': <><Reasons /><Found /></>,
-  ecommerce: <EcommerceShowcase />,
+  ecommerce: <><EcommerceShowcase /><HostingComparison /></>,
 }
 
 export default function SolutionDetailPage({ slug }) {
