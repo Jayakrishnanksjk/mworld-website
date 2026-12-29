@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:zip": "vite build && powershell -NoProfile -Command \"$ProgressPreference = 'SilentlyContinue'; Compress-Archive -Path dist\\* -DestinationPath dist.zip -Force\"",
     "preview": "vite preview"
   },
   "dependencies": {

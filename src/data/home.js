@@ -1,7 +1,7 @@
 // The words on the home page.
 export const hero = {
-  // Each word is heavier than the one before it, like the logo.
-  title: 'Websites and apps that help your business grow',
+  // One entry for each line of the headline.
+  lines: ['Websites and apps', 'that help your', 'business grow'],
   text: 'We plan, design and build them for growing businesses, established companies and startups. You work with one studio from the first idea to launch day and after.',
 }
 

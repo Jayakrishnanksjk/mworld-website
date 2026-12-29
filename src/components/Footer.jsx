@@ -30,7 +30,7 @@ const policies = [
 function Column({ title, children, className = '' }) {
   return (
     <div className={className}>
-      <h2 className="font-display text-sm font-extrabold tracking-widest text-white/90 uppercase">{title}</h2>
+      <h2 className="font-sans text-[17px] leading-snug font-bold tracking-normal">{title}</h2>
       <ul className="mt-4 space-y-1">{children}</ul>
     </div>
   )
@@ -81,7 +81,7 @@ export default function Footer() {
         </Column>
 
         {/* 4. DMS Ecosystem */}
-        <Column title="DMS Ecosystem">
+        <Column title="From DMS">
           {ecosystem.map((l) => (
             <li key={l.href}>
               <a href={l.href} {...newTab} className={item}>{l.label}</a>
@@ -117,7 +117,6 @@ export default function Footer() {
         <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-5 pr-16 text-sm text-foot-muted sm:pr-44">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span>© {new Date().getFullYear()} {site.company}</span>
-            <span aria-hidden="true" className="text-white/25">·</span>
             <span>
               <strong className="font-bold text-white">1000X</strong>,{' '}
               <a

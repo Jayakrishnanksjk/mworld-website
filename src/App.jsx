@@ -1,6 +1,6 @@
 import { lazy, Suspense, useDeferredValue } from 'react'
+import OfferBar from './components/OfferBar.jsx'
 import Header from './components/Header.jsx'
-import ClientStrip from './components/ClientStrip.jsx'
 import Featured from './components/Featured.jsx'
 import Promises from './components/Promises.jsx'
 import ServiceList from './components/ServiceList.jsx'
@@ -39,8 +39,6 @@ function HomePage() {
       <Hero />
       {rest ? (
         <>
-          <div className="h-[clamp(40px,5vw,72px)]" />
-          <ClientStrip />
           <Situations />
           <ServiceList title="What we can build for you" />
           <Featured />
@@ -130,11 +128,18 @@ function Pages() {
   return <NotFoundPage />
 }
 
+/** The offer sits above the opening screen, on the home page only. */
+function HomeOffer() {
+  const { pathname } = useRouter()
+  return pathname === '/' ? <OfferBar /> : null
+}
+
 export default function App() {
   useSmoothScroll()
 
   return (
     <RouterProvider>
+      <HomeOffer />
       <Header />
       <main>
         <Suspense fallback={<div className="min-h-svh" />}>

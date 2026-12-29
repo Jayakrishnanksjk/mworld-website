@@ -13,9 +13,28 @@ export const links = [
   { label: 'Blog', href: '/blog' },
 ]
 
+/** True while the opening screen is behind the header. */
+function useOverHero(pathname) {
+  const [over, setOver] = useState(pathname === '/')
+
+  useEffect(() => {
+    const hero = document.getElementById('home')
+    if (!hero) {
+      setOver(false)
+      return
+    }
+    const observer = new IntersectionObserver(([entry]) => setOver(entry.isIntersecting), { rootMargin: '-76px 0px 0px 0px' })
+    observer.observe(hero)
+    return () => observer.disconnect()
+  }, [pathname])
+
+  return over
+}
+
 export default function Header() {
   const { pathname } = useRouter()
   const [open, setOpen] = useState(false)
+  const over = useOverHero(pathname) && !open
 
   useEffect(() => {
     if (!open) return
@@ -38,10 +57,10 @@ export default function Header() {
 
   return (
     <header
-      className="sticky top-0 z-20 border-b border-line bg-ink text-text"
+      className={`sticky top-0 z-20 border-b transition-colors duration-300 ${over ? 'border-white/20 bg-stage text-white' : 'border-line bg-ink text-text'}`}
     >
       <div className="wrap grid h-17 grid-cols-[1fr_auto] items-center gap-4 md:h-19 md:grid-cols-[1fr_auto_1fr]">
-        <Link href="/" onClick={close} aria-label="1000X home" className="justify-self-start rounded-md text-brand outline-current">
+        <Link href="/" onClick={close} aria-label="1000X home" className={`justify-self-start rounded-md outline-current transition-colors duration-300 ${over ? '' : 'text-brand'}`}>
           <Logo className="h-7 w-auto sm:h-8" />
         </Link>
 
@@ -51,7 +70,7 @@ export default function Header() {
               key={l.href}
               href={l.href}
               aria-current={current(l.href)}
-              className="px-3 py-2 text-[18px] font-bold whitespace-nowrap decoration-brand decoration-3 underline-offset-8 outline-current hover:underline aria-[current=page]:underline lg:px-4 lg:text-[19px]"
+              className={`px-3 py-2 text-[18px] font-bold whitespace-nowrap ${over ? 'decoration-current' : 'decoration-brand'} decoration-3 underline-offset-8 outline-current hover:underline aria-[current=page]:underline lg:px-4 lg:text-[19px]`}
             >
               {l.label}
             </Link>
@@ -63,7 +82,7 @@ export default function Header() {
             {site.phone}
           </a>
           <ThemeToggle />
-          <Button href="/quote" variant="primary" className="min-h-[46px] px-5.5 text-[17px] whitespace-nowrap max-md:hidden">
+          <Button href="/quote" variant={over ? 'invert' : 'primary'} className={`min-h-[46px] px-5.5 text-[17px] whitespace-nowrap max-md:hidden`}>
             Start a project
           </Button>
           <button

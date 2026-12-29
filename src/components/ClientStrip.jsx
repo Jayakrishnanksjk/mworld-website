@@ -117,9 +117,9 @@ export default function ClientStrip() {
   )
 
   return (
-    <nav ref={root} aria-label="Projects" className="bg-foot py-6 text-white lg:py-8">
-      <div className="wrap items-center gap-x-10 lg:flex">
-        <p className="shrink-0 text-[19px] leading-snug font-bold lg:max-w-[13ch]">From our portfolio</p>
+    <nav ref={root} aria-label="Projects" className="wrap pb-7 lg:pb-9">
+      <div className="items-center gap-x-10 border-t border-white/25 pt-6 lg:flex lg:pt-7">
+        <p className="shrink-0 text-[19px] leading-snug font-bold lg:max-w-[13ch]">Businesses we’ve designed for</p>
         <div className="mt-2 min-w-0 flex-1 overflow-clip [mask-image:linear-gradient(90deg,transparent,#000_7%,#000_93%,transparent)] motion-reduce:overflow-x-auto lg:mt-0">
           <div data-strip className="flex w-max will-change-transform">
             <Logos copy={false} />

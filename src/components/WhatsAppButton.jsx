@@ -14,9 +14,9 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener"
       aria-label={`Chat with 1000X on WhatsApp at ${site.whatsappShown}`}
-      className="fixed right-[clamp(16px,3vw,28px)] bottom-[clamp(16px,3vw,26px)] z-30 inline-flex items-center gap-2.5 rounded-full bg-linear-135 from-[#25d366] from-0% to-[#0f7f43] to-75% p-1.5 text-base font-bold text-white shadow-[0_14px_30px_-10px_rgba(6,60,32,.7),0_3px_10px_rgba(0,0,0,.25)] transition-transform duration-200 ease-soft hover:-translate-y-0.5 sm:pr-5"
+      className="fixed right-[clamp(16px,3vw,28px)] bottom-[clamp(16px,3vw,26px)] z-30 inline-flex items-center gap-2.5 rounded-lg bg-[#0f7f43] p-3.5 text-[17px] leading-none font-bold text-white shadow-[0_6px_20px_rgba(4,12,30,.3)] transition-colors hover:bg-[#0b6636] sm:px-4.5"
     >
-      <span className="grid size-11 place-items-center rounded-full bg-white/20 sm:size-9"><WhatsAppIcon className="size-6 sm:size-5" /></span>
+      <WhatsAppIcon className="size-7 sm:size-6" />
       <span className="hidden sm:inline">WhatsApp</span>
     </a>
   )

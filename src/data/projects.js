@@ -376,3 +376,9 @@ export const getProjectBySlug = (slug) => projects.find((p) => p.slug === slug)
 
 export const isConcept = (p) => p.made.includes('concept')
 export const liveProjects = projects.filter((p) => !isConcept(p))
+
+// Order of the opening hero banner showcase.
+export const headlines = ['VendEats', 'HTL Aircon', 'Nool', 'Grabzo']
+  .map((name) => projects.find((p) => p.name === name))
+  .filter((p) => p?.headline)
+  .map((project) => ({ ...project.headline, project }))

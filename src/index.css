@@ -98,26 +98,6 @@
   html[data-theme='dark'] & { color: #7db2ff; }
 }
 
-/* A headline word that grows to its own weight. The unseen copy keeps the
-   space it will need, so the lines around it never move. */
-@utility grow-word {
-  display: inline-grid;
-  justify-items: start;
-  font-weight: var(--w);
-  &::after {
-    content: attr(data-word) / '';
-    visibility: hidden;
-    height: 0;
-    overflow: hidden;
-    font-weight: var(--w);
-  }
-  /* Redrawing the letters is heavy work for a phone, so phones start with the finished line. */
-  @media (prefers-reduced-motion: no-preference) and (width >= 768px) {
-    animation: grow-word 1.3s 0.15s var(--ease-soft) backwards;
-  }
-}
-@keyframes grow-word { from { font-weight: 160; } }
-
 /* A picture that has just been chosen. */
 @utility appear {
   animation: appear 0.35s var(--ease-soft);

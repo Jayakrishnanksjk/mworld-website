@@ -7,15 +7,14 @@ import { readyIn } from '../data/offer.js'
 import { Link } from '../hooks/useRouter.jsx'
 
 const CATEGORIES = [
-  { id: 'All', label: 'All', icon: 'spark' },
-  { id: 'Supermarkets & E-Commerce', label: 'Supermarkets', icon: 'store' },
-  { id: 'Standard Business', label: 'Business', icon: 'screen' },
-  { id: 'Cinematic Luxury', label: 'Luxury', icon: 'brush' },
-  { id: 'Retail & F&B', label: 'Retail & F&B', icon: 'card' },
+  { id: 'All', label: 'All' },
+  { id: 'Supermarkets & E-Commerce', label: 'Supermarkets' },
+  { id: 'Standard Business', label: 'Business' },
+  { id: 'Cinematic Luxury', label: 'Luxury' },
+  { id: 'Retail & F&B', label: 'Retail & F&B' },
 ]
 
 const more = 'inline-flex min-h-11 items-center text-[18px] font-bold underline decoration-2 underline-offset-6 outline-white hover:decoration-4'
-const INCLUDED = ['Your logo, photos and colours', 'Set up for Google', 'WhatsApp and UPI ready']
 
 /** The second way to work with us: a ready template, finished live with a developer. */
 export function LiveBuild() {
@@ -71,11 +70,7 @@ export function LiveBuild() {
           <p className="mt-5 max-w-[46ch] text-[20px] leading-normal">
             Besides custom websites, we also build from ready templates. Pick one, book a slot and we finish it together, live. Ready in {readyIn}.
           </p>
-          <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[17px] font-bold">
-            {INCLUDED.map((item) => (
-              <li key={item} className="flex items-center gap-2"><Icon name="check" className="size-4.5" />{item}</li>
-            ))}
-          </ul>
+          <p className="mt-4 max-w-[46ch] text-[20px] leading-normal">Your logo, photos and colours go in, it’s set up for Google, and WhatsApp and UPI are ready to use.</p>
           <Button href="/book" variant="invert" className="mt-8 min-h-[58px] border-white! bg-white! px-8 text-[#154fa6]! outline-white hover:bg-[#dbe9fd]!">
             Book your slot
           </Button>
@@ -88,7 +83,7 @@ export function LiveBuild() {
               alt=""
               width="1280"
               height="800"
-              className={`absolute h-auto w-[86%] rounded-[14px] shadow-[0_24px_60px_rgba(4,12,30,.45)] ${['top-[6%] left-[34%]', 'top-[32%] left-[18%]', 'top-[58%] left-[2%]'][i]}`}
+              className={`absolute h-auto w-[86%] rounded-md shadow-[0_10px_30px_rgba(4,12,30,.35)] ${['top-[6%] left-[34%]', 'top-[32%] left-[18%]', 'top-[58%] left-[2%]'][i]}`}
             />
           ))}
         </div>
@@ -99,7 +94,7 @@ export function LiveBuild() {
         <ol className="mt-7 grid gap-x-12 gap-y-10 md:grid-cols-3">
           {steps.map((s, i) => (
             <li key={s.title} className="flex flex-col">
-              <span aria-hidden="true" className="font-display text-[56px] leading-none font-extrabold text-[#ffc933]">{i + 1}</span>
+              <span aria-hidden="true" className="font-display text-[56px] leading-none " style={{ fontWeight: 260 + i * 370 }}>{i + 1}</span>
               <h4 className="mt-3 font-display text-[28px] leading-tight font-extrabold">{s.title}</h4>
               <p className="mt-2 mb-5 text-[18px] leading-normal">{s.text}</p>
               <div className="mt-auto">{s.extra}</div>
@@ -119,26 +114,14 @@ export function LiveBuild() {
  */
 function TemplateCard({ template: t, onPreview }) {
   return (
-    <li className="group flex flex-col overflow-hidden rounded-[22px] border border-line bg-ink transition-[border-color,box-shadow] duration-300 hover:border-brand/60 hover:shadow-[0_24px_56px_rgba(4,12,30,.18)]">
-      <div className="px-4 pt-4" style={{ background: `color-mix(in srgb, ${t.accent} 26%, var(--color-surface))` }}>
+    <li className="group flex flex-col overflow-hidden ">
+      <div className="rounded-lg px-5 pt-5" style={{ background: `color-mix(in srgb, ${t.accent} 26%, var(--color-surface))` }}>
         <button
           type="button"
           onClick={() => onPreview(t, 'desktop')}
           aria-label={`Open live interactive preview of ${t.name}`}
-          className="block w-full overflow-hidden rounded-[10px] bg-ink text-left shadow-[0_14px_30px_-8px_rgba(4,12,30,.45)] transition-transform duration-500 ease-soft group-hover:-translate-y-1"
+          className="block w-full overflow-hidden rounded-t-md bg-ink text-left transition-transform duration-500 ease-soft group-hover:-translate-y-1"
         >
-          <span className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-2">
-            <span className="flex gap-1.5">
-              <i className="size-2.5 rounded-full bg-[#F87171]" />
-              <i className="size-2.5 rounded-full bg-[#FBBF24]" />
-              <i className="size-2.5 rounded-full bg-[#34D399]" />
-            </span>
-            <span className="text-[13px] leading-none font-semibold text-muted">{t.domain}</span>
-            <span className="flex items-center justify-end gap-1.5 text-[13px] leading-none font-bold">
-              <i className="size-2 rounded-full bg-[#22A06B]" />
-              Live
-            </span>
-          </span>
           <img
             src={t.previewImg}
             alt=""
@@ -178,28 +161,22 @@ function TemplateCard({ template: t, onPreview }) {
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col px-5 pt-5 pb-5">
+      <div className="flex flex-1 flex-col pt-5">
         <h2 className="text-[28px] leading-[1.05]">{t.name}</h2>
         <p className="mt-2 text-[16px] leading-snug font-bold">{t.industry}</p>
         <p className="text-[15px] leading-snug text-muted">{t.category}</p>
         <p className="mt-3 text-[16px] leading-normal text-muted">{t.tagline}</p>
 
-        <ul className="mt-4 mb-5 grid gap-1.5 text-[16px] leading-snug font-semibold">
-          {t.features.map((f) => (
-            <li key={f} className="flex items-start gap-2">
-              <Icon name="check" className="mt-0.5 size-4.5 shrink-0 text-brand" />
-              {f}
-            </li>
-          ))}
+        <ul className="mt-4 mb-5 text-[16px] leading-snug font-semibold">
+          {t.features.map((f) => <li key={f} className="border-t border-line py-2">{f}</li>)}
         </ul>
 
         <Link
           href={`/book?template=${t.slug}`}
           aria-label={`Book with this template: ${t.name}`}
-          className="mt-auto flex min-h-12 items-center justify-center gap-2 rounded-[12px] bg-action px-5 text-[17px] font-bold text-white transition-colors hover:bg-action-deep"
+          className="mt-auto flex min-h-12 items-center justify-center self-start rounded-md bg-action px-5 text-[17px] font-bold text-white transition-colors hover:bg-action-deep"
         >
           Book with this template
-          <Icon name="arrowRight" className="size-4" />
         </Link>
       </div>
     </li>
@@ -247,7 +224,7 @@ export default function TemplatesShowcase() {
         <p className="mt-5 max-w-[56ch] text-[20px] text-muted">For a live build with our developer. Every one is a working website, so open it, scroll it and try it on a phone before you book.</p>
 
         {/* Dedicated full-width Filter & Search Toolbar (wraps cleanly, zero cropping) */}
-        <div className="mt-9 flex flex-wrap items-center justify-between gap-3 rounded-[22px] border border-line bg-ink/85 p-3 sm:p-3.5">
+        <div className="mt-9 flex flex-wrap items-center justify-between gap-3 border-y border-line py-4">
           <div
             role="tablist"
             aria-label="Filter website templates"
@@ -263,15 +240,14 @@ export default function TemplatesShowcase() {
                   role="tab"
                   aria-selected={on}
                   onClick={() => setCategory(cat.id)}
-                  className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-3.5 text-sm font-bold whitespace-nowrap transition ${
+                  className={`inline-flex min-h-11 items-center gap-2 rounded-md border px-4 text-[17px] font-bold whitespace-nowrap transition ${
                     on
-                      ? 'border-action bg-action text-white shadow-[0_6px_18px_rgba(29,102,207,.32)]'
-                      : 'border-transparent bg-surface/70 text-muted hover:border-line hover:text-text'
+                      ? 'border-action bg-action text-white'
+                      : 'border-field-border hover:border-text'
                   }`}
                 >
-                  <Icon name={cat.icon} className="size-4 shrink-0" />
                   <span>{cat.label}</span>
-                  <span className={`rounded-full px-2 py-0.5 text-[11px] font-extrabold ${on ? 'bg-white text-[#154fa6]' : 'bg-ink text-muted'}`}>
+                  <span className={`text-[15px] font-semibold ${on ? '' : 'text-muted'}`}>
                     {count}
                   </span>
                 </button>
@@ -289,7 +265,7 @@ export default function TemplatesShowcase() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search industry or feature…"
-                className="h-10 w-full rounded-full border border-line bg-surface pr-9 pl-10 text-sm font-semibold text-text placeholder:text-muted focus:border-brand focus:outline-none"
+                className="h-11 w-full rounded-md border border-field-border bg-ink pr-9 pl-10 text-[16px] text-text placeholder:text-muted focus:border-brand focus:outline-none"
               />
               {query && (
                 <button
@@ -310,7 +286,7 @@ export default function TemplatesShowcase() {
 
         {/* Empty state if search has no match */}
         {filtered.length === 0 ? (
-          <div className="mt-8 rounded-[24px] border border-line bg-ink p-10 text-center">
+          <div className="mt-8 rounded-lg border border-line bg-ink p-10 text-center">
             <p className="text-lg font-extrabold">No templates match “{query}”</p>
             <p className="mt-1.5 text-sm text-muted">Try clearing your search or request a custom layout for your industry.</p>
             <div className="mt-5 flex justify-center gap-3">
@@ -331,18 +307,17 @@ export default function TemplatesShowcase() {
         )}
 
         {/* Custom design banner */}
-        <div className="mt-9 flex flex-col items-start justify-between gap-4 rounded-[26px] border border-line bg-ink px-6 py-5 sm:flex-row sm:items-center sm:px-8">
+        <div className="mt-9 flex flex-col items-start justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center">
           <div>
-            <p className="text-lg font-extrabold text-text">
-              Need a custom layout for your exact industry?
+            <p className="font-display text-[30px] leading-tight font-extrabold">
+              Need something made just for you?
             </p>
-            <p className="text-sm font-semibold text-muted">
-              Every website is tailored with your brand colours, real photography, SEO, and WhatsApp lead capture — live in {readyIn}.
+            <p className="mt-1 text-[18px] text-muted">
+              We can design it from the start, with your own colours, photos and words.
             </p>
           </div>
           <Button href="/quote?topic=Business%20website" variant="primary" className="min-h-12 shrink-0 px-6 text-base">
-            Request custom design
-            <Icon name="arrowRight" className="size-4" />
+            Request a custom design
           </Button>
         </div>
       </div>
@@ -361,7 +336,7 @@ export default function TemplatesShowcase() {
               <span className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: preview.accent }} />
               <div className="min-w-0">
                 <p className="truncate font-display text-lg leading-none font-extrabold">{preview.name}</p>
-                <p className="truncate text-xs font-semibold text-white/65">{preview.industry} · {preview.domain}</p>
+                <p className="truncate text-xs font-semibold text-white/65">{preview.industry}, {preview.domain}</p>
               </div>
             </div>
 
