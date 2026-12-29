@@ -10,6 +10,9 @@ import grabzoProductSmall from '../assets/work/small/grabzo-product.webp'
 import noolWeb from '../assets/work/nool-web.webp'
 import noolWebSmall from '../assets/work/small/nool-web.webp'
 import noolPhone from '../assets/work/nool-phone.webp'
+import mstreamWeb from '../assets/work/mstream-web.webp'
+import mstreamWebSmall from '../assets/work/small/mstream-web.webp'
+import mstreamHome from '../assets/work/mstream-home.webp'
 import vendEatsWeb from '../assets/work/vendeats-web.webp'
 import vendEatsWebSmall from '../assets/work/small/vendeats-web.webp'
 import vendEatsHome from '../assets/work/vendeats-home.webp'
@@ -111,6 +114,31 @@ export const projects = [
     ink: '#1D1B1B',
     web: { src: noolWeb, srcSet: `${noolWebSmall} 720w, ${noolWeb} 1280w`, alt: 'Nool website home page' },
     phones: [{ src: noolPhone, alt: 'Nool on a phone, with the day’s collection, expense and profit' }],
+  },
+  {
+    slug: 'mstream',
+    name: 'mStream',
+    text: 'One design and publishing studio for 4K TV signage, Instagram, Facebook, print PDFs and motion reels — synced from live data across 78 railway stations and 150+ shops.',
+    made: 'Custom software platform',
+    challenge: 'Shops, restaurants and transit teams had to redesign every menu, offer and price change separately for TV screens, social media and print.',
+    solution: 'A custom multi-channel studio where one master design connects to live sheet data and publishes to 4K TV signage, social feeds, print-ready PDFs and MP4 reels automatically.',
+    industry: 'Digital signage & multi-channel publishing',
+    status: 'Live SaaS platform',
+    did: ['Custom software architecture', 'Web studio & live data sync', '4K signage & multi-channel export'],
+    approach: 'When a store changes a price or launches a weekend offer, every screen and post should update together without manual rework. mStream turns one layout into four ready-to-publish formats in seconds.',
+    decisions: [
+      { title: 'One source of truth', text: 'Connect a store menu or price sheet once; changing a single row updates every paired TV screen and export.' },
+      { title: 'Four channels from one canvas', text: 'Outputs 16:9 4K TV signage, 4:5 Instagram/Facebook posts, 300 DPI print PDFs and 9:16 MP4 reels.' },
+      { title: 'Built for real-world scale', text: 'Runs reliably across 78 railway stations, 150+ restaurants & shops and 50+ vending machines.' },
+    ],
+    now: 'mStream is live at mstream.in, powering digital signage and multi-channel publishing for retail, hospitality and transit teams.',
+    features: ['4K TV signage', 'Live data sync', 'Social & print PDF export', 'MP4 motion reels'],
+    link: { label: 'Visit mstream.in', href: 'https://mstream.in/' },
+    headline: { phrase: 'signage studio', colour: '#FF6B1A' },
+    colour: '#111827',
+    ink: '#FFFFFF',
+    web: { src: mstreamWeb, srcSet: `${mstreamWebSmall} 720w, ${mstreamWeb} 1280w`, alt: 'mStream custom software platform home page' },
+    phones: [{ src: mstreamHome, alt: 'mStream platform on mobile' }],
   },
   {
     slug: 'vendeats',

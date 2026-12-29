@@ -37,15 +37,15 @@ export default function Featured() {
         <ProjectCard project={rest[2]} className="lg:col-span-8 lg:col-start-3" />
       </div>
 
-      <p className="mt-[clamp(56px,6vw,96px)] max-w-[62ch] border-t border-line pt-8 text-[clamp(21px,1.8vw,26px)] leading-relaxed">
-        We’ve also made design concepts for{' '}
+      <p className="mt-[clamp(56px,6vw,96px)] max-w-[66ch] border-t border-line pt-8 text-[clamp(20px,1.7vw,25px)] leading-relaxed">
+        Also explore our redesign showcases for{' '}
         {projects.filter(isConcept).map((p, i, all) => (
           <span key={p.slug}>
             {i > 0 && (i === all.length - 1 ? ' and ' : ', ')}
             <Link href={`/work/${p.slug}`} className="font-bold underline decoration-line decoration-2 underline-offset-5 transition-colors hover:decoration-brand">{p.name}</Link>
           </span>
         ))}
-        . They show what we’d propose, and aren’t the official websites.
+        {' '}— independent design studies created by our studio.
       </p>
     </section>
   )

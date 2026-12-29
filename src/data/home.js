@@ -5,25 +5,25 @@ export const hero = {
   text: 'We plan, design and build them for growing businesses, established companies and startups. You work with one studio from the first idea to launch day and after.',
 }
 
-/** Who we work with: what brings them here, and what we do about it. */
+/** Who we work with: concise stage cards that route visitors to the right solution. */
 export const situations = [
   {
-    who: 'You run a growing business',
-    problem: 'People look you up before they call. If your website is old, slow or missing, the next name on the list gets the call.',
-    answer: 'We build a website that says what you do in seconds and makes it easy to call, message or buy.',
-    link: { label: 'See websites', href: '/solutions/website-development' },
+    icon: 'bolt',
+    who: 'Growing business',
+    summary: 'Need a fast, modern website or online store that brings calls, WhatsApp enquiries, and direct orders.',
+    link: { label: 'Explore websites', href: '/solutions/website-development' },
   },
   {
-    who: 'You lead an established company',
-    problem: 'Orders are on paper, stock is in Tally and updates are on WhatsApp. Nobody sees the whole picture until the end of the month.',
-    answer: 'We build software around the way you already work, and connect it to the systems you want to keep.',
-    link: { label: 'See custom software', href: '/solutions/custom-software' },
+    icon: 'server',
+    who: 'Established company',
+    summary: 'Ready to replace paper, spreadsheets, and scattered updates with custom software linked to your billing tools.',
+    link: { label: 'Explore custom software', href: '/solutions/custom-software' },
   },
   {
-    who: 'You’re starting something new',
-    problem: 'The idea is clear in your head, but you need something real to show customers, partners or investors.',
-    answer: 'We turn it into screens you can tap through, then build the first version worth launching.',
-    link: { label: 'See mobile apps', href: '/solutions/app-development' },
+    icon: 'screen',
+    who: 'New product or startup',
+    summary: 'Have an app or SaaS idea you want designed, prototyped, and launched cleanly on web, Android, and iOS.',
+    link: { label: 'Explore mobile apps', href: '/solutions/app-development' },
   },
 ]
 
