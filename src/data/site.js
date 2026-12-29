@@ -13,7 +13,7 @@ export const site = {
   quoteKey: '',
   // Google Analytics 4 measurement ID, such as 'G-XXXXXXXXXX'. Nothing is
   // loaded or tracked while this is empty.
-  ga4: '',
+  ga4: 'G-MNZCZVH95Y',
   company: 'DMSG Private Limited',
   parent: { text: 'A DMS company', href: 'https://dms.family/' },
   address: '3/773-E Door A-1, Pipeline Junction, Thrikkakara, Ernakulam, Kerala 682021, India',
